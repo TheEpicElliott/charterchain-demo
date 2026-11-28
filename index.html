@@ -700,7 +700,7 @@ body[data-mode="phone"] .phonewrap { display: block; }
     </div>
   </div>
 
-  <footer>CharterChain, Group 10, Introduction to Blockchain (30518), Bocconi. All companies, the vessel and all figures are fictional. Build 20261128-cd97f3.</footer>
+  <footer>CharterChain, Group 10, Introduction to Blockchain (30518), Bocconi. All companies, the vessel and all figures are fictional. Build 20261128-ac8e1e.</footer>
 </div>
 
 <div id="present" class="present" hidden></div>
@@ -723,7 +723,7 @@ body[data-mode="phone"] .phonewrap { display: block; }
 // build.mjs replaces the token below with the build date and a short hash of the code and styles.
 // Run from source (the tests, the node scripts) it reads "dev".
 // A room compares this value across devices, so that a phone holding an older cached page is told to reload.
-const BUILD = '20261128-cd97f3'.replace(/^__.*__$/, 'dev');
+const BUILD = '20261128-ac8e1e'.replace(/^__.*__$/, 'dev');
 
 // ---- contract.mjs ----
 // CharterChain prototype: the charter rules ("smart contract").
@@ -5178,10 +5178,14 @@ const RELAY_WORKER_URL = '';
 
 // Public test brokers that accept anonymous WebSocket clients. No account is involved.
 // None of them listens on port 443, so a network that only lets web traffic through blocks all three.
+// Order: the device that opens a room keeps the first one that connects. Measured on the evening of
+// 28 November 2026: mosquitto opened every connection and ran a full voyage in about 12 s, emqx
+// opened every connection and took 15 to 40 s, hivemq timed out on a third of its connections.
+// These relays change from hour to hour: run `node room-smoke.mjs` before relying on the order.
 const PUBLIC_RELAYS = [
+  'wss://test.mosquitto.org:8081/mqtt',
   'wss://broker.emqx.io:8084/mqtt',
   'wss://broker.hivemq.com:8884/mqtt',
-  'wss://test.mosquitto.org:8081/mqtt',
 ];
 
 /** Every address a room with this number may live on, best first. Our own relay keeps one channel per room number. */
