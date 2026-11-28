@@ -3,237 +3,285 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#16242d">
+<meta name="theme-color" content="#14222b">
 <meta name="robots" content="noindex">
 <title>CharterChain prototype</title>
 <style>
 :root {
-  --navy: #16242d;
-  --navy-2: #1d3140;
-  --navy-3: #26404f;
-  --line: #34505f;
-  --copper: #b56a33;
-  --copper-2: #d08a52;
-  --text: #f4f6f7;
-  --muted: #b3c1ca;
-  --good: #63c79b;
-  --warn: #f0b955;
-  --bad: #ef7d73;
-  --radius: 14px;
-  --display: "Avenir Next", "Futura", "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
-  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bg: #14222b;
+  --surface: #1a2d38;
+  --inset: #101c23;
+  --line: #2e4654;
+  --text: #f2f5f6;
+  --muted: #aebcc5;
+  --orange: #b9652c;       /* primary actions */
+  --orange-2: #dd9458;     /* labels and marks on dark */
+  --amber: #f0b955;        /* disputes */
+  --green: #6acb9f;        /* completed or explicitly agreed */
+  --red: #f08379;          /* not recorded, failed */
+  --radius: 12px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 * { box-sizing: border-box; }
-
 html { -webkit-text-size-adjust: 100%; }
-
-body {
-  margin: 0;
-  background: var(--navy);
-  color: var(--text);
-  font: 16px/1.45 var(--body);
-}
-
-h1, h2, h3, p { margin: 0; }
-
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 var(--font); }
+h1, h2, h3, p, dl, dd, ul { margin: 0; }
 button { font: inherit; color: inherit; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; }
 
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 40px; }
+body.guided .wrap { padding-bottom: 200px; }
 
 /* ---------- header ---------- */
 
-.top {
-  display: flex; align-items: center; gap: 10px;
-  padding: 14px 0 10px;
-}
-.brand { font: 800 19px/1 var(--display); letter-spacing: .06em; }
-.brand span { color: var(--copper-2); }
-.pill {
-  font: 700 12px/1 var(--display); letter-spacing: .04em;
-  padding: 6px 10px; border-radius: 999px; background: var(--copper); white-space: nowrap;
-}
+.top { display: flex; align-items: center; gap: 12px; padding: 14px 0 8px; }
+.brand { font: 800 18px/1 var(--font); letter-spacing: .09em; }
+.brand span { color: var(--orange-2); }
 .top .spacer { flex: 1; min-width: 4px; }
 .link-btn {
   background: none; border: 1px solid var(--line); border-radius: 999px;
-  padding: 8px 12px; font-size: 14px; font-weight: 600; white-space: nowrap;
+  padding: 8px 14px; font-size: 14px; font-weight: 600; white-space: nowrap; min-height: 36px;
 }
-.link-btn:hover { border-color: var(--copper-2); }
+.link-btn:hover { border-color: var(--orange-2); }
 
-.disclaimer { color: var(--muted); font-size: 13.5px; padding-bottom: 12px; }
+.simline { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 10px; color: var(--muted); font-size: 13.5px; padding-bottom: 10px; }
+.sim-text { grid-column: 1 / -1; grid-row: 2; }
+.guide-toggle {
+  justify-self: end; background: none; border: 0; padding: 4px 0; min-height: 28px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 3px;
+}
+.guide-toggle:hover, .guide-toggle[aria-pressed="true"] { color: var(--text); }
+.sim-tag {
+  font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  color: var(--amber); border: 1px solid rgba(240, 185, 85, .55); border-radius: 6px; padding: 3px 7px;
+}
 
 /* ---------- tabs ---------- */
 
 .tabs {
-  position: sticky; top: 0; z-index: 5;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-  padding: 6px; margin: 0 -6px 14px; border-radius: 14px;
-  background: #101b22; border: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 2px;
+  margin: 0 -16px 16px; padding: 0 16px; background: var(--bg); border-bottom: 1px solid var(--line);
 }
 .tabs button {
-  border: 0; background: none; border-radius: 10px; padding: 10px 4px; min-height: 44px;
-  font: 700 14.5px/1 var(--display); color: var(--muted);
+  flex: 1 1 auto; border: 0; background: none; padding: 12px 6px 11px; min-height: 44px;
+  font-size: 14.5px; font-weight: 600; color: var(--muted); white-space: nowrap;
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
 }
-.tabs button[aria-selected="true"] { background: var(--copper); color: #fff; }
-
+.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--orange-2); }
 .panel[hidden] { display: none; }
 
-/* ---------- cards ---------- */
+/* ---------- sections ---------- */
 
-.card {
-  background: var(--navy-2); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 16px; margin-bottom: 14px;
-}
-.card h2 { font: 800 19px/1.2 var(--display); }
-.card h3 { font: 700 17px/1.25 var(--display); }
-.eyebrow { font: 700 12px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--copper-2); margin-bottom: 8px; }
-.sub { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+.sheet { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+.label { font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--orange-2); margin-bottom: 8px; }
+.sheet h1 { font-size: 24px; line-height: 1.15; font-weight: 700; letter-spacing: -.01em; }
+.sheet h2 { font-size: 18px; line-height: 1.25; font-weight: 650; }
+.meta { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+.fine { color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 8px; }
 
-.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.row.between { justify-content: space-between; }
-
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.chip { font-size: 13px; padding: 5px 9px; border-radius: 8px; background: var(--navy-3); color: var(--text); white-space: nowrap; }
-.chip b { font-weight: 700; }
+.head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 8px; }
+.head .label { margin-bottom: 0; white-space: nowrap; }
 
 .status {
-  display: inline-block; font: 700 12.5px/1 var(--display); letter-spacing: .02em;
-  padding: 6px 9px; border-radius: 8px; background: var(--navy-3); color: var(--muted); white-space: nowrap;
+  display: inline-block; font-size: 12.5px; font-weight: 700; line-height: 1; white-space: nowrap;
+  padding: 6px 9px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted);
 }
-.status.good { background: rgba(99, 199, 155, .16); color: var(--good); }
-.status.warn { background: rgba(240, 185, 85, .16); color: var(--warn); }
-.status.bad { background: rgba(239, 125, 115, .16); color: var(--bad); }
+.status.good { color: var(--green); border-color: rgba(106, 203, 159, .5); }
+.status.warn { color: var(--amber); border-color: rgba(240, 185, 85, .55); }
 
-/* ---------- events ---------- */
+/* ---------- calculation ---------- */
 
-.events { margin-top: 14px; border-top: 1px solid var(--line); }
-.event:last-child { border-bottom: 0; padding-bottom: 2px; }
-.event { padding: 11px 0; border-bottom: 1px solid var(--line); }
-.event-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.event-name { font-weight: 650; }
-.figures { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 5px; font-size: 14px; color: var(--muted); }
-.figures span b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-.figures .old b { text-decoration: line-through; color: var(--muted); font-weight: 500; }
+.amounts { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.amounts .headline { font-size: 24px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.amounts.good .headline { color: var(--green); }
+.amounts.warn .headline { color: var(--amber); }
+.figs { margin-top: 10px; font-variant-numeric: tabular-nums; }
+.figs th { text-align: left; font-weight: 400; color: var(--muted); font-size: 14.5px; padding: 7px 8px 7px 0; }
+.figs td { text-align: right; font-weight: 600; font-size: 15px; padding: 7px 0; white-space: nowrap; }
+.figs tr + tr th, .figs tr + tr td { border-top: 1px solid var(--line); }
+.figs tr.warn th, .figs tr.warn td { color: var(--amber); font-weight: 700; }
+.figs tr.good td { color: var(--green); }
+.formula { margin-top: 10px; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; background: var(--inset); border-left: 3px solid var(--amber); border-radius: 6px; padding: 8px 10px; }
+.formula .ft { display: block; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--amber); margin-bottom: 2px; }
+.formula .sum { display: block; font-weight: 600; margin-top: 2px; color: var(--text); }
+.working { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.working summary { cursor: pointer; font-weight: 600; color: var(--text); min-height: 28px; }
+.working ul { padding-left: 18px; margin-top: 6px; display: grid; gap: 5px; font-variant-numeric: tabular-nums; }
 
-.calc { margin-top: 14px; padding: 13px 14px; border-radius: 12px; background: #101b22; border-left: 4px solid var(--line); }
-.calc.good { border-left-color: var(--good); }
-.calc.warn { border-left-color: var(--warn); }
-.calc .big { font: 800 22px/1.2 var(--display); font-variant-numeric: tabular-nums; }
-.calc p { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+.terms { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; }
+.terms summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+.terms dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin-top: 8px; }
+.terms dt { color: var(--muted); font-size: 12.5px; }
+.terms dd { font-size: 14.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* ---------- step ---------- */
+/* ---------- action required ---------- */
 
-.actor {
-  display: inline-flex; align-items: center; gap: 6px;
-  font: 700 12.5px/1 var(--display); letter-spacing: .04em; text-transform: uppercase;
-  padding: 6px 9px; border-radius: 8px; background: var(--navy-3);
-}
-.actor::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--copper-2); }
-.actor.broker::before { background: #9db7ff; }
-.actor.owner::before { background: var(--copper-2); }
-.actor.charterer::before { background: #7fd3d9; }
-.actor.agent::before { background: #d9c27f; }
-
-.progress { height: 5px; border-radius: 3px; background: var(--navy-3); overflow: hidden; margin: 12px 0 14px; }
-.progress i { display: block; height: 100%; background: var(--copper); transition: width .25s ease; }
+.who { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+.who button { border: 0; background: none; padding: 9px 2px; min-height: 40px; font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.who button + button { border-left: 1px solid var(--line); }
+.who button[aria-pressed="true"] { background: var(--inset); color: var(--text); box-shadow: inset 0 -3px 0 var(--orange-2); }
 
 .btn {
-  border: 0; border-radius: 12px; min-height: 48px; padding: 12px 16px;
-  font: 700 16px/1.2 var(--display); background: var(--copper); color: #fff;
+  border: 0; border-radius: 10px; min-height: 48px; padding: 12px 16px;
+  font-size: 16px; font-weight: 650; line-height: 1.2; background: var(--orange); color: #fff;
 }
-.btn:hover { background: #c1743a; }
+.btn:hover { background: #c66f33; }
 .btn.secondary { background: none; border: 1px solid var(--line); color: var(--text); font-weight: 600; }
-.btn.secondary:hover { border-color: var(--copper-2); background: none; }
+.btn.secondary:hover { border-color: var(--orange-2); background: none; }
+.btn.quiet { background: none; color: var(--muted); font-weight: 600; }
+.btn.quiet:hover { background: none; color: var(--text); }
 .btn.small { min-height: 40px; padding: 8px 12px; font-size: 14.5px; }
-.btn:disabled { opacity: .45; cursor: default; }
+.btn:disabled { opacity: .5; cursor: default; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .actions .btn { flex: 1 1 auto; }
 
-.note { margin-top: 12px; font-size: 14.5px; padding: 10px 12px; border-radius: 10px; background: #101b22; color: var(--muted); }
+.note { margin-top: 12px; font-size: 14px; padding: 10px 12px; border-radius: 8px; background: var(--inset); color: var(--muted); border-left: 3px solid var(--line); }
 .note b { color: var(--text); }
-.note.good { border-left: 4px solid var(--good); }
-.note.warn { border-left: 4px solid var(--warn); }
-.note.bad { border-left: 4px solid var(--bad); }
+.note.good { border-left-color: var(--green); }
+.note.warn { border-left-color: var(--amber); }
+.note.bad { border-left-color: var(--red); }
 
-/* ---------- validators ---------- */
+/* ---------- last recorded entry ---------- */
 
-.validators { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
-.validator { background: #101b22; border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; }
-.validator .name { font: 700 15px/1.2 var(--display); display: flex; align-items: center; gap: 7px; }
-.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--good); flex: none; }
-.dot.off { background: #6b7c86; }
-.dot.bad { background: var(--bad); }
-.validator .org { color: var(--muted); font-size: 13px; margin-top: 2px; }
-.validator .state { font-size: 13px; margin-top: 6px; }
-.validator .btn { width: 100%; margin-top: 8px; }
+.last .recorded + .recorded { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.last .what { font-size: 15px; font-weight: 600; }
+.last .fine { margin-top: 3px; }
+.last.fresh { border-color: rgba(106, 203, 159, .55); }
+.last.fresh .label { color: var(--green); }
+.tick { font-weight: 800; }
 
-/* ---------- ledger ---------- */
+/* ---------- submissions ---------- */
 
-.blocks { margin-top: 12px; display: grid; gap: 8px; }
-.block { background: #101b22; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.block > button {
-  display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center;
-  width: 100%; text-align: left; background: none; border: 0; padding: 11px 12px; min-height: 48px;
+.cmp { table-layout: fixed; font-variant-numeric: tabular-nums; }
+.cmp thead th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 0 6px 8px 0; vertical-align: bottom; line-height: 1.25; }
+.cmp tr.ev th { text-align: left; padding: 11px 0 5px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 650; }
+.cmp .evh { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cmp tr.vals td { vertical-align: top; padding: 0 6px 10px 0; font-size: 14px; }
+.cmp .t { display: block; font-weight: 600; white-space: nowrap; }
+.cmp .was { display: block; color: var(--muted); font-size: 12px; }
+.cmp .was s { white-space: nowrap; }
+.cmp .src { display: block; color: var(--muted); font-size: 12.5px; }
+.cmp td.empty { color: var(--muted); font-size: 13px; }
+.cmp tr.about td { padding: 0 0 10px; }
+.cmp tr.about .fine { margin-top: 0; }
+.cmp tr.about .fine + .fine { margin-top: 4px; }
+.cmp tbody.warn tr.vals .t { color: var(--amber); }
+.cmp tbody.warn tr.vals td:last-child .t { color: var(--text); }
+
+/* ---------- history ---------- */
+
+.entries { margin-top: 12px; border-top: 1px solid var(--line); }
+.entry { border-bottom: 1px solid var(--line); }
+.entry > button {
+  display: grid; grid-template-columns: 30px 1fr; gap: 2px 8px; align-items: baseline;
+  width: 100%; text-align: left; background: none; border: 0; padding: 11px 0; min-height: 48px;
 }
-.block .num { font: 800 15px/1 var(--mono); color: var(--copper-2); }
-.block .what { font-weight: 650; }
-.block .meta { grid-column: 2 / 4; color: var(--muted); font-size: 13.5px; }
-.block .sigs { font: 700 13px/1 var(--mono); color: var(--good); white-space: nowrap; }
-.block dl { margin: 0; padding: 4px 12px 12px; border-top: 1px solid var(--line); display: grid; gap: 7px; }
-.block dt { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
-.block dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
-.mono { font-family: var(--mono); font-size: 12.5px; }
+.entry .num { font: 700 13px/1.5 var(--mono); color: var(--orange-2); }
+.entry .what { font-size: 14.5px; font-weight: 600; }
+.entry .times { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.entry .times b { color: var(--text); font-weight: 600; }
+.entry dl { padding: 0 0 12px 38px; display: grid; gap: 4px; }
+.entry dt { color: var(--muted); font-size: 12px; margin-top: 6px; }
+.entry dd { font-size: 13.5px; overflow-wrap: anywhere; }
+.mono { font-family: var(--mono); font-size: 12px; }
 
-/* ---------- break it ---------- */
+/* ---------- verification and tests ---------- */
 
-.attacks { margin-top: 12px; }
-.attack { padding: 13px 0; border-top: 1px solid var(--line); }
-.attack:last-child { padding-bottom: 2px; }
-.attack .kind { color: var(--muted); font-size: 13px; }
-.attack .title { font-weight: 650; margin: 2px 0 9px; }
+.checks { list-style: none; margin-top: 14px; padding: 0; display: grid; gap: 7px; }
+.checks li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; font-size: 14.5px; }
+.checks .mark { font-weight: 800; color: var(--green); }
+.checks li.bad .mark { color: var(--red); }
 
-/* ---------- audit ---------- */
+.copies { margin-top: 12px; border-top: 1px solid var(--line); }
+.copy { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.copy .name { font-size: 14.5px; font-weight: 650; display: flex; align-items: center; gap: 7px; }
+.copy .fine { margin-top: 2px; }
+.copy .btn { flex: none; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); flex: none; }
+.dot.off { background: #6b7c86; }
+.dot.bad { background: var(--red); }
 
-.checks { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
-.checks li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; font-size: 15px; }
-.checks .mark { font-weight: 800; color: var(--good); }
-.checks li.bad .mark { color: var(--bad); }
+.tests { margin-top: 12px; border-top: 1px solid var(--line); }
+.test { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.test-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.test .kind { color: var(--muted); font-size: 12.5px; }
+.test .title { font-size: 14.5px; font-weight: 600; }
+.test .btn { flex: none; }
 
-.labels { display: grid; gap: 14px; margin-top: 12px; }
-.labels h3 { font-size: 15.5px; }
-.labels ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; display: grid; gap: 4px; }
-.labels .real h3 { color: var(--good); }
-.labels .sim h3 { color: var(--warn); }
-.labels .prop h3 { color: #9db7ff; }
-.labels .dep h3 { color: var(--copper-2); }
+/* ---------- guided demo ---------- */
+
+.guide.open { position: fixed; left: 0; width: var(--page-width, 100%); bottom: 0; z-index: 6; background: var(--inset); border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(0, 0, 0, .35); }
+.guide-bar { max-width: 1120px; margin: 0 auto; padding: 0 16px calc(10px + env(safe-area-inset-bottom)); }
+.guide-text { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; padding-top: 9px; font-size: 13.5px; }
+.guide-text b { font-weight: 650; }
+.guide-next { color: var(--muted); }
+.guide-done { color: var(--green); flex-basis: 100%; }
+.guide-next { flex-basis: 100%; }
+.guide-buttons { display: flex; gap: 8px; margin-top: 8px; }
+.guide-buttons .btn { flex: 1 1 auto; }
+.guide-buttons .btn.quiet { flex: 0 0 auto; }
+.progress { height: 3px; background: var(--line); margin: 0 -16px; }
+.progress i { display: block; height: 100%; background: var(--orange-2); transition: width .25s ease; }
+
+/* ---------- about ---------- */
 
 dialog {
-  border: 1px solid var(--line); border-radius: 16px; background: var(--navy-2); color: var(--text);
-  padding: 18px; width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px);
+  border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text);
+  padding: 18px; width: min(600px, calc(100vw - 24px)); max-height: calc(100vh - 32px);
 }
-dialog::backdrop { background: rgba(5, 10, 14, .7); }
+dialog::backdrop { background: rgba(5, 10, 14, .72); }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dialog-head h2 { font-size: 19px; font-weight: 700; }
+.about-list { display: grid; gap: 16px; margin-top: 14px; }
+.about-list h3 { font-size: 14.5px; font-weight: 700; }
+.about-list ul { margin-top: 6px; padding-left: 18px; color: var(--muted); font-size: 14px; display: grid; gap: 5px; }
+.about-list b { color: var(--text); font-weight: 600; }
+.about-list .real h3 { color: var(--green); }
+.about-list .sim h3 { color: var(--amber); }
+.about-list .prop h3 { color: #9db7ff; }
+.about-list .dep h3 { color: var(--orange-2); }
 
-footer { color: var(--muted); font-size: 13px; text-align: center; padding-top: 6px; }
+footer { color: var(--muted); font-size: 12.5px; text-align: center; padding-top: 8px; }
 
-/* ---------- wide screens: the ledger stays visible next to the active panel ---------- */
+/* ---------- wide screens: the history stays visible next to the active panel ---------- */
 
 @media (min-width: 980px) {
   .wrap { padding-top: 6px; }
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-  .tabs { grid-template-columns: repeat(3, 1fr); margin: 0 0 14px; }
-  .tabs button[data-tab="ledger"] { display: none; }
-  #panel-ledger[hidden] { display: block; }
-  .side { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: auto; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 20px; align-items: start; }
+  .tabs { margin: 0 0 16px; padding: 0; }
+  .tabs button { flex: 0 1 auto; padding-left: 16px; padding-right: 16px; }
+  .tabs button[data-tab="history"] { display: none; }
+  #panel-history[hidden] { display: block; }
+  .side { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: auto; padding-top: 61px; }
+  .terms dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .simline { grid-template-columns: auto 1fr auto; }
+  .sim-text { grid-column: 2; grid-row: 1; }
+  .guide-buttons .btn { flex: 0 1 auto; }
+  .guide-bar { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; }
+  .guide-bar .progress { grid-column: 1 / -1; margin: 0 -16px; }
+  .guide-text { padding-top: 0; }
+  .guide-buttons { margin: 10px 0 0; }
+  .guide-text { margin-top: 10px; }
 }
 
-@media (max-width: 380px) {
-  .brand { font-size: 17px; }
+@media (max-width: 360px) {
+  .tabs button { font-size: 13.5px; padding-left: 3px; padding-right: 3px; }
+  .who button { font-size: 12.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .progress i { transition: none; }
 }
+
+/* ---------- capture only: one section on its own (see the "only" deep-link key) ---------- */
+
+body[data-only] .top, body[data-only] .simline, body[data-only] .tabs, body[data-only] footer, body[data-only] .guide, body[data-only] .side { display: none; }
+body[data-only] .wrap { padding: 12px 12px 0; }
+body[data-only="lead"] #panel-charter .sheet:not(.lead) { display: none; }
+body[data-only="submissions"] #panel-charter .sheet:not(.subs) { display: none; }
+body[data-only] .sheet { margin-bottom: 12px; }
 </style>
 </head>
 <body>
@@ -241,42 +289,50 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding-top: 
   <header class="top">
     <div class="brand">CHARTER<span>CHAIN</span></div>
     <span class="spacer"></span>
-    <button class="link-btn" data-dialog="open">What is real?</button>
+    <button class="link-btn" data-dialog="open">About this demo</button>
   </header>
-  <p class="disclaimer">Course prototype, invented data. One browser plays every company and every validator. No money, no token, no wallet.</p>
+  <div class="simline">
+    <span class="sim-tag">Simulated network</span>
+    <span class="sim-text">Scripted voyage, invented data. No money moves.</span>
+    <button id="guide-toggle" class="guide-toggle" data-act="guide" aria-pressed="false">Guided demo</button>
+  </div>
 
   <div class="layout">
     <div class="main">
       <nav class="tabs" role="tablist" aria-label="Sections">
-        <button id="tab-voyage" role="tab" data-tab="voyage" aria-selected="true">Voyage</button>
-        <button id="tab-ledger" role="tab" data-tab="ledger" aria-selected="false">Ledger</button>
-        <button id="tab-break" role="tab" data-tab="break" aria-selected="false">Break it</button>
-        <button id="tab-audit" role="tab" data-tab="audit" aria-selected="false">Audit</button>
+        <button id="tab-charter" role="tab" data-tab="charter" aria-selected="true">Charter</button>
+        <button id="tab-history" role="tab" data-tab="history" aria-selected="false">History</button>
+        <button id="tab-verify" role="tab" data-tab="verify" aria-selected="false">Verify</button>
+        <button id="tab-tests" role="tab" data-tab="tests" aria-selected="false">Integrity tests</button>
       </nav>
-      <div id="panel-voyage" class="panel" role="tabpanel"><section class="card"><p class="sub">Generating keys…</p></section></div>
-      <div id="panel-break" class="panel" role="tabpanel" hidden></div>
-      <div id="panel-audit" class="panel" role="tabpanel" hidden></div>
+      <div id="panel-charter" class="panel" role="tabpanel"><section class="sheet"><p class="meta">Generating keys…</p></section></div>
+      <div id="panel-verify" class="panel" role="tabpanel" hidden></div>
+      <div id="panel-tests" class="panel" role="tabpanel" hidden></div>
     </div>
     <div class="side">
-      <div id="panel-ledger" class="panel" role="tabpanel" hidden></div>
+      <div id="panel-history" class="panel" role="tabpanel" hidden></div>
     </div>
   </div>
 
-  <footer>CharterChain, Group 10, Introduction to Blockchain (30518), Bocconi. Build 2026-11-27.</footer>
+  <footer>CharterChain, Group 10, Introduction to Blockchain (30518), Bocconi. Course prototype. Build 2026-11-28.</footer>
 </div>
 
-<dialog id="labels" aria-labelledby="labels-title">
-  <div class="row between">
-    <h2 id="labels-title" style="font: 800 19px/1.2 var(--display)">What is real here?</h2>
+<div id="guide" class="guide"></div>
+
+<dialog id="about" aria-labelledby="about-title">
+  <div class="dialog-head">
+    <h2 id="about-title">About this demo</h2>
     <button class="link-btn" data-dialog="close">Close</button>
   </div>
-  <div id="labels-body"></div>
+  <div id="about-body"></div>
 </dialog>
 
 <script type="module">
 // ---- contract.mjs ----
-// CharterChain prototype: the charter "smart contract".
-// These are the rules every validator runs, independently, before it signs a block.
+// CharterChain prototype: the charter rules ("smart contract").
+// In this prototype every simulated validator runs these rules on the full inputs before it signs.
+// In the proposed production design only the nodes of a charter's own parties would see the inputs
+// and run the calculation. That confidentiality is not built here.
 // Pure logic: no network, no storage, no user interface. Works in browsers and in Node.
 
 const EVENTS = ['NOR_TENDERED', 'LOADING_COMMENCED', 'LOADING_COMPLETED'];
@@ -412,13 +468,18 @@ function summarise(charter) {
   const owner = ownerTimes ? computeLaytime(charter.terms, ownerTimes) : null;
   const charterer = chartererTimes ? computeLaytime(charter.terms, chartererTimes) : null;
   const signed = (r) => (r.kind === 'DESPATCH' ? -r.amountUsdCents : r.amountUsdCents);
-  let undisputedCents = null;
+  // Two figures can only be compared once both sides have a time for every event.
+  // `commonCents` is the part both calculations contain. It is arithmetic, not consent:
+  // nobody has agreed to it until both parties sign a settlement.
+  let commonCents = null;
   let disputedCents = null;
+  let differenceMinutes = null;
   if (owner && charterer) {
     const a = signed(owner);
     const b = signed(charterer);
     disputedCents = Math.abs(a - b);
-    undisputedCents = a >= 0 && b >= 0 ? Math.min(a, b) : 0;
+    commonCents = a >= 0 && b >= 0 ? Math.min(a, b) : 0;
+    differenceMinutes = Math.abs(owner.usedMinutes - charterer.usedMinutes);
   }
   return {
     statuses,
@@ -427,8 +488,9 @@ function summarise(charter) {
     owner,
     charterer,
     agreed: allAgreed ? owner : null,
-    undisputedCents,
+    commonCents,
     disputedCents,
+    differenceMinutes,
   };
 }
 
@@ -525,7 +587,7 @@ async function checkRules(state, body, member, hashObj) {
   if (type === 'SIGN_SETTLEMENT') {
     const s = summarise(charter);
     if (!s.allAgreed) {
-      return no('NOT_AGREED', 'The contract does not settle while a time is disputed or unconfirmed.');
+      return no('NOT_AGREED', 'A settlement can only be signed once owner and charterer have each submitted the same time for all three events.');
     }
     if (data.kind !== s.agreed.kind || data.amountUsdCents !== s.agreed.amountUsdCents) {
       const usd = (s.agreed.amountUsdCents / 100).toLocaleString('en-US');
@@ -576,8 +638,10 @@ function applyTx(state, tx, height, recordedAt) {
 
   if (type === 'RECORD_EVENT' || type === 'ACCEPT_EVENT' || type === 'COUNTER_EVENT') {
     const ev = charter.events[data.event];
+    // A later entry by the same party is a correction. The earlier one stays in `history`.
+    const corrects = ev.positions[role] ? ev.positions[role].time : null;
     ev.positions[role] = { time: data.time, txId: tx.id, height };
-    ev.history.push({ kind: type, by: role, time: data.time, note: data.note || '', txId: tx.id, height, recordedAt });
+    ev.history.push({ kind: type, by: role, time: data.time, corrects, note: data.note || '', txId: tx.id, height, submittedAt: tx.body.declaredAt, recordedAt });
     // New facts void any settlement signature given on the old ones.
     charter.settlement = null;
     return;
@@ -586,7 +650,8 @@ function applyTx(state, tx, height, recordedAt) {
   if (type === 'ATTACH_EVIDENCE') {
     const ev = charter.events[data.event];
     ev.evidence.push({ by: role, time: data.time, evidenceHash: data.evidenceHash, docName: data.docName || '', txId: tx.id, height });
-    ev.history.push({ kind: type, by: role, time: data.time, note: data.docName || '', txId: tx.id, height, recordedAt });
+    // Evidence is a third signed figure. It changes neither party's submission.
+    ev.history.push({ kind: type, by: role, time: data.time, corrects: null, note: data.docName || '', txId: tx.id, height, submittedAt: tx.body.declaredAt, recordedAt });
     return;
   }
 
@@ -600,9 +665,17 @@ function applyTx(state, tx, height, recordedAt) {
 }
 
 // ---- ledger.mjs ----
-// CharterChain prototype: signatures, blocks, validators and audit.
+// CharterChain prototype: signatures, blocks, simulated validators and audit.
 // Uses the platform's WebCrypto (SHA-256, ECDSA P-256). No dependencies.
-// The "network" is simulated: validators are objects in one process, not separate machines.
+//
+// What this is: a simulated quorum-based validation workflow. Validators are objects in one
+// process. One proposer at a time builds a block, each reachable validator checks it against
+// its own copy, and the block is recorded when at least `quorum` of them sign it.
+//
+// What this is not: a Byzantine fault tolerant consensus protocol. There are no competing
+// proposals, no detection of a validator that signs two conflicting blocks, no rounds, no
+// locking and no view change. "Recovery" is copying the majority's record after auditing it.
+// A production system would use an established BFT protocol for this layer.
 
 
 
@@ -717,6 +790,11 @@ async function checkTx(state, tx) {
 
 // ---------- blocks ----------
 
+/**
+ * The signature threshold used here, taken from the usual BFT sizing: with n validators,
+ * f = floor((n - 1) / 3) and a block needs 2f + 1 signatures. For n = 4 that is 3 of 4.
+ * Three is the minimum. A block may carry four signatures when all four are reachable.
+ */
 function quorumFor(validatorCount) {
   const f = Math.floor((validatorCount - 1) / 3);
   return { f, quorum: 2 * f + 1 };
@@ -839,10 +917,18 @@ class Network {
   }
 
   /**
-   * Submit one signed transaction. Each online validator checks it on its own copy.
-   * It is final only when at least `quorum` validators sign the same block.
+   * Submit one signed transaction. Each reachable validator checks it on its own copy.
+   * It is recorded only when at least `quorum` validators sign the same block.
+   * Submissions are handled strictly one after another, so two taps on the same button
+   * cannot race each other: the second is checked against the record the first one left.
    */
-  async submit(tx) {
+  submit(tx) {
+    const run = (this.pending || Promise.resolve()).then(() => this.submitNow(tx));
+    this.pending = run.catch(() => {});
+    return run;
+  }
+
+  async submitNow(tx) {
     const online = this.validators.filter((v) => v.online);
     const verdicts = [];
     for (const v of this.validators) {
@@ -885,7 +971,7 @@ class Network {
         for (const v of this.validators) {
           if (v.online && round.find((r) => r.validator === v.id).vote === 'yes') await v.commit(block);
         }
-        return { final: true, height: header.height, blockHash: block.hash, time: header.time, proposer: proposer.name, verdicts: round, signatures: block.votes.length };
+        return { final: true, height: header.height, blockHash: block.hash, time: header.time, proposer: proposer.name, verdicts: round, signatures: block.votes.length, required: this.quorum, validators: this.validators.length };
       }
     }
 
@@ -1035,7 +1121,7 @@ async function auditChain(blocks) {
 }
 
 // ---- scenario.mjs ----
-// CharterChain prototype: one synthetic voyage, step by step, plus the ways to try to break it.
+// CharterChain prototype: one scripted voyage, step by step, plus the integrity tests.
 // Every company, vessel, time and amount below is invented for the demonstration.
 
 
@@ -1102,10 +1188,14 @@ async function createWorld() {
     charterParty: { name: 'Charter-party (synthetic)', text: CHARTER_PARTY_TEXT, hash: await sha256Hex(CHARTER_PARTY_TEXT) },
     statementOfFacts: { name: 'Statement of Facts (synthetic)', text: STATEMENT_OF_FACTS_TEXT, hash: await sha256Hex(STATEMENT_OF_FACTS_TEXT) },
   };
-  return { ids, outsider, net, docs, termsHash: await hashObj(TERMS), stepIndex: 0, lastTx: null };
+  return { ids, outsider, net, docs, termsHash: await hashObj(TERMS), stepIndex: 0, lastTx: null, running: false };
 }
 
-/** Sign as one of the four members and submit. `at` moves the simulated ledger clock. */
+/**
+ * Sign as one of the four members and submit. `at` moves the scripted demo clock.
+ * The same scripted time is used as the signer's submission time and as the time the
+ * simulated validators record, so the demo cannot show a gap between the two.
+ */
 async function send(world, actor, type, data, at) {
   if (at) world.net.setClock(at);
   const identity = world.ids[actor];
@@ -1128,7 +1218,7 @@ const STEPS = [
   {
     actor: 'broker',
     title: 'Broker records the agreed terms',
-    detail: 'Laytime terms and the fingerprint of the charter-party go on the ledger. The document itself stays off-chain.',
+    detail: 'The laytime terms and a fingerprint of the charter-party are recorded. The document itself is not stored on the ledger.',
     run: (w) => [() => send(w, 'broker', 'PROPOSE_CHARTER', {
       terms: TERMS, termsHash: w.termsHash, docHash: w.docs.charterParty.hash,
       parties: { owner: w.ids.owner.id, charterer: w.ids.charterer.id, agent: w.ids.agent.id },
@@ -1143,25 +1233,25 @@ const STEPS = [
   {
     actor: 'charterer',
     title: 'Charterer signs the terms',
-    detail: 'With both signatures the charter is active. Neither side can later claim different terms.',
+    detail: 'Both parties have now signed the same terms fingerprint, so the charter is active.',
     run: (w) => [() => send(w, 'charterer', 'SIGN_TERMS', { termsHash: w.termsHash }, '2026-10-28T15:30:00Z')],
   },
   {
     actor: 'owner',
     title: 'Owner tenders Notice of Readiness',
-    detail: 'The master reports the vessel arrived and ready at 08:00 on 2 November. The ledger adds its own recorded-at time.',
+    detail: 'The owner claims the notice was tendered at 08:00 on 2 November. The record shows the claim and when it was recorded. Whether the notice is valid under the charter-party is a separate question.',
     run: (w) => [() => send(w, 'owner', 'RECORD_EVENT', { event: 'NOR_TENDERED', time: T.nor }, '2026-11-02T08:05:00Z')],
   },
   {
     actor: 'owner',
     title: 'Owner records loading commenced',
-    detail: 'Loading starts at 16:00 the same day.',
+    detail: 'The owner claims loading started at 16:00 the same day.',
     run: (w) => [() => send(w, 'owner', 'RECORD_EVENT', { event: 'LOADING_COMMENCED', time: T.commenced }, '2026-11-02T16:20:00Z')],
   },
   {
     actor: 'charterer',
     title: 'Charterer confirms both times',
-    detail: 'Two signed entries: the charterer accepts the Notice of Readiness time and the start of loading.',
+    detail: 'Two signed entries: the charterer confirms the owner’s time for the Notice of Readiness and for the start of loading.',
     run: (w) => [
       () => send(w, 'charterer', 'ACCEPT_EVENT', { event: 'NOR_TENDERED', time: T.nor }, '2026-11-02T17:00:00Z'),
       () => send(w, 'charterer', 'ACCEPT_EVENT', { event: 'LOADING_COMMENCED', time: T.commenced }, '2026-11-02T17:01:00Z'),
@@ -1170,59 +1260,69 @@ const STEPS = [
   {
     actor: 'owner',
     title: 'Owner records loading completed',
-    detail: 'The ship’s log says 02:00 on 7 November. On the owner’s figures the vessel is 36 hours over laytime.',
+    detail: 'The owner claims 02:00 on 7 November, from the ship’s log. On the owner’s times the vessel is 36 hours over laytime.',
     run: (w) => [() => send(w, 'owner', 'RECORD_EVENT', { event: 'LOADING_COMPLETED', time: T.completedOwner }, '2026-11-07T02:30:00Z')],
   },
   {
     actor: 'charterer',
-    title: 'Charterer disputes the completion time',
-    detail: 'The charterer records 20:00 on 6 November. Both entries stay. The contract separates the amount in dispute.',
+    title: 'Charterer submits a different completion time',
+    detail: 'The charterer claims 20:00 on 6 November. Both submissions stay on the record and the two calculations are shown side by side.',
     run: (w) => [() => send(w, 'charterer', 'COUNTER_EVENT', { event: 'LOADING_COMPLETED', time: T.completedCharterer, note: 'Per terminal, loading stopped at 20:00.' }, '2026-11-07T09:00:00Z')],
   },
   {
     actor: 'agent',
     title: 'Port agent attaches the Statement of Facts',
-    detail: 'Third-party evidence: the agent signs 23:00 on 6 November and the fingerprint of its document.',
+    detail: 'Supporting evidence: the agent signs 23:00 on 6 November and a fingerprint of its document. This changes neither party’s submission.',
     run: (w) => [() => send(w, 'agent', 'ATTACH_EVIDENCE', { event: 'LOADING_COMPLETED', time: T.completedAgent, evidenceHash: w.docs.statementOfFacts.hash, docName: w.docs.statementOfFacts.name }, '2026-11-07T12:00:00Z')],
   },
   {
     actor: 'owner',
-    title: 'Owner accepts the agent’s time',
-    detail: 'A new entry. The owner’s original 02:00 record stays visible.',
+    title: 'Owner corrects its completion time',
+    detail: 'A new entry that matches the port agent’s 23:00. The owner’s original 02:00 stays on the record.',
     run: (w) => [() => send(w, 'owner', 'ACCEPT_EVENT', { event: 'LOADING_COMPLETED', time: T.completedAgent }, '2026-11-08T09:00:00Z')],
   },
   {
     actor: 'charterer',
-    title: 'Charterer accepts the agent’s time',
-    detail: 'Both sides now hold the same time. The dispute is resolved and the contract can calculate one figure.',
+    title: 'Charterer corrects its completion time',
+    detail: 'A new entry that also matches 23:00. The two parties close the dispute themselves. The evidence alone did not.',
     run: (w) => [() => send(w, 'charterer', 'ACCEPT_EVENT', { event: 'LOADING_COMPLETED', time: T.completedAgent }, '2026-11-08T10:15:00Z')],
   },
   {
     actor: 'owner',
-    title: 'Owner signs the settlement amount',
-    detail: 'Every validator recalculates demurrage from the agreed times before it accepts the signature.',
+    title: 'Owner signs the calculated amount',
+    detail: 'The amount comes from the times both parties submitted. In this demo each simulated validator repeats the calculation before it signs.',
     run: (w) => [() => send(w, 'owner', 'SIGN_SETTLEMENT', settlementData(w), '2026-11-08T11:00:00Z')],
   },
   {
     actor: 'charterer',
-    title: 'Charterer signs the settlement amount',
-    detail: 'The amount is agreed and the record is closed. Payment itself is a bank transfer outside the ledger.',
+    title: 'Charterer signs the calculated amount',
+    detail: 'With both signatures the amount is agreed and the record is closed. Payment is a bank transfer outside the ledger.',
     run: (w) => [() => send(w, 'charterer', 'SIGN_SETTLEMENT', settlementData(w), '2026-11-08T14:00:00Z')],
   },
 ];
 
-/** Run the next step of the voyage. Returns the submissions made (one or two). */
+/**
+ * Run the next step of the voyage. Returns the submissions made (one or two).
+ * While a step is being submitted a second call does nothing and returns { skipped: true },
+ * so a double tap cannot submit the same step twice.
+ */
 async function runNextStep(world) {
   const step = STEPS[world.stepIndex];
   if (!step) return null;
-  const outcomes = [];
-  for (const action of step.run(world)) {
-    const outcome = await action();
-    outcomes.push(outcome);
-    if (!outcome.result.final) return { step, index: world.stepIndex, outcomes, completed: false };
+  if (world.running) return { step, index: world.stepIndex, outcomes: [], completed: false, skipped: true };
+  world.running = true;
+  try {
+    const outcomes = [];
+    for (const action of step.run(world)) {
+      const outcome = await action();
+      outcomes.push(outcome);
+      if (!outcome.result.final) return { step, index: world.stepIndex, outcomes, completed: false };
+    }
+    world.stepIndex++;
+    return { step, index: world.stepIndex - 1, outcomes, completed: true };
+  } finally {
+    world.running = false;
   }
-  world.stepIndex++;
-  return { step, index: world.stepIndex - 1, outcomes, completed: true };
 }
 
 async function runAllSteps(world) {
@@ -1235,7 +1335,7 @@ async function runAllSteps(world) {
   return all;
 }
 
-// ---------- ways to try to break it ----------
+// ---------- integrity tests: entries the rules should refuse ----------
 
 const later = (world) => world.net.clock;
 
@@ -1243,7 +1343,7 @@ const ATTACKS = [
   {
     key: 'unauthorised',
     title: 'Charterer tries to tender the Notice of Readiness',
-    kind: 'Unauthorised action',
+    kind: 'Wrong role',
     expect: 'UNAUTHORISED_ROLE',
     run: async (w) => {
       const tx = await makeTx(w.ids.charterer, { charterId: CHARTER_ID, type: 'RECORD_EVENT', data: { event: 'NOR_TENDERED', time: '2026-11-03T08:00:00Z' }, nonce: w.net.nextNonce(w.ids.charterer.id), declaredAt: later(w) });
@@ -1253,7 +1353,7 @@ const ATTACKS = [
   {
     key: 'outsider',
     title: 'A company that is not a member signs an entry',
-    kind: 'Unknown signer',
+    kind: 'Not a member',
     expect: 'UNKNOWN_SIGNER',
     run: async (w) => {
       const tx = await makeTx(w.outsider, { charterId: CHARTER_ID, type: 'RECORD_EVENT', data: { event: 'NOR_TENDERED', time: T.nor }, nonce: 0, declaredAt: later(w) });
@@ -1263,7 +1363,7 @@ const ATTACKS = [
   {
     key: 'replay',
     title: 'Someone resubmits an entry that is already recorded',
-    kind: 'Duplicate',
+    kind: 'Duplicate entry',
     expect: 'DUPLICATE',
     run: async (w) => w.net.submit(structuredClone(w.lastTx)),
   },
@@ -1282,7 +1382,7 @@ const ATTACKS = [
   {
     key: 'overclaim',
     title: 'Owner signs for USD 40,000 instead of the calculated amount',
-    kind: 'Amount not from the contract',
+    kind: 'Amount differs from the calculation',
     expect: ['AMOUNT_MISMATCH', 'NOT_AGREED', 'CHARTER_SETTLED'],
     run: async (w) => {
       const tx = await makeTx(w.ids.owner, { charterId: CHARTER_ID, type: 'SIGN_SETTLEMENT', data: { kind: 'DEMURRAGE', amountUsdCents: 4_000_000 }, nonce: w.net.nextNonce(w.ids.owner.id), declaredAt: later(w) });
@@ -1291,7 +1391,7 @@ const ATTACKS = [
   },
 ];
 
-/** Validator B (charterer-side) rewrites the demurrage rate in its own copy. */
+/** Simulated Validator B (charterer-side) changes the demurrage rate in its own copy. */
 async function tamperWithRate(world) {
   const v = world.net.validators[1];
   const done = await world.net.tamper(v.id, 1, (block) => {
@@ -1300,41 +1400,359 @@ async function tamperWithRate(world) {
   return { validator: v, done };
 }
 
-// ---- ui.mjs ----
-// CharterChain prototype: the screen. Everything it shows comes from ledger.mjs, contract.mjs and scenario.mjs.
+// ---- view.mjs ----
+// CharterChain prototype: what the screen says, as plain data.
+// No DOM in this file, so the tests can check every sentence the app shows:
+// the charter's current state, the action required next, and the last entry actually recorded
+// are three separate things and are built by three separate functions.
 
 
 
 
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-const ui = { world: null, tab: 'voyage', busy: false, stepNote: null, attackNotes: {}, tamperNote: null, audit: null, open: new Set() };
+const EVENT_PHRASE = {
+  NOR_TENDERED: 'the Notice of Readiness',
+  LOADING_COMMENCED: 'the start of loading',
+  LOADING_COMPLETED: 'the completion of loading',
+};
 
-const $ = (id) => document.getElementById(id);
-// Play stops here once, so the presenter can talk while the dispute is on screen.
-const DISPUTE_STEP = 8;
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-function esc(value) {
-  return String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-}
+/** "06 Nov 20:00". Day and hour are zero-padded so that times line up in a column. All times are UTC. */
 function when(iso) {
   const d = new Date(iso);
   const two = (n) => String(n).padStart(2, '0');
-  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`;
+  return `${two(d.getUTCDate())} ${MONTH_NAMES[d.getUTCMonth()]} ${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`;
 }
+
 function usd(cents) {
   return 'USD ' + (cents / 100).toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
+
 function hoursText(minutes) {
   const h = minutes / 60;
   return (Number.isInteger(h) ? h : h.toFixed(1)) + ' h';
 }
-function short(hash, n = 10) {
-  return hash.slice(0, n) + '…';
-}
+
 function amountText(r) {
   if (r.kind === 'NONE') return 'No demurrage, no despatch';
   return `${usd(r.amountUsdCents)} ${r.kind === 'DEMURRAGE' ? 'demurrage' : 'despatch'}`;
+}
+
+function capital(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function roleOfSigner(world, signerId) {
+  const m = world.net.registry.members.find((x) => x.id === signerId);
+  return m ? m.role : null;
+}
+
+/** One sentence saying what a recorded transaction did. Corrections are named as corrections. */
+function describeTx(world, tx) {
+  const c = charter(world);
+  const d = tx.body.data;
+  const who = ROLE_LABEL[roleOfSigner(world, tx.body.signer)] || 'A member';
+  switch (tx.body.type) {
+    case 'PROPOSE_CHARTER':
+      return `${who} recorded the charter terms`;
+    case 'SIGN_TERMS':
+      return `${who} signed the terms`;
+    case 'RECORD_EVENT':
+      return `${who} submitted a time for ${EVENT_PHRASE[d.event]}: ${when(d.time)}`;
+    case 'ACCEPT_EVENT':
+    case 'COUNTER_EVENT': {
+      const entry = c ? c.events[d.event].history.find((h) => h.txId === tx.id) : null;
+      if (entry && entry.corrects) {
+        return `${who} corrected its time for ${EVENT_PHRASE[d.event]} to ${when(d.time)} (original ${when(entry.corrects)} kept)`;
+      }
+      if (tx.body.type === 'ACCEPT_EVENT') return `${who} confirmed the time for ${EVENT_PHRASE[d.event]}: ${when(d.time)}`;
+      return `${who} submitted a different time for ${EVENT_PHRASE[d.event]}: ${when(d.time)}`;
+    }
+    case 'ATTACH_EVIDENCE':
+      return `${who} attached a Statement of Facts for ${EVENT_PHRASE[d.event]}: ${when(d.time)}`;
+    case 'SIGN_SETTLEMENT':
+      return `${who} signed the calculated amount: ${usd(d.amountUsdCents)} ${d.kind === 'DESPATCH' ? 'despatch' : 'demurrage'}`;
+    default:
+      return tx.body.type;
+  }
+}
+
+/** Everything the screen shows about one recorded block. */
+function entryOf(world, block) {
+  const tx = block.txs[0];
+  return {
+    height: block.header.height,
+    text: describeTx(world, tx),
+    role: roleOfSigner(world, tx.body.signer),
+    claimed: tx.body.data.time || null,
+    submittedAt: tx.body.declaredAt,
+    recordedAt: block.header.time,
+    signatures: block.votes.length,
+    required: world.net.quorum,
+    total: world.net.validators.length,
+    txId: tx.id,
+  };
+}
+
+function signatureText(e) {
+  return `signed by ${e.signatures} of ${e.total} simulated validators (${e.required} required)`;
+}
+
+/** The last transaction that was actually recorded. Null before the first one. */
+function lastRecorded(world) {
+  const chain = world.net.chain;
+  const tip = chain[chain.length - 1];
+  return tip.header.height === 0 ? null : entryOf(world, tip);
+}
+
+/**
+ * What happened to the submission the user just made. It describes the transactions that
+ * were recorded by that submission and nothing else.
+ */
+function confirmation(world, run) {
+  if (!run) return null;
+  if (run.skipped) return { kind: 'skipped', entries: [], text: 'A submission is already in progress. Nothing was submitted twice.' };
+  const chain = world.net.chain;
+  const entries = run.outcomes.filter((o) => o.result.final).map((o) => entryOf(world, chain[o.result.height]));
+  if (run.completed) return { kind: 'recorded', entries };
+  const last = run.outcomes[run.outcomes.length - 1].result;
+  return { kind: 'not-recorded', entries, code: last.code, reason: last.reason };
+}
+
+// ---------- current state ----------
+
+function statusView(world) {
+  const c = charter(world);
+  if (!c) return { text: 'Not recorded yet', tone: '' };
+  if (c.status === 'PROPOSED') return { text: `Terms: ${c.termsSignedBy.length} of 2 signed`, tone: '' };
+  if (c.status === 'SETTLED') return { text: 'Amount agreed', tone: 'good' };
+  const s = summarise(c);
+  const disputed = EVENTS.filter((n) => s.statuses[n] === 'DISPUTED').length;
+  if (disputed) return { text: disputed === 1 ? '1 time disputed' : `${disputed} times disputed`, tone: 'warn' };
+  if (s.allAgreed) return { text: 'Times agreed', tone: 'good' };
+  return { text: 'Active', tone: '' };
+}
+
+function sideLabel(r) {
+  return r.kind === 'DESPATCH' ? 'Despatch' : 'Demurrage';
+}
+function sideValue(r) {
+  return r.kind === 'NONE' ? 'None' : usd(r.amountUsdCents);
+}
+
+function workingLine(terms, r) {
+  const used = `${hoursText(r.usedMinutes)} used from ${when(r.laytimeStart)}, ${hoursText(r.allowedMinutes)} allowed`;
+  if (r.kind === 'DEMURRAGE') {
+    return `${used}, ${hoursText(r.overMinutes)} over. ${hoursText(r.overMinutes)} × USD ${terms.demurrageUsdPerDay.toLocaleString('en-US')} per day ÷ 24 h = ${usd(r.amountUsdCents)}.`;
+  }
+  if (r.kind === 'DESPATCH') {
+    return `${used}, ${hoursText(-r.overMinutes)} saved. ${hoursText(-r.overMinutes)} × USD ${terms.despatchUsdPerDay.toLocaleString('en-US')} per day ÷ 24 h = ${usd(r.amountUsdCents)}.`;
+  }
+  return `${used}. Nothing is due.`;
+}
+
+/**
+ * The calculation block: which amounts exist right now and how they were worked out.
+ * An amount is called agreed only when both parties have signed it.
+ */
+function amountsView(world) {
+  const c = charter(world);
+  if (!c) {
+    return { state: 'empty', tone: '', headline: 'No shared record yet', rows: [], notes: ['Until the broker records the terms, each company keeps its own times in its own files.'], formula: null, working: [] };
+  }
+  const s = summarise(c);
+  const terms = c.terms;
+  if (c.status === 'PROPOSED') {
+    return { state: 'terms', tone: '', headline: 'No calculation yet', rows: [], notes: ['Times can be submitted once owner and charterer have both signed the terms.'], formula: null, working: [] };
+  }
+  if (!s.owner) {
+    return { state: 'waiting', tone: '', headline: 'No calculation yet', rows: [], notes: ['The calculation needs three times: Notice of Readiness, start of loading and completion of loading.'], formula: null, working: [] };
+  }
+  const signatureRows = () => ['owner', 'charterer'].map((role) => {
+    const signed = Boolean(c.settlement && c.settlement.signedBy[role]);
+    return { label: `${ROLE_LABEL[role]} signature`, value: signed ? 'Signed' : 'Not signed', tone: signed ? 'good' : '' };
+  });
+
+  if (c.status === 'SETTLED') {
+    return {
+      state: 'settled', tone: 'good',
+      headline: `${amountText(c.settlement)} agreed`,
+      rows: signatureRows(),
+      notes: ['Both parties signed this amount. The record is closed. Payment is a bank transfer outside the ledger.'],
+      formula: null,
+      working: [workingLine(terms, s.agreed)],
+    };
+  }
+  if (s.allAgreed) {
+    return {
+      state: 'agreed-times', tone: 'good',
+      headline: amountText(s.agreed),
+      rows: signatureRows(),
+      notes: ['Calculated from the three times both parties submitted. It becomes the agreed amount when both parties sign it.'],
+      formula: null,
+      working: [workingLine(terms, s.agreed)],
+    };
+  }
+  if (s.anyDisputed) {
+    const working = [];
+    for (const name of EVENTS) {
+      if (s.statuses[name] !== 'DISPUTED') continue;
+      const pos = c.events[name].positions;
+      working.push(`${capital(EVENT_PHRASE[name])}: owner ${when(pos.owner.time)}, charterer ${when(pos.charterer.time)}.`);
+    }
+    working.push(`Owner’s times: ${workingLine(terms, s.owner)}`);
+    working.push(`Charterer’s times: ${workingLine(terms, s.charterer)}`);
+    let formula = null;
+    if (s.owner.kind === 'DEMURRAGE' && s.charterer.kind === 'DEMURRAGE') {
+      const cents = Math.round((s.differenceMinutes * terms.demurrageUsdPerDay * 100) / 1440);
+      if (cents === s.disputedCents) {
+        formula = {
+          title: `Why ${usd(cents)}`,
+          gap: `The two calculations differ by ${hoursText(s.differenceMinutes)} on demurrage, at USD ${terms.demurrageUsdPerDay.toLocaleString('en-US')} a day.`,
+          sum: `${hoursText(s.differenceMinutes)} × USD ${terms.demurrageUsdPerDay.toLocaleString('en-US')} ÷ 24 h = ${usd(cents)}`,
+        };
+      }
+    }
+    return {
+      state: 'disputed', tone: 'warn',
+      headline: `${usd(s.disputedCents)} disputed`,
+      rows: [
+        { label: `${sideLabel(s.owner)}, owner’s times`, value: sideValue(s.owner), tone: '' },
+        { label: `${sideLabel(s.charterer)}, charterer’s times`, value: sideValue(s.charterer), tone: '' },
+        { label: 'Disputed difference', value: usd(s.disputedCents), tone: 'warn' },
+      ],
+      notes: [
+        `${usd(s.commonCents)} is common to both calculations, but neither party has agreed to an amount. No money is held: the record shows claims and signatures, not funds.`,
+      ],
+      formula,
+      working,
+    };
+  }
+  return {
+    state: 'one-sided', tone: '',
+    headline: `${amountText(s.owner)} on the owner’s times`,
+    rows: [],
+    notes: ['The charterer has not yet answered every time, so this is one party’s figure.'],
+    formula: null,
+    working: [workingLine(terms, s.owner)],
+  };
+}
+
+/** Owner submission, charterer submission and supporting evidence, side by side, for each event. */
+function comparisonView(world) {
+  const c = charter(world);
+  return EVENTS.map((name) => {
+    const ev = c ? c.events[name] : null;
+    const st = ev ? eventStatus(ev) : 'NOT_RECORDED';
+    const cell = (role) => {
+      if (!ev || !ev.positions[role]) return null;
+      const mine = ev.history.filter((h) => h.by === role && h.kind !== 'ATTACH_EVIDENCE');
+      const current = mine[mine.length - 1];
+      return {
+        time: current.time,
+        earlier: mine.slice(0, -1).map((h) => h.time),
+        note: (mine.find((h) => h.note) || { note: '' }).note,
+      };
+    };
+    const owner = cell('owner');
+    const chartererCell = cell('charterer');
+    const evidence = ev ? ev.evidence.map((e) => ({ time: e.time, by: ROLE_LABEL[e.by] || e.by, doc: e.docName })) : [];
+    const chip = {
+      NOT_RECORDED: { text: 'Not submitted', tone: '' },
+      AWAITING: { text: owner ? 'Awaiting charterer' : 'Awaiting owner', tone: '' },
+      AGREED: { text: 'Agreed', tone: 'good' },
+      DISPUTED: { text: 'Disputed', tone: 'warn' },
+    }[st];
+    let note = '';
+    const corrected = (owner && owner.earlier.length > 0) || (chartererCell && chartererCell.earlier.length > 0);
+    if (st === 'DISPUTED') {
+      const changed = [['owner', owner], ['charterer', chartererCell]].filter(([, c]) => c.earlier.length > 0).map(([r]) => r);
+      if (changed.length === 2) note = 'Both parties have corrected their times and the times still differ.';
+      else if (changed.length === 1) note = `The ${changed[0]} has corrected its time. The ${changed[0] === 'owner' ? 'charterer' : 'owner'} has not, so the time is still disputed.`;
+      else if (evidence.length) note = 'Evidence is attached. Neither party has changed its submission, so the time is still disputed.';
+      else note = 'Both submissions are kept. Neither replaces the other.';
+    } else if (st === 'AGREED' && corrected) note = 'Closed by a correction from each party. The original submissions are kept.';
+    return { name, label: EVENT_LABEL[name], state: st, chip, owner, charterer: chartererCell, evidence, note };
+  });
+}
+
+/** What the selected participant has to do now. Separate from what was recorded last. */
+function nextActionView(world, viewer) {
+  const step = STEPS[world.stepIndex];
+  if (!step) return { done: true, number: STEPS.length, count: STEPS.length };
+  return {
+    done: false,
+    actor: step.actor,
+    actorLabel: ROLE_LABEL[step.actor],
+    viewer,
+    viewerLabel: ROLE_LABEL[viewer] || '',
+    mine: viewer === step.actor,
+    title: step.title,
+    detail: step.detail,
+    number: world.stepIndex + 1,
+    count: STEPS.length,
+  };
+}
+
+/** Recorded entries, newest first. Block 0 (the membership registry) is not a transaction and is left out. */
+function historyView(world) {
+  return world.net.chain.slice(1).reverse().map((block) => entryOf(world, block));
+}
+
+/** Result of an integrity test: the entry should be refused, for the expected reason, and the record should not move. */
+function testOutcome(result, heightBefore, heightAfter, expect) {
+  const expected = [].concat(expect);
+  if (result.final) {
+    return { passed: false, tone: 'bad', text: `Accepted in block ${result.height}. This entry should have been refused.` };
+  }
+  const refused = result.verdicts.filter((v) => v.vote === 'no').length;
+  const reachable = result.verdicts.filter((v) => v.vote !== 'offline').length;
+  const unchanged = heightAfter === heightBefore;
+  if (!expected.includes(result.code)) {
+    return { passed: false, tone: 'warn', text: `Not recorded, but not for the reason under test. ${result.reason}` };
+  }
+  return {
+    passed: unchanged,
+    tone: unchanged ? 'good' : 'bad',
+    text: `Refused by ${refused} of ${reachable} reachable simulated validators. ${result.reason} The record is unchanged at block ${heightAfter}.`,
+  };
+}
+
+// ---- ui.mjs ----
+// CharterChain prototype: the screen. It only draws what view.mjs, scenario.mjs and ledger.mjs report.
+
+
+
+
+
+const TABS = ['charter', 'history', 'verify', 'tests'];
+// Older links used the previous tab names.
+const TAB_ALIAS = { voyage: 'charter', ledger: 'history', audit: 'verify', break: 'tests' };
+const ROLES = ['broker', 'owner', 'charterer', 'agent'];
+
+const ui = {
+  world: null,
+  tab: 'charter',
+  busy: false, // a submission, a test or a check is running
+  viewer: 'broker', // the participant whose screen is shown
+  guide: false, // guided-demo control open
+  fresh: [], // block heights recorded by the latest submission from this screen
+  problem: null, // the latest submission from this screen was not recorded: why
+  tests: {},
+  tamper: null,
+  audit: null,
+  open: new Set(),
+};
+
+const $ = (id) => document.getElementById(id);
+// The guided demo stops here once, so the presenter can talk while the dispute is on screen.
+const DISPUTE_STEP = 8;
+
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function short(hash, n = 10) {
+  return hash.slice(0, n) + '…';
 }
 function memberOf(id) {
   return ui.world.net.registry.members.find((m) => m.id === id) || { name: 'Unknown', role: '?' };
@@ -1343,248 +1761,222 @@ function validatorLetter(id) {
   const v = ui.world.net.validators.find((x) => x.id === id);
   return v ? v.name.replace('Validator ', '') : '?';
 }
+const off = () => (ui.busy ? 'disabled' : '');
 
-// ---------- voyage ----------
+// ---------- charter: state, action required, last recorded entry, submissions ----------
 
-function charterStatus(c, s) {
-  if (!c) return ['Not on the ledger yet', ''];
-  if (c.status === 'PROPOSED') return [`Terms recorded, ${c.termsSignedBy.length} of 2 signatures`, ''];
-  if (c.status === 'SETTLED') return ['Settled', 'good'];
-  if (s.anyDisputed) return ['Active, one time in dispute', 'warn'];
-  return ['Active', 'good'];
-}
-
-function calcView(c, s) {
-  if (!c) return ['', 'No shared record yet', 'Owner, charterer and broker each keep their own timestamps and their own spreadsheet.'];
-  if (c.status === 'SETTLED') {
-    return ['good', `${amountText(c.settlement)}, settled`, 'Signed by owner and charterer. The record is closed. Payment is a bank transfer outside the ledger.'];
-  }
-  if (s.allAgreed) {
-    const a = s.agreed;
-    const signed = c.settlement && (c.settlement.signedBy.owner || c.settlement.signedBy.charterer);
-    const tail = signed ? 'Signed by one side, waiting for the other.' : 'Waiting for both signatures.';
-    return ['good', amountText(a), `All three times agreed. Laytime used ${hoursText(a.usedMinutes)} against ${hoursText(a.allowedMinutes)} allowed. ${tail}`];
-  }
-  if (s.anyDisputed && s.owner && s.charterer) {
-    return ['warn', `${usd(s.undisputedCents)} not in dispute`, `${usd(s.disputedCents)} is in dispute and held. Owner’s times give ${usd(s.owner.amountUsdCents)}, charterer’s give ${usd(s.charterer.amountUsdCents)}. The contract will not settle until the times match.`];
-  }
-  if (s.owner) return ['', `${amountText(s.owner)} on the owner’s times`, 'Not yet confirmed by the charterer.'];
-  if (c.status === 'PROPOSED') return ['', 'Terms on the ledger', 'Events can be recorded once owner and charterer have both signed.'];
-  return ['', 'Waiting for the three times', 'The contract needs Notice of Readiness, loading commenced and loading completed.'];
-}
-
-function eventRow(c, name) {
-  const ev = c ? c.events[name] : null;
-  const st = ev ? eventStatus(ev) : 'NOT_RECORDED';
-  const chip = { NOT_RECORDED: ['Not recorded', ''], AWAITING: ['Waiting for the other side', ''], AGREED: ['Agreed', 'good'], DISPUTED: ['Disputed', 'warn'] }[st];
-  let figures = '';
-  if (ev) {
-    const first = (role) => ev.history.find((h) => h.by === role && h.kind !== 'ATTACH_EVIDENCE');
-    const parts = [];
-    for (const role of ['owner', 'charterer']) {
-      const now = ev.positions[role];
-      if (!now) continue;
-      const original = first(role);
-      if (original && original.time !== now.time) parts.push(`<span class="old">${ROLE_LABEL[role]} first said <b>${when(original.time)}</b></span>`);
-      parts.push(`<span>${ROLE_LABEL[role]} <b>${when(now.time)}</b></span>`);
-    }
-    for (const e of ev.evidence) parts.push(`<span>Port agent <b>${when(e.time)}</b></span>`);
-    figures = `<div class="figures">${parts.join('')}</div>`;
-  }
-  return `<div class="event"><div class="event-head"><span class="event-name">${EVENT_LABEL[name]}</span><span class="status ${chip[1]}">${chip[0]}</span></div>${figures}</div>`;
-}
-
-function renderVoyage() {
-  const w = ui.world;
-  const c = charter(w);
-  const s = c ? summarise(c) : null;
-  const [statusText, statusTone] = charterStatus(c, s);
-  const [tone, big, body] = calcView(c, s);
-  const step = STEPS[w.stepIndex];
-  const done = w.stepIndex >= STEPS.length;
-  const pct = Math.round((w.stepIndex / STEPS.length) * 100);
-
-  const note = ui.stepNote ? `<div class="note ${ui.stepNote.tone}" role="status">${ui.stepNote.html}</div>` : '';
-  const stepCard = done
-    ? `<div class="eyebrow">Voyage complete</div>
-       <h3>One charter, ${w.net.chain.length - 1} signed entries, one agreed amount</h3>
-       <p class="sub">Before: three sets of private records. After: one history that all four validators hold and anyone with the file can check.</p>
-       <div class="progress"><i style="width:100%"></i></div>
-       ${note}
-       <div class="actions">
-         <button class="btn" data-go="break">Try to break it</button>
-         <button class="btn secondary" data-go="audit">Verify the ledger</button>
-         <button class="btn secondary" data-act="reset">Start again</button>
-       </div>`
-    : `<div class="row between"><span class="actor ${step.actor}">${ROLE_LABEL[step.actor]}</span><span class="sub" style="margin:0">Step ${w.stepIndex + 1} of ${STEPS.length}</span></div>
-       <h3 style="margin-top:10px">${esc(step.title)}</h3>
-       <p class="sub">${esc(step.detail)}</p>
-       <div class="progress"><i style="width:${pct}%"></i></div>
-       ${note}
-       <div class="actions">
-         <button class="btn" data-act="next" ${ui.busy ? 'disabled' : ''}>Sign as ${ROLE_LABEL[step.actor]} and submit</button>
-         <button class="btn secondary" data-act="play" ${ui.busy ? 'disabled' : ''}>${w.stepIndex < DISPUTE_STEP ? 'Play to the dispute' : 'Play to the end'}</button>
-       </div>`;
-
-  $('panel-voyage').innerHTML = `
-    <section class="card">${stepCard}</section>
-    <section class="card">
-      <div class="row between">
-        <div><div class="eyebrow">Charter ${CHARTER_ID}</div><h2>${esc(TERMS.vessel)}</h2></div>
-        <span class="status ${statusTone}">${statusText}</span>
-      </div>
-      <div class="calc ${tone}"><div class="eyebrow">Contract calculation</div><div class="big">${big}</div><p>${body}</p></div>
-      <div class="events">${EVENTS.map((n) => eventRow(c, n)).join('')}</div>
-      <p class="sub" style="margin-top:12px">${esc(TERMS.cargo)}, loading at ${esc(TERMS.loadPort)}. Demo Shipowner Ltd to Demo Charterer SA, fixed by Demo Shipbrokers.</p>
-      <div class="chips">
-        <span class="chip">Laytime <b>${TERMS.laytimeAllowedHours} h ${TERMS.laytimeBasis}</b></span>
-        <span class="chip">Starts <b>${TERMS.noticeHours} h after NOR</b></span>
-        <span class="chip">Demurrage <b>USD ${TERMS.demurrageUsdPerDay.toLocaleString('en-US')}/day</b></span>
-        <span class="chip">Despatch <b>USD ${TERMS.despatchUsdPerDay.toLocaleString('en-US')}/day</b></span>
-      </div>
-    </section>`;
-}
-
-// ---------- ledger ----------
-
-function describe(tx) {
-  const d = tx.body.data;
-  switch (tx.body.type) {
-    case 'PROPOSE_CHARTER': return 'Charter terms recorded';
-    case 'SIGN_TERMS': return 'Terms signed';
-    case 'RECORD_EVENT': return EVENT_LABEL[d.event];
-    case 'ACCEPT_EVENT': return `Accepted: ${EVENT_LABEL[d.event].toLowerCase()}`;
-    case 'COUNTER_EVENT': return `Disputed: ${EVENT_LABEL[d.event].toLowerCase()}`;
-    case 'ATTACH_EVIDENCE': return `Statement of Facts: ${EVENT_LABEL[d.event].toLowerCase()}`;
-    case 'SIGN_SETTLEMENT': return `Settlement signed, ${usd(d.amountUsdCents)}`;
-    default: return tx.body.type;
-  }
-}
-
-function blockView(block) {
-  const h = block.header;
-  const open = ui.open.has(h.height);
-  const total = ui.world.net.validators.length;
-  const votes = (block.votes || []).map((v) => validatorLetter(v.validator)).sort().join(' ');
-  if (h.height === 0) {
-    const reg = block.registry;
-    const body = open
-      ? `<dl>
-          <dt>Members admitted</dt><dd>${reg.members.map((m) => `${esc(m.name)} (${m.role}, key ${short(m.id, 8)})`).join('<br>')}</dd>
-          <dt>Validators</dt><dd>${reg.validators.map((v) => `${esc(v.name)}, ${esc(v.org)}`).join('<br>')}</dd>
-          <dt>Block hash</dt><dd class="mono">${block.hash}</dd>
-        </dl>`
-      : '';
-    return `<div class="block"><button data-block="0" aria-expanded="${open}"><span class="num">#0</span><span class="what">Membership registry</span><span class="sigs">${block.votes.length}/${total}</span><span class="meta">${reg.members.length} member companies, ${reg.validators.length} validators</span></button>${body}</div>`;
-  }
-  const tx = block.txs[0];
-  const m = memberOf(tx.body.signer);
-  const d = tx.body.data;
-  const body = open
-    ? `<dl>
-        <dt>Signed by</dt><dd>${esc(m.name)} (${m.role}), key ${short(m.id, 8)}</dd>
-        ${d.time ? `<dt>Time claimed by the signer</dt><dd>${when(d.time)} UTC</dd>` : ''}
-        <dt>Time recorded by the validators</dt><dd>${when(h.time)} UTC</dd>
-        ${d.note ? `<dt>Note</dt><dd>${esc(d.note)}</dd>` : ''}
-        ${d.docHash ? `<dt>Charter-party fingerprint (document kept off-chain)</dt><dd class="mono">${d.docHash}</dd>` : ''}
-        ${d.evidenceHash ? `<dt>Statement of Facts fingerprint (document kept off-chain)</dt><dd class="mono">${d.evidenceHash}</dd>` : ''}
-        <dt>Member signature (ECDSA P-256)</dt><dd class="mono">${short(tx.sig, 48)}</dd>
-        <dt>Transaction id (SHA-256)</dt><dd class="mono">${tx.id}</dd>
-        <dt>Merkle root (one entry in this block, so it equals the transaction id)</dt><dd class="mono">${h.merkleRoot}</dd>
-        <dt>Previous block hash</dt><dd class="mono">${h.prevHash}</dd>
-        <dt>Block hash</dt><dd class="mono">${block.hash}</dd>
-        <dt>Validator signatures on this block hash</dt><dd>${votes} (${block.votes.length} of ${total}, ${ui.world.net.quorum} needed)</dd>
-      </dl>`
+function amountsHtml(a) {
+  const rows = a.rows.length
+    ? `<table class="figs"><tbody>${a.rows.map((r) => `<tr class="${r.tone}"><th scope="row">${esc(r.label)}</th><td>${esc(r.value)}</td></tr>`).join('')}</tbody></table>`
     : '';
-  return `<div class="block"><button data-block="${h.height}" aria-expanded="${open}"><span class="num">#${h.height}</span><span class="what">${esc(describe(tx))}</span><span class="sigs">${block.votes.length}/${total}</span><span class="meta">${ROLE_LABEL[m.role] || m.role} · recorded ${when(h.time)} · ${short(block.hash)}</span></button>${body}</div>`;
+  const formula = a.formula ? `<p class="formula"><span class="ft">${esc(a.formula.title)}</span>${esc(a.formula.gap)}<span class="sum">${esc(a.formula.sum)}</span></p>` : '';
+  const notes = a.notes.map((n) => `<p class="fine">${esc(n)}</p>`).join('');
+  const working = a.working.length
+    ? `<details class="working"><summary>Full working</summary><ul>${a.working.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>`
+    : '';
+  return `<div class="amounts ${a.tone}">
+    <div class="label">Calculation</div>
+    <div class="headline">${esc(a.headline)}</div>
+    ${rows}${formula}${notes}${working}
+  </div>`;
 }
 
-function renderLedger() {
-  const net = ui.world.net;
-  const view = net.compare();
-  const tiles = net.validators.map((v, i) => {
-    const info = view[i];
-    let dot = '';
-    let state = `Online, block ${info.height}`;
-    if (!v.online) { dot = 'off'; state = `Offline since block ${info.height}`; }
-    else if (!info.matchesMajority) { dot = 'bad'; state = `Copy differs from block ${info.firstDifference}`; }
-    return `<div class="validator">
-      <div class="name"><span class="dot ${dot}"></span>${esc(v.name)}</div>
-      <div class="org">${esc(v.org)}</div>
-      <div class="state">${state}</div>
-      <button class="btn secondary small" data-toggle="${v.id}" ${ui.busy ? 'disabled' : ''}>${v.online ? 'Switch off' : 'Switch on'}</button>
-    </div>`;
-  }).join('');
-  const blocks = net.chain.slice().reverse().map(blockView).join('');
-  $('panel-ledger').innerHTML = `
-    <section class="card">
-      <div class="eyebrow">Simulated network</div>
-      <h2>Four validators, three signatures to be final</h2>
-      <p class="sub">Each validator checks every entry against its own copy before it signs. They run inside this page, not on separate machines.</p>
-      <div class="validators">${tiles}</div>
-    </section>
-    <section class="card">
-      <div class="eyebrow">Shared ledger</div>
-      <h2>${net.chain.length} block${net.chain.length === 1 ? '' : 's'}, newest first</h2>
-      <p class="sub">Tap a block to see its hashes and signatures.</p>
-      <div class="blocks">${blocks}</div>
-    </section>`;
-}
-
-// ---------- break it ----------
-
-function verdictNote(result, heightBefore) {
-  if (result.final) return { tone: 'warn', html: `<b>Accepted</b> in block ${result.height}. This was not expected.` };
-  const refused = result.verdicts.filter((v) => v.vote === 'no').length;
-  const online = result.verdicts.filter((v) => v.vote !== 'offline').length;
-  const who = refused ? `Refused by ${refused} of ${online} validators.` : 'Not final.';
-  return { tone: 'bad', html: `<b>${who}</b> ${esc(result.reason)} The ledger is unchanged at block ${heightBefore}.` };
-}
-
-function renderBreak() {
-  const w = ui.world;
-  const c = charter(w);
-  const ready = c && c.status !== 'PROPOSED';
-  const hint = ready ? '' : '<div class="note">Run the voyage until both sides have signed the terms (step 3). Then come back.</div>';
-  const attacks = ATTACKS.map((a) => {
-    const n = ui.attackNotes[a.key];
-    return `<div class="attack">
-      <div class="kind">${esc(a.kind)}</div>
-      <div class="title">${esc(a.title)}</div>
-      <button class="btn secondary small" data-attack="${a.key}" ${!ready || ui.busy ? 'disabled' : ''}>Sign and submit</button>
-      ${n ? `<div class="note ${n.tone}" role="status">${n.html}</div>` : ''}
-    </div>`;
-  }).join('');
-  const t = ui.tamperNote;
-  const b = w.net.validators[1];
-  const differs = !w.net.compare()[1].matchesMajority;
-  $('panel-break').innerHTML = `
-    <section class="card">
-      <div class="eyebrow">Rejected actions</div>
-      <h2>Try to get a bad entry onto the ledger</h2>
-      <p class="sub">Each button builds a real signed transaction and sends it to the four validators.</p>
-      ${hint}
-      <div class="attacks">${attacks}</div>
-    </section>
-    <section class="card">
-      <div class="eyebrow">Rewriting history</div>
-      <h2>A validator edits its own copy</h2>
-      <p class="sub">${esc(b.name)} is run by a charterer-side member. It changes the demurrage rate in block 1 from USD 20,000 to USD 2,000 a day and recomputes every hash after it.</p>
+function actionHtml(n) {
+  const who = `<div class="who" role="group" aria-label="View the charter as">${ROLES.map((r) => `<button data-viewer="${r}" aria-pressed="${ui.viewer === r}" ${off()}>${ROLE_LABEL[r]}</button>`).join('')}</div>`;
+  const problem = ui.problem
+    ? `<div class="note bad" role="alert"><b>Not recorded.</b> ${esc(ui.problem.reason)}${ui.problem.code === 'NO_QUORUM' ? ' Switch a validator back on under Integrity tests, then submit again.' : ''}</div>`
+    : '';
+  if (n.done) {
+    return `<section class="sheet action">
+      <div class="label">Action required</div>
+      <h2>None. The record for this charter is closed.</h2>
+      <p class="meta">${ui.world.net.chain.length - 1} signed entries. Both original completion times are still on the record next to the corrections.</p>
       <div class="actions">
-        <button class="btn secondary small" data-act="tamper" ${!ready || ui.busy || differs ? 'disabled' : ''}>Rewrite ${esc(b.name)}’s copy</button>
-        <button class="btn secondary small" data-act="repair" ${!differs || ui.busy ? 'disabled' : ''}>Repair it from the others</button>
+        <button class="btn" data-go="tests">Run integrity tests</button>
+        <button class="btn secondary" data-go="verify">Verify the record</button>
+        <button class="btn secondary" data-act="reset" ${off()}>Start again</button>
       </div>
-      ${t ? `<div class="note ${t.tone}" role="status">${t.html}</div>` : ''}
+    </section>`;
+  }
+  const body = n.mine
+    ? `<h2>${esc(n.title)}</h2>
+       <p class="meta">${esc(n.detail)}</p>
+       ${problem}
+       <div class="actions"><button class="btn" data-act="next" ${off()}>${ui.busy ? 'Submitting…' : `Sign as ${esc(n.actorLabel)} and submit`}</button></div>`
+    : `<h2>Nothing is required from the ${esc(n.viewerLabel.toLowerCase())} right now</h2>
+       <p class="meta">The next entry is the ${esc(n.actorLabel.toLowerCase())}’s: ${esc(n.title)}.</p>
+       ${problem}
+       <div class="actions"><button class="btn secondary" data-viewer="${n.actor}" ${off()}>View as ${esc(n.actorLabel)}</button></div>`;
+  return `<section class="sheet action">
+    <div class="label">Action required</div>
+    ${who}
+    ${body}
+  </section>`;
+}
+
+function lastHtml() {
+  const w = ui.world;
+  const last = lastRecorded(w);
+  if (!last) {
+    return `<section class="sheet last"><div class="label">Last recorded entry</div><p class="meta">Nothing has been recorded yet.</p></section>`;
+  }
+  const chain = w.net.chain;
+  const fresh = ui.fresh.filter((h) => chain[h]).map((h) => historyView(w).find((e) => e.height === h)).filter(Boolean);
+  const justNow = fresh.length > 0 && fresh[fresh.length - 1].height === last.height;
+  const entries = justNow ? fresh : [last];
+  const items = entries.map((e) => `<div class="recorded">
+      <p class="what">${esc(e.text)}</p>
+      <p class="fine">Block ${e.height}, ${esc(signatureText(e))}. Recorded ${when(e.recordedAt)} UTC on the demo clock.</p>
+    </div>`).join('');
+  return `<section class="sheet last ${justNow ? 'fresh' : ''}" role="status">
+    <div class="label">${justNow ? `<span class="tick">✓</span> Recorded just now` : 'Last recorded entry'}</div>
+    ${items}
+  </section>`;
+}
+
+function comparisonHtml() {
+  const rows = comparisonView(ui.world);
+  const cell = (c) => {
+    if (!c) return '<td class="empty">Not submitted</td>';
+    const earlier = c.earlier.map((t) => `<span class="was" title="Earlier submission, kept on the record"><s>${when(t)}</s> earlier</span>`).join('');
+    return `<td><span class="t">${when(c.time)}</span>${earlier}</td>`;
+  };
+  const evidence = (list) => (list.length
+    ? `<td>${list.map((e) => `<span class="t">${when(e.time)}</span><span class="src">${esc(e.by)}</span>`).join('')}</td>`
+    : '<td class="empty">None</td>');
+  const body = rows.map((r) => {
+    const said = [['Owner', r.owner], ['Charterer', r.charterer]]
+      .filter(([, c]) => c && c.note)
+      .map(([who, c]) => `<p class="fine">${who}’s note: “${esc(c.note)}”</p>`).join('');
+    return `<tbody class="${r.chip.tone}">
+      <tr class="ev"><th colspan="3" scope="rowgroup"><div class="evh"><span>${esc(r.label)}</span><span class="status ${r.chip.tone}">${esc(r.chip.text)}</span></div></th></tr>
+      <tr class="vals">${cell(r.owner)}${cell(r.charterer)}${evidence(r.evidence)}</tr>
+      ${r.note || said ? `<tr class="about"><td colspan="3">${r.note ? `<p class="fine">${esc(r.note)}</p>` : ''}${said}</td></tr>` : ''}
+    </tbody>`;
+  }).join('');
+  return `<section class="sheet subs">
+    <div class="label">Submissions</div>
+    <table class="cmp">
+      <thead><tr><th scope="col">Owner submission</th><th scope="col">Charterer submission</th><th scope="col">Supporting evidence</th></tr></thead>
+      ${body}
+    </table>
+    <p class="fine">Times are what each party claims, in UTC. A correction is a new entry. The earlier time stays on the record.</p>
+  </section>`;
+}
+
+function renderCharter() {
+  const w = ui.world;
+  const status = statusView(w);
+  const day = (n) => n.toLocaleString('en-US');
+  $('panel-charter').innerHTML = `
+    <section class="sheet lead">
+      <div class="head">
+        <div class="label">Charter ${CHARTER_ID}</div>
+        <span class="status ${status.tone}">${esc(status.text)}</span>
+      </div>
+      <h1>${esc(TERMS.vessel)}</h1>
+      <p class="meta">${esc(TERMS.cargo)}, loading at ${esc(TERMS.loadPort)}</p>
+      ${amountsHtml(amountsView(w))}
+      <details class="terms">
+        <summary>Charter terms and parties</summary>
+        <dl>
+          <div><dt>Laytime</dt><dd>${TERMS.laytimeAllowedHours} h ${TERMS.laytimeBasis}</dd></div>
+          <div><dt>Starts</dt><dd>${TERMS.noticeHours} h after notice</dd></div>
+          <div><dt>Demurrage</dt><dd>USD ${day(TERMS.demurrageUsdPerDay)} a day</dd></div>
+          <div><dt>Despatch</dt><dd>USD ${day(TERMS.despatchUsdPerDay)} a day</dd></div>
+        </dl>
+        <p class="fine">Owner Demo Shipowner Ltd. Charterer Demo Charterer SA. Broker Demo Shipbrokers. Port agent Demo Port Agency.</p>
+      </details>
     </section>
-    <section class="card">
-      <div class="eyebrow">Failures</div>
-      <h2>Switch validators off</h2>
-      <p class="sub">With one validator off, entries are still final on three signatures. With two off, nothing is recorded until one returns. The switches are on the Ledger tab.</p>
-      <div class="actions"><button class="btn secondary small" data-go="ledger">Open the validators</button></div>
+    ${actionHtml(nextActionView(w, ui.viewer))}
+    ${lastHtml()}
+    ${comparisonHtml()}`;
+}
+
+// ---------- guided demo (optional) ----------
+
+function renderGuide() {
+  const w = ui.world;
+  const done = w.stepIndex >= STEPS.length;
+  $('guide-toggle').setAttribute('aria-pressed', String(ui.guide));
+  if (!ui.guide) {
+    $('guide').className = 'guide';
+    $('guide').innerHTML = '';
+    document.body.classList.remove('guided');
+    return;
+  }
+  const pct = Math.round((w.stepIndex / STEPS.length) * 100);
+  const label = done ? `Guided demo: all ${STEPS.length} steps done` : `Guided demo: step ${w.stepIndex + 1} of ${STEPS.length}`;
+  const next = done ? '' : `<span class="guide-next">Next: ${esc(STEPS[w.stepIndex].title)}</span>`;
+  const last = lastRecorded(w);
+  const fresh = last && ui.fresh.includes(last.height);
+  const recorded = fresh ? `<span class="guide-done"><span class="tick">✓</span> Recorded: ${esc(last.text)}</span>` : '';
+  const buttons = done
+    ? `<button class="btn small" data-act="reset" ${off()}>Start again</button>`
+    : `<button class="btn small" data-act="next" ${off()}>Next step</button>
+       <button class="btn small secondary" data-act="play" ${off()}>${w.stepIndex < DISPUTE_STEP ? 'Play to the dispute' : 'Play to the end'}</button>`;
+  $('guide').className = 'guide open';
+  $('guide').innerHTML = `<div class="guide-bar">
+      <div class="progress"><i style="width:${pct}%"></i></div>
+      <div class="guide-text"><b>${label}</b>${recorded}${next}</div>
+      <div class="guide-buttons">${buttons}<button class="btn small quiet" data-act="guide">Hide</button></div>
+    </div>`;
+  document.body.classList.add('guided');
+}
+
+// ---------- transaction history ----------
+
+function entryHtml(e) {
+  const w = ui.world;
+  const block = w.net.chain[e.height];
+  const open = ui.open.has(e.height);
+  let body = '';
+  if (open) {
+    const tx = block.txs[0];
+    const m = memberOf(tx.body.signer);
+    const d = tx.body.data;
+    const votes = (block.votes || []).map((v) => validatorLetter(v.validator)).sort().join(' ');
+    body = `<dl>
+      <dt>Signed by</dt><dd>${esc(m.name)} (${esc(m.role)}), key ${short(m.id, 8)}</dd>
+      ${d.time ? `<dt>Claimed event time</dt><dd>${when(d.time)} UTC. This is the signer’s claim about when the event happened.</dd>` : ''}
+      <dt>Submitted</dt><dd>${when(e.submittedAt)} UTC, as stated by the signer</dd>
+      <dt>Recorded</dt><dd>${when(e.recordedAt)} UTC, block ${e.height}. In this demo both times come from one scripted clock.</dd>
+      ${d.note ? `<dt>Note from the signer</dt><dd>${esc(d.note)}</dd>` : ''}
+      ${d.docHash ? `<dt>Charter-party fingerprint (the document is not on the ledger)</dt><dd class="mono">${d.docHash}</dd>` : ''}
+      ${d.evidenceHash ? `<dt>Statement of Facts fingerprint (the document is not on the ledger)</dt><dd class="mono">${d.evidenceHash}</dd>` : ''}
+      <dt>Member signature (ECDSA P-256)</dt><dd class="mono">${short(tx.sig, 48)}</dd>
+      <dt>Transaction id (SHA-256)</dt><dd class="mono">${tx.id}</dd>
+      <dt>Previous block hash</dt><dd class="mono">${block.header.prevHash}</dd>
+      <dt>Block hash</dt><dd class="mono">${block.hash}</dd>
+      <dt>Validator signatures on this block hash</dt><dd>${votes}: ${e.signatures} of ${e.total} simulated validators, ${e.required} required</dd>
+    </dl>`;
+  }
+  const claimed = e.claimed ? `<span>Claimed <b>${when(e.claimed)}</b></span>` : '';
+  return `<div class="entry"><button data-block="${e.height}" aria-expanded="${open}">
+      <span class="num">${e.height}</span>
+      <span class="what">${esc(e.text)}</span>
+      <span class="times">${claimed}<span>Recorded <b>${when(e.recordedAt)}</b></span><span>${e.signatures} of ${e.total} signatures</span></span>
+    </button>${body}</div>`;
+}
+
+function renderHistory() {
+  const w = ui.world;
+  const entries = historyView(w);
+  const reg = w.net.chain[0].registry;
+  const list = entries.length
+    ? entries.map(entryHtml).join('')
+    : '<p class="meta">No entries yet. The first one is the broker recording the terms.</p>';
+  $('panel-history').innerHTML = `
+    <section class="sheet">
+      <div class="label">Transaction history</div>
+      <h2>${entries.length} signed ${entries.length === 1 ? 'entry' : 'entries'}${entries.length > 1 ? ', newest first' : ''}</h2>
+      <p class="fine">An entry holds three different times: the time the signer claims for the event, the time it was submitted and the time it was recorded. A recorded entry shows that a claim was made, by whom and in what order. It does not show that the claim is true, or that a notice met the charter-party’s requirements.</p>
+      <div class="entries">${list}</div>
+      <p class="fine">Block 0 holds the membership registry: ${reg.members.length} member companies and ${reg.validators.length} validators.</p>
     </section>`;
 }
 
-// ---------- audit ----------
+// ---------- verification tools ----------
 
 async function runAudit() {
   const w = ui.world;
@@ -1599,120 +1991,212 @@ async function runAudit() {
   ui.audit = { audit, same, total: view.length, odd, docs, at: w.net.chain.length };
 }
 
-const LABELS = `
-  <div class="labels">
-    <div class="real"><h3>Runs for real in this page</h3><ul>
-      <li>SHA-256 hashes and ECDSA P-256 signatures from the browser’s own cryptography (WebCrypto).</li>
-      <li>Every entry is signed with a private key that cannot be exported from the page, and every validator verifies that signature.</li>
-      <li>Blocks linked by hash, each with a Merkle root, and an audit that recomputes all of it from the first block.</li>
-      <li>The charter rules and the laytime calculation, run separately by each of the four validators.</li>
-    </ul></div>
-    <div class="sim"><h3>Simulated</h3><ul>
-      <li>The network. The four validators are objects in this page’s memory, not machines owned by separate companies.</li>
-      <li>The vote. A simple three-of-four signature rule stands in for a full Byzantine fault tolerant protocol.</li>
-      <li>The clock, the companies, the vessel, the times and the amounts. All invented. One browser holds all four company keys.</li>
-      <li>Your phone is a client, not a validator. Nothing is shared between phones and nothing is kept when you close the page.</li>
-    </ul></div>
-    <div class="prop"><h3>Proposed for production, not built</h3><ul>
-      <li>A permissioned ledger with validators run by separate organisations from the owner, charterer and broker sides.</li>
-      <li>Charter content shared only between the parties to that charter, with fingerprints on the common ledger.</li>
-      <li>Member onboarding with identity and sanctions checks, and a governance board for upgrades and key revocation.</li>
-    </ul></div>
-    <div class="dep"><h3>Depends on things outside the ledger</h3><ul>
-      <li>Honest inputs. The ledger shows who signed a time, not whether the time is true.</li>
-      <li>A charter-party clause that accepts this record as evidence, and arbitration for whatever stays disputed.</li>
-      <li>Payment, which remains a bank transfer.</li>
-    </ul></div>
-  </div>`;
+function copiesHtml(withSwitches) {
+  const net = ui.world.net;
+  const view = net.compare();
+  return `<div class="copies">${net.validators.map((v, i) => {
+    const info = view[i];
+    let dot = '';
+    let state = `Block ${info.height}, matches the others`;
+    if (!v.online) { dot = 'off'; state = `Switched off at block ${info.height}`; }
+    else if (!info.matchesMajority) { dot = 'bad'; state = `Differs from block ${info.firstDifference}`; }
+    const sw = withSwitches ? `<button class="btn secondary small" data-toggle="${v.id}" ${off()}>${v.online ? 'Switch off' : 'Switch on'}</button>` : '';
+    return `<div class="copy"><div><div class="name"><span class="dot ${dot}"></span>${esc(v.name)}</div><div class="fine">${esc(v.org.charAt(0).toUpperCase() + v.org.slice(1))}. ${state}.</div></div>${sw}</div>`;
+  }).join('')}</div>`;
+}
 
-function renderAudit() {
+function renderVerify() {
   const a = ui.audit;
   let results = '';
   if (a) {
     const k = a.audit.counts;
-    const stale = a.at !== ui.world.net.chain.length ? '<div class="note">The ledger has changed since this check. Run it again.</div>' : '';
+    const stale = a.at !== ui.world.net.chain.length ? '<div class="note">The record has changed since this check. Run it again.</div>' : '';
     const line = (ok, text) => `<li class="${ok ? '' : 'bad'}"><span class="mark">${ok ? '✓' : '✗'}</span><span>${text}</span></li>`;
     const problems = a.audit.problems.slice(0, 4).map((p) => line(false, `Block ${p.height}, ${esc(p.check)}: ${esc(p.detail)}`)).join('');
     results = `<ul class="checks" role="status">
       ${line(a.audit.ok, a.audit.ok ? `${k.blocks} blocks, each pointing to the hash of the one before` : `Problems found in ${a.audit.problems.length} check${a.audit.problems.length === 1 ? '' : 's'}`)}
-      ${a.audit.ok ? line(true, `${k.transactions} entries match their Merkle roots and transaction ids`) : problems}
+      ${a.audit.ok ? line(true, `${k.transactions} entries match their transaction ids and Merkle roots`) : problems}
       ${a.audit.ok ? line(true, `${k.memberSignatures} of ${k.transactions} member signatures valid`) : ''}
       ${a.audit.ok ? line(true, `${k.validatorSignatures} validator signatures valid, at least ${a.audit.quorum} on every block`) : ''}
       ${a.audit.ok ? line(true, 'Every entry passes the charter rules when replayed from the first block') : ''}
-      ${line(a.same === a.total, `${a.same} of ${a.total} validator copies end on the same block hash${a.odd.length ? '. ' + esc(a.odd.join('. ')) + '.' : ''}`)}
-      ${a.docs.length ? line(a.docs.every(Boolean), `${a.docs.filter(Boolean).length} of ${a.docs.length} off-chain documents match their fingerprint on the ledger`) : ''}
+      ${line(a.same === a.total, `${a.same} of ${a.total} simulated copies end on the same block hash${a.odd.length ? '. ' + esc(a.odd.join('. ')) + '.' : ''}`)}
+      ${a.docs.length ? line(a.docs.every(Boolean), `${a.docs.filter(Boolean).length} of ${a.docs.length} documents match their fingerprint on the record`) : ''}
     </ul>${stale}`;
   }
-  $('panel-audit').innerHTML = `
-    <section class="card">
-      <div class="eyebrow">Independent verification</div>
-      <h2>Check the ledger without trusting this screen</h2>
-      <p class="sub">The audit uses only the blocks and the public keys in block 0. It needs no private key and no access to the validators.</p>
+  $('panel-verify').innerHTML = `
+    <section class="sheet">
+      <div class="label">Verification</div>
+      <h2>Check the record without trusting this screen</h2>
+      <p class="meta">The check uses only the blocks and the public keys in block 0. It needs no private key.</p>
       <div class="actions">
-        <button class="btn" data-act="audit" ${ui.busy ? 'disabled' : ''}>Verify the whole ledger</button>
-        <button class="btn secondary" data-act="download">Download the ledger file</button>
+        <button class="btn" data-act="audit" ${off()}>Verify the whole record</button>
+        <button class="btn secondary" data-act="download">Download the record file</button>
       </div>
       ${results}
-      <p class="sub" style="margin-top:12px">The same check runs outside the browser: <span class="mono">node verify.mjs charterchain-ledger.json</span></p>
+      <p class="fine">A passing check means the record is internally consistent and correctly signed. It does not mean the claimed times are true, and a file cannot prove that it is complete.</p>
+      <p class="fine">The same check runs outside the browser: <span class="mono">node verify.mjs charterchain-ledger.json</span></p>
     </section>
-    <section class="card">
-      <div class="eyebrow">Read this before you believe it</div>
-      <h2>What this prototype is and is not</h2>
-      ${LABELS}
+    <section class="sheet">
+      <div class="label">Copies</div>
+      <h2>Four simulated copies of the record</h2>
+      <p class="meta">Each simulated validator keeps its own copy. They all run inside this page.</p>
+      ${copiesHtml(false)}
     </section>`;
 }
+
+// ---------- integrity tests ----------
+
+function renderTests() {
+  const w = ui.world;
+  const c = charter(w);
+  const ready = c && c.status !== 'PROPOSED';
+  const hint = ready ? '' : '<div class="note">Run the voyage until both parties have signed the terms (step 3). Then come back.</div>';
+  const tests = ATTACKS.map((a) => {
+    const n = ui.tests[a.key];
+    return `<div class="test">
+      <div class="test-head"><div><div class="kind">${esc(a.kind)}</div><div class="title">${esc(a.title)}</div></div>
+      <button class="btn secondary small" data-test="${a.key}" ${!ready || ui.busy ? 'disabled' : ''}>Run test</button></div>
+      ${n ? `<div class="note ${n.tone}" role="status"><b>${n.passed ? 'Passed.' : 'Not passed.'}</b> ${esc(n.text)}</div>` : ''}
+    </div>`;
+  }).join('');
+  const t = ui.tamper;
+  const b = w.net.validators[1];
+  const differs = !w.net.compare()[1].matchesMajority;
+  $('panel-tests').innerHTML = `
+    <section class="sheet">
+      <div class="label">Integrity tests</div>
+      <h2>Entries the rules should refuse</h2>
+      <p class="meta">Each test builds a real signed entry and submits it to the four simulated validators. A test passes when the entry is refused and the record does not change.</p>
+      ${hint}
+      <div class="tests">${tests}</div>
+    </section>
+    <section class="sheet">
+      <div class="label">Changed copy</div>
+      <h2>One validator changes its own copy</h2>
+      <p class="meta">${esc(b.name)} stands for a charterer-side member. It changes the demurrage rate in block 1 from USD 20,000 to USD 2,000 a day and recomputes every hash after it.</p>
+      <div class="actions">
+        <button class="btn secondary small" data-act="tamper" ${!ready || ui.busy || differs ? 'disabled' : ''}>Change ${esc(b.name)}’s copy</button>
+        <button class="btn secondary small" data-act="repair" ${!differs || ui.busy ? 'disabled' : ''}>Restore it from the others</button>
+      </div>
+      ${t ? `<div class="note ${t.tone}" role="status">${t.html}</div>` : ''}
+      <p class="fine">This shows that one changed copy is detectable by comparison and by the check. It is not a test of a real network under attack.</p>
+    </section>
+    <section class="sheet">
+      <div class="label">Availability</div>
+      <h2>Switch simulated validators off</h2>
+      <p class="meta">An entry needs ${w.net.quorum} of ${w.net.validators.length} signatures. With one validator off, entries are still recorded. With two off, nothing is recorded until one returns. All four run in this one browser tab, so the tab itself is a single point of failure for the demo.</p>
+      ${copiesHtml(true)}
+    </section>
+    <section class="sheet">
+      <div class="label">Reset</div>
+      <p class="meta">Starts a new voyage with new keys. Nothing from this run is kept.</p>
+      <div class="actions"><button class="btn secondary small" data-act="reset" ${off()}>Start again</button></div>
+    </section>`;
+}
+
+// ---------- about this demo ----------
+
+const ABOUT = `
+  <div class="about-list">
+    <div class="real"><h3>Runs for real in this page</h3><ul>
+      <li>SHA-256 hashes and ECDSA P-256 signatures from the browser’s own cryptography (WebCrypto).</li>
+      <li>Every entry is signed with a key that cannot be exported from the page, and every simulated validator checks that signature.</li>
+      <li>Blocks linked by hash, and a check that recomputes all of it from the first block.</li>
+      <li>The charter rules and the laytime arithmetic.</li>
+    </ul></div>
+    <div class="sim"><h3>Simulated</h3><ul>
+      <li><b>The network.</b> The four validators are objects in this page’s memory. One browser tab is one point of failure.</li>
+      <li><b>Agreement.</b> A quorum workflow: one proposer at a time, and an entry is recorded when at least three of four simulated validators sign the same block. It is not a Byzantine fault tolerant protocol. It has no competing proposals, no handling of conflicting votes, no rounds, no locking and no view change.</li>
+      <li><b>Confidentiality.</b> None. All four simulated validators receive every input, and each repeats the rules and the calculation.</li>
+      <li><b>The clock.</b> Scripted. Submission time and recording time are the same scripted value.</li>
+      <li><b>Everything else.</b> The companies, vessel, times and amounts are invented. One browser holds every company’s key. Your phone is a client, not a validator, and nothing is shared between phones.</li>
+    </ul></div>
+    <div class="prop"><h3>Proposed for production, not built</h3><ul>
+      <li>A permissioned ledger whose validators are run by separately controlled organisations, using an established Byzantine fault tolerant protocol.</li>
+      <li>Private inputs held only by the parties to a charter. Their nodes check the calculation, and both parties authorise an outcome by signing it.</li>
+      <li>Other validators would see fingerprints, signatures and order. They could check who signed and in what sequence. They could not recalculate anything from a fingerprint.</li>
+      <li>Member onboarding with identity and sanctions checks, and a governance body for upgrades and key revocation.</li>
+    </ul></div>
+    <div class="dep"><h3>What a recorded entry does not prove</h3><ul>
+      <li>That a claimed time is true. The record shows who claimed it and when the claim was recorded.</li>
+      <li>That a notice was valid or on time under the charter-party. That is decided under the contract and its governing law.</li>
+      <li>That anything was paid. Payment remains a bank transfer.</li>
+    </ul></div>
+  </div>`;
 
 // ---------- actions ----------
 
 function render() {
-  renderVoyage();
-  renderLedger();
-  renderBreak();
-  renderAudit();
-  for (const name of ['voyage', 'ledger', 'break', 'audit']) {
+  renderCharter();
+  renderHistory();
+  renderVerify();
+  renderTests();
+  renderGuide();
+  for (const name of TABS) {
     $('panel-' + name).hidden = name !== ui.tab;
     $('tab-' + name).setAttribute('aria-selected', String(name === ui.tab));
   }
 }
 
 function go(tab) {
-  ui.tab = tab;
+  ui.tab = TAB_ALIAS[tab] || tab;
   render();
   window.scrollTo({ top: 0 });
 }
 
-function stepNoteFor(run) {
-  const last = run.outcomes[run.outcomes.length - 1].result;
-  if (!run.completed) return { tone: 'warn', html: `<b>Not final.</b> ${esc(last.reason)} Switch a validator back on in the Ledger tab and submit again.` };
-  const blocks = run.outcomes.map((o) => o.result.height);
-  const label = blocks.length > 1 ? `blocks ${blocks.join(' and ')}` : `block ${blocks[0]}`;
-  return { tone: 'good', html: `<b>Final in ${label}.</b> ${esc(run.step.title)}: ${last.signatures} of ${ui.world.net.validators.length} validators signed, recorded ${when(last.time)} UTC.` };
+/** Record what the latest submission from this screen did, then show the next participant. */
+function afterRun(run) {
+  const result = confirmation(ui.world, run);
+  if (!result || result.kind === 'skipped') return;
+  ui.fresh = result.entries.map((e) => e.height);
+  ui.problem = result.kind === 'not-recorded' ? { code: result.code, reason: result.reason } : null;
+  const next = STEPS[ui.world.stepIndex];
+  if (next && result.kind === 'recorded') ui.viewer = next.actor;
 }
 
 async function guarded(fn) {
   if (ui.busy) return;
   ui.busy = true;
+  render();
   try { await fn(); } finally { ui.busy = false; render(); }
 }
 
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Signing is fast, so a double tap could land on two different steps. After a submission
+// finishes, further taps on a submit button are ignored for a moment.
+const TAP_LOCK_MS = 700;
+let tapLockedUntil = 0;
+async function submitOnce(fn) {
+  if (ui.busy || performance.now() < tapLockedUntil) return;
+  try { await guarded(fn); } finally { tapLockedUntil = performance.now() + TAP_LOCK_MS; }
+}
+
 async function act(name) {
   const w = ui.world;
   if (name === 'next') {
-    await guarded(async () => { ui.stepNote = stepNoteFor(await runNextStep(w)); });
+    await submitOnce(async () => {
+      const step = STEPS[w.stepIndex];
+      if (step) ui.viewer = step.actor;
+      afterRun(await runNextStep(w));
+    });
   } else if (name === 'play') {
-    await guarded(async () => {
+    await submitOnce(async () => {
       const stopAt = w.stepIndex < DISPUTE_STEP ? DISPUTE_STEP : STEPS.length;
       while (w.stepIndex < stopAt) {
+        ui.viewer = STEPS[w.stepIndex].actor;
         const run = await runNextStep(w);
-        ui.stepNote = stepNoteFor(run);
+        afterRun(run);
         render();
         if (!run.completed) break;
         if (w.stepIndex < stopAt) await pause(650);
       }
     });
+  } else if (name === 'guide') {
+    ui.guide = !ui.guide;
+    render();
   } else if (name === 'reset') {
+    if (ui.busy) return;
     await start();
   } else if (name === 'tamper') {
     await guarded(async () => {
@@ -1720,13 +2204,13 @@ async function act(name) {
       const own = await auditChain(validator.chain);
       const kinds = [...new Set(own.problems.map((p) => p.check))];
       const others = w.net.compare().filter((v) => v.matchesMajority).length;
-      ui.tamperNote = { tone: 'bad', html: `<b>Detected.</b> ${esc(validator.name)}’s copy now differs from the other ${others} from block 1. Its own audit fails on: ${esc(kinds.join(', '))}. It could re-sign with its own key but not with the broker’s or the other validators’. New entries are still final on three signatures without it.` };
+      ui.tamper = { tone: 'good', html: `<b>Detected.</b> ${esc(validator.name)}’s copy now differs from the other ${others} from block 1. Its own check fails on: ${esc(kinds.join(', '))}. It could re-sign with its own key but not with the broker’s or the other validators’. New entries are still recorded on three signatures without it.` };
     });
   } else if (name === 'repair') {
     await guarded(async () => {
       const b = w.net.validators[1];
       const ok = await w.net.resync(b.id);
-      ui.tamperNote = { tone: ok ? 'good' : 'warn', html: ok ? `<b>Repaired.</b> ${esc(b.name)} audited the copy held by the others and adopted it. All four copies match again.` : 'No healthy copy was available to repair from.' };
+      ui.tamper = { tone: ok ? 'good' : 'warn', html: ok ? `<b>Restored.</b> ${esc(b.name)} checked the copy held by the others and replaced its own with it. All four copies match again.` : 'No healthy copy was available to restore from.' };
     });
   } else if (name === 'audit') {
     await guarded(runAudit);
@@ -1742,13 +2226,16 @@ async function act(name) {
   }
 }
 
-async function attack(key) {
+async function runTest(key) {
   const w = ui.world;
   const a = ATTACKS.find((x) => x.key === key);
-  await guarded(async () => {
-    const before = w.net.chain.length - 1;
-    ui.attackNotes[key] = verdictNote(await a.run(w), before);
-  });
+  const before = w.net.chain.length - 1;
+  const result = await a.run(w);
+  ui.tests[key] = testOutcome(result, before, w.net.chain.length - 1, a.expect);
+}
+
+async function test(key) {
+  await guarded(() => runTest(key));
 }
 
 async function toggle(id) {
@@ -1756,42 +2243,63 @@ async function toggle(id) {
   await guarded(() => ui.world.net.setOnline(id, !v.online));
 }
 
+function viewAs(role) {
+  if (ui.busy || !ROLES.includes(role)) return;
+  ui.viewer = role;
+  render();
+}
+
+function openAbout() {
+  $('about-body').innerHTML = ABOUT;
+  $('about').showModal();
+}
+
 /**
- * Deep links, used to capture the fallback screenshots from real runs.
- * Example: index.html#step=8&tab=voyage  or  #step=13&attack=unauthorised,replay&tab=break
- * Keys: step (0 to 13), attack (comma list), tamper, off (validator letters), next, audit, open (block number), tab, what,
+ * Deep links, used to capture the fallback screenshots from real runs and to open the page ready to present.
+ * Example: index.html#step=8&guide   or   #step=13&test=unauthorised,replay&tab=tests
+ * Keys: step (0 to 13), test (comma list), tamper, off (validator letters), next, audit, open (block number),
+ * tab (charter, history, verify, tests), viewer (broker, owner, charterer, agent), guide, about, only (lead, submissions),
  * w (page width in px, because headless Chrome cannot open a window narrower than 500 px).
  */
 async function applyDeepLink() {
   const p = new URLSearchParams(location.hash.slice(1));
   const w = ui.world;
   const steps = Math.min(Number(p.get('step')) || 0, STEPS.length);
-  for (let i = 0; i < steps; i++) ui.stepNote = stepNoteFor(await runNextStep(w));
-  for (const key of (p.get('attack') || '').split(',').filter(Boolean)) {
-    const a = ATTACKS.find((x) => x.key === key);
-    if (a) ui.attackNotes[key] = verdictNote(await a.run(w), w.net.chain.length - 1);
+  for (let i = 0; i < steps; i++) await runNextStep(w);
+  if (STEPS[w.stepIndex]) ui.viewer = STEPS[w.stepIndex].actor;
+  for (const key of (p.get('test') || p.get('attack') || '').split(',').filter(Boolean)) {
+    if (ATTACKS.find((x) => x.key === key)) await runTest(key);
   }
-  if (p.has('tamper')) await act('tamper');
+  if (p.has('tamper')) { ui.busy = false; await act('tamper'); }
   for (const letter of (p.get('off') || '').split('').filter(Boolean)) {
     const v = w.net.validators.find((x) => x.name === 'Validator ' + letter.toUpperCase());
     if (v) await w.net.setOnline(v.id, false);
   }
-  if (p.has('next')) ui.stepNote = stepNoteFor(await runNextStep(w));
+  if (p.has('next')) afterRun(await runNextStep(w));
   if (p.has('audit')) await runAudit();
   if (p.has('open')) ui.open.add(Number(p.get('open')));
-  if (['voyage', 'ledger', 'break', 'audit'].includes(p.get('tab'))) ui.tab = p.get('tab');
-  if (Number(p.get('w')) > 0) document.body.style.width = Number(p.get('w')) + 'px';
+  const tab = TAB_ALIAS[p.get('tab')] || p.get('tab');
+  if (TABS.includes(tab)) ui.tab = tab;
+  if (ROLES.includes(p.get('viewer'))) ui.viewer = p.get('viewer');
+  if (p.has('guide')) ui.guide = true;
+  // Capture only: show one section of the charter screen (lead or submissions) with nothing around it.
+  if (p.get('only')) document.body.dataset.only = p.get('only');
+  if (Number(p.get('w')) > 0) {
+    document.body.style.width = Number(p.get('w')) + 'px';
+    document.documentElement.style.setProperty('--page-width', Number(p.get('w')) + 'px');
+  }
 }
 
 async function start() {
   ui.world = await createWorld();
-  Object.assign(ui, { stepNote: null, attackNotes: {}, tamperNote: null, audit: null, open: new Set(), tab: 'voyage' });
+  Object.assign(ui, { busy: false, viewer: 'broker', fresh: [], problem: null, tests: {}, tamper: null, audit: null, open: new Set(), tab: 'charter' });
   if (!ui.linked) {
     ui.linked = true;
     await applyDeepLink();
   }
   render();
-  if (new URLSearchParams(location.hash.slice(1)).has('what')) { $('labels-body').innerHTML = LABELS; $('labels').showModal(); }
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (!ui.aboutShown && (p.has('about') || p.has('what'))) { ui.aboutShown = true; openAbout(); }
   document.documentElement.dataset.ready = '1';
 }
 
@@ -1801,24 +2309,25 @@ document.addEventListener('click', (event) => {
   if (el.dataset.tab) go(el.dataset.tab);
   else if (el.dataset.go) go(el.dataset.go);
   else if (el.dataset.act) act(el.dataset.act);
-  else if (el.dataset.attack) attack(el.dataset.attack);
+  else if (el.dataset.test) test(el.dataset.test);
   else if (el.dataset.toggle) toggle(el.dataset.toggle);
+  else if (el.dataset.viewer) viewAs(el.dataset.viewer);
   else if (el.dataset.block !== undefined) {
     const h = Number(el.dataset.block);
     if (ui.open.has(h)) ui.open.delete(h); else ui.open.add(h);
-    renderLedger();
-  } else if (el.dataset.dialog === 'open') { $('labels-body').innerHTML = LABELS; $('labels').showModal(); }
-  else if (el.dataset.dialog === 'close') $('labels').close();
+    renderHistory();
+  } else if (el.dataset.dialog === 'open') openAbout();
+  else if (el.dataset.dialog === 'close') $('about').close();
 });
 
 if (!globalThis.crypto || !globalThis.crypto.subtle) {
-  $('panel-voyage').innerHTML = '<section class="card"><h2>This page needs a secure connection</h2><p class="sub">The prototype uses the browser’s built-in cryptography, which is only available over https or on localhost.</p></section>';
+  $('panel-charter').innerHTML = '<section class="sheet"><h2>This page needs a secure connection</h2><p class="meta">The prototype uses the browser’s built-in cryptography, which is only available over https or on localhost.</p></section>';
 } else {
   start();
 }
 
-// For the README’s scripted run and for debugging in the console.
-globalThis.charterchain = { ui, act, attack, toggle, go };
+// For scripted runs and for debugging in the console.
+globalThis.charterchain = { ui, act, test, toggle, go, viewAs };
 
 </script>
 </body>
