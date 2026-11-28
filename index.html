@@ -82,6 +82,8 @@ body.guided .wrap { padding-bottom: 200px; }
 .fine { color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 8px; }
 
 .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 8px; }
+.stage .head { flex-wrap: nowrap; min-height: 28px; }
+.stage .head .label { overflow: hidden; text-overflow: ellipsis; }
 .head .label { margin-bottom: 0; white-space: nowrap; }
 
 .status {
@@ -282,7 +284,7 @@ footer { color: var(--muted); font-size: 12.5px; text-align: center; padding-top
 :root { --broker: #9db7ff; --owner: #dd9458; --charterer: #7fd3d9; --agent: #d9c27f; }
 
 .stage .label.sec { margin-top: 18px; }
-.story { margin-top: 2px; padding: 12px 14px; border-radius: 10px; background: var(--inset); border-left: 4px solid var(--line); }
+.story { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--inset); border-left: 4px solid var(--line); }
 .story h1 { font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -.005em; }
 .story p { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
 .story.warn { border-left-color: var(--amber); }
@@ -292,7 +294,8 @@ footer { color: var(--muted); font-size: 12.5px; text-align: center; padding-top
 .story.bad { border-left-color: var(--red); }
 .story.bad h1 { color: var(--red); }
 
-.go { display: flex; gap: 8px; margin-top: 12px; }
+/* The buttons sit above the sentence and keep one height, so they never move between steps. */
+.go { display: flex; gap: 8px; margin-top: 4px; min-height: 76px; }
 .go .btn { flex: 1 1 0; }
 .go .btn.next { flex: 1.5 1 0; text-align: left; padding: 9px 14px; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
 .go .btn.next .k { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: .85; }
@@ -2322,14 +2325,14 @@ function renderLive() {
     <section class="sheet stage ${ui.anim ? 'anim' : ''} ${ui.problem ? 'failed' : ''}">
       <div class="stage-a">
         <div class="head">
-          <div class="label">${esc(TERMS.vessel)} · ${CHARTER_ID}</div>
+          <div class="label" title="Charter ${CHARTER_ID}">${esc(TERMS.vessel)}</div>
           <span class="status ${status.tone}">${esc(status.text)}</span>
         </div>
+        ${controls}
         <div class="story ${story.tone}" role="status">
           <h1>${esc(story.head)}</h1>
           <p>${esc(story.sub)}</p>
         </div>
-        ${controls}
         <div class="label sec">Laytime and the two claims</div>
         ${timelineHtml(tl)}
       </div>
