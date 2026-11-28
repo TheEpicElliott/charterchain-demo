@@ -429,6 +429,102 @@ footer { color: var(--muted); font-size: 12.5px; text-align: center; padding-top
   .v-dot { width: 48px; height: 48px; font-size: 16px; }
 }
 
+/* ---------- room mode: the screen that opens the room ---------- */
+
+.roomstrip { grid-column: 1 / -1; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.roomstrip.off { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.roomstrip .fine { margin-top: 0; }
+.roomstrip-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.roomstrip-head .label { margin: 0; white-space: nowrap; }
+.roomstrip-buttons { margin-left: auto; display: flex; gap: 6px; }
+.bad { color: var(--red); }
+
+.parts { display: flex; flex-wrap: wrap; gap: 6px; }
+.part { display: inline-flex; flex-direction: column; border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 8px; padding: 5px 10px 6px; min-width: 0; }
+.part b { font-size: 13px; font-weight: 650; }
+.part i { font-style: normal; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.part.owner { border-left-color: var(--owner); }
+.part.charterer { border-left-color: var(--charterer); }
+.part.agent { border-left-color: var(--agent); }
+.part.broker { border-left-color: var(--broker); }
+.part.outsider { border-left-color: #9aa7af; }
+.part.auditor { border-left-color: var(--green); }
+.part.on i { color: var(--green); }
+.part.lost i { color: var(--red); }
+.part.none { opacity: .55; }
+
+.caught { margin-top: 10px; }
+.caught .label { color: var(--muted); margin-bottom: 6px; }
+.caught.some .label { color: var(--red); }
+.caught ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+.caught li { font-size: 13.5px; color: var(--muted); background: var(--inset); border-left: 3px solid var(--red); border-radius: 6px; padding: 7px 10px; }
+.caught li b { color: var(--text); font-weight: 650; }
+.caught .fine { margin-top: 0; }
+.stage.anim.failed .caught li:first-child { animation: rise 0.5s ease-out 1; }
+
+.go.wait .waitbox { flex: 1; border: 1px dashed var(--orange-2); border-radius: 10px; padding: 9px 14px; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+.waitbox .k { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--orange-2); }
+.waitbox .v { font-size: 14.5px; font-weight: 650; line-height: 1.2; }
+.go.wait.lost .waitbox { border-color: var(--red); }
+.go.wait.lost .k { color: var(--red); }
+.p-where.phone { color: var(--green); }
+.p-where.lost { color: var(--red); }
+.v-where { display: block; font-size: 10.5px; color: var(--muted); }
+
+.lobby { display: grid; gap: 18px; }
+.lobby .qr { display: block; width: 100%; max-width: 340px; margin: 0 auto; border-radius: 10px; }
+.lobby h1 { font-size: 24px; }
+.pin { display: flex; gap: 8px; margin: 12px 0 8px; }
+.pin span { font: 800 56px/1 var(--mono); color: var(--orange-2); background: var(--inset); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.lobby .parts { margin-top: 12px; }
+
+@media (min-width: 980px) {
+  .lobby { grid-template-columns: 400px minmax(0, 1fr); align-items: center; gap: 36px; padding: 28px 30px; }
+  .lobby .qr { max-width: 400px; }
+  .lobby h1 { font-size: 32px; }
+  .pin span { font-size: 92px; padding: 14px 20px; }
+}
+
+/* ---------- room mode: a volunteer's phone ---------- */
+
+.phonewrap { display: none; }
+body[data-mode="phone"] .wrap, body[data-mode="phone"] .guide { display: none; }
+body[data-mode="phone"] .phonewrap { display: block; max-width: 520px; margin: 0 auto; padding: 0 16px 40px; }
+.phonewrap .simline { grid-template-columns: auto 1fr; }
+.phonewrap .sim-text { grid-column: 2; grid-row: 1; }
+
+.partcard { border-left: 6px solid var(--line); }
+.partcard .label { margin-bottom: 2px; }
+.partcard h1 { font-size: 36px; line-height: 1.05; letter-spacing: -.01em; }
+.partcard .co { font-weight: 600; margin-top: 3px; }
+.partcard.owner { border-left-color: var(--owner); }
+.partcard.owner h1 { color: var(--owner); }
+.partcard.charterer { border-left-color: var(--charterer); }
+.partcard.charterer h1 { color: var(--charterer); }
+.partcard.agent { border-left-color: var(--agent); }
+.partcard.agent h1 { color: var(--agent); }
+.partcard.broker { border-left-color: var(--broker); }
+.partcard.broker h1 { color: var(--broker); }
+.partcard.outsider { border-left-color: #9aa7af; }
+.partcard.auditor { border-left-color: var(--green); }
+.partcard.auditor h1 { color: var(--green); }
+
+.turn.mine { border-color: var(--orange-2); box-shadow: 0 0 0 1px var(--orange-2); }
+.turn.mine .label { color: var(--orange-2); }
+.turn h2, .cheat h2 { font-size: 20px; }
+.btn.big { width: 100%; min-height: 60px; font-size: 18px; }
+.cheat { border-style: dashed; }
+.cheat .label { color: var(--red); }
+.note.caughtnote { border-left-color: var(--red); }
+.lastmine .what { font-size: 14.5px; font-weight: 600; }
+.lastmine .note { margin-top: 8px; }
+.now .story { margin-top: 0; }
+.now .story h1 { font-size: 17px; }
+.joinbox h1 { font-size: 22px; }
+.pin-input { display: block; width: 100%; margin-top: 14px; padding: 14px 8px; font: 800 44px/1 var(--mono); letter-spacing: .3em; text-align: center; color: var(--text); background: var(--inset); border: 1px solid var(--line); border-radius: 12px; }
+.pin-input:focus { outline: 2px solid var(--orange-2); }
+.about-list .roomabout h3 { color: var(--charterer); }
+
 /* ---------- capture only: one section on its own (see the "only" deep-link key) ---------- */
 
 body[data-only] .top, body[data-only] .simline, body[data-only] .tabs, body[data-only] footer, body[data-only] .guide, body[data-only] .side { display: none; }
@@ -476,6 +572,8 @@ body[data-only="story"] .stage, body[data-only="network"] .stage { display: bloc
 </div>
 
 <div id="guide" class="guide"></div>
+
+<div id="phone" class="phonewrap"></div>
 
 <dialog id="about" aria-labelledby="about-title">
   <div class="dialog-head">
@@ -887,10 +985,25 @@ async function merkleRoot(ids) {
 
 /** A member or validator identity. The private key is a non-extractable WebCrypto key. */
 async function createIdentity({ name, org, role }) {
+  return identityFrom(await createKeyPair(), { name, org, role });
+}
+
+/** A key pair with no name yet. In room mode a phone makes its keys before it is given a role. */
+async function createKeyPair() {
   const pair = await subtle.generateKey(ECDSA, false, ['sign', 'verify']);
   const publicKeyHex = toHex(await subtle.exportKey('raw', pair.publicKey));
   const id = (await sha256Hex(fromHex(publicKeyHex))).slice(0, 16);
-  return { id, name, org, role, publicKeyHex, privateKey: pair.privateKey };
+  return { id, publicKeyHex, privateKey: pair.privateKey };
+}
+
+function identityFrom(pair, { name, org, role }) {
+  return { id: pair.id, name, org, role, publicKeyHex: pair.publicKeyHex, privateKey: pair.privateKey };
+}
+
+/** The public record for a key whose owner sent only the public part. */
+async function recordFor(publicKeyHex, { name, org, role }) {
+  const id = (await sha256Hex(fromHex(publicKeyHex))).slice(0, 16);
+  return { id, name, org, role, publicKeyHex };
 }
 
 function publicRecord(identity) {
@@ -967,10 +1080,35 @@ function voteMessage(block) {
 }
 
 async function makeGenesis(registry, validatorIdentities, time) {
-  const header = { height: 0, prevHash: ZERO_HASH, merkleRoot: await merkleRoot([]), time, proposer: 'genesis', registryHash: await hashObj(registry) };
-  const block = await sealBlock(header, [], { registry });
+  const block = await genesisBlock(registry, time);
   for (const v of validatorIdentities) block.votes.push({ validator: v.id, sig: await signObj(v, voteMessage(block)) });
   return block;
+}
+
+/** Block 0 without signatures. In room mode the signatures arrive from separate devices. */
+async function genesisBlock(registry, time) {
+  const header = { height: 0, prevHash: ZERO_HASH, merkleRoot: await merkleRoot([]), time, proposer: 'genesis', registryHash: await hashObj(registry) };
+  return sealBlock(header, [], { registry });
+}
+
+/** Does block 0 really carry this registry? */
+async function genesisMatches(block) {
+  return Boolean(block && block.registry && block.header && block.header.height === 0
+    && block.header.registryHash === (await hashObj(block.registry)) && block.hash === (await hashObj(block.header)));
+}
+
+/** How many different validators from the registry have validly signed this block's hash. */
+async function countValidVotes(block, registry) {
+  const keys = new Map(registry.validators.map((v) => [v.id, v]));
+  const seen = new Set();
+  let valid = 0;
+  for (const vote of block.votes || []) {
+    const key = keys.get(vote.validator);
+    if (!key || seen.has(vote.validator)) continue;
+    seen.add(vote.validator);
+    if (await verifyObj(key.publicKeyHex, voteMessage(block), vote.sig)) valid++;
+  }
+  return valid;
 }
 
 async function replayInto(state, block) {
@@ -1014,6 +1152,23 @@ class Validator {
       applyTx(scratch, tx, h.height, h.time);
     }
     return { ok: true, sig: await signObj(this.identity, voteMessage(block)) };
+  }
+
+  /** The same checks as vote(), without signing. Used by a device that only keeps a copy. */
+  async accepts(block) {
+    const h = block.header;
+    if (h.height !== this.tip.header.height + 1 || h.prevHash !== this.tip.hash) {
+      return { ok: false, code: 'DIVERGED', reason: 'The block does not extend my copy of the record.' };
+    }
+    if (block.hash !== (await hashObj(h))) return { ok: false, code: 'BAD_BLOCK', reason: 'Block hash does not match its header.' };
+    if (h.merkleRoot !== (await merkleRoot(block.txs.map((t) => t.id)))) return { ok: false, code: 'BAD_BLOCK', reason: 'Merkle root does not match the transactions.' };
+    const scratch = structuredClone(this.state);
+    for (const tx of block.txs) {
+      const res = await checkTx(scratch, tx);
+      if (!res.ok) return res;
+      applyTx(scratch, tx, h.height, h.time);
+    }
+    return { ok: true };
   }
 
   async commit(block) {
@@ -1315,8 +1470,9 @@ const STATEMENT_OF_FACTS_TEXT = [
   'Loading completed: 2026-11-06 23:00 UTC (terminal shift report).',
 ].join('\n');
 
+const T_GENESIS = '2026-10-27T09:00:00Z';
 const T = {
-  genesis: '2026-10-27T09:00:00Z',
+  genesis: T_GENESIS,
   nor: '2026-11-02T08:00:00Z',
   commenced: '2026-11-02T16:00:00Z',
   completedOwner: '2026-11-07T02:00:00Z',
@@ -1342,12 +1498,21 @@ async function createWorld() {
     await createIdentity({ name: 'Validator D', org: 'CharterChain operator', role: 'validator' }),
   ];
   const net = await Network.create({ members: Object.values(ids), validators, time: T.genesis });
+  const { docs, termsHash } = await scenarioDocs();
+  return { ids, outsider, net, docs, termsHash, stepIndex: 0, lastTx: null, running: false };
+}
+
+/** The two invented documents and the terms fingerprint. Every device in a room computes the same ones. */
+async function scenarioDocs() {
   const docs = {
     charterParty: { name: 'Charter-party (synthetic)', text: CHARTER_PARTY_TEXT, hash: await sha256Hex(CHARTER_PARTY_TEXT) },
     statementOfFacts: { name: 'Statement of Facts (synthetic)', text: STATEMENT_OF_FACTS_TEXT, hash: await sha256Hex(STATEMENT_OF_FACTS_TEXT) },
   };
-  return { ids, outsider, net, docs, termsHash: await hashObj(TERMS), stepIndex: 0, lastTx: null, running: false };
+  return { docs, termsHash: await hashObj(TERMS) };
 }
+
+/** The first time of the scripted clock, used for block 0. */
+const SCRIPT_START = T_GENESIS;
 
 /**
  * Sign as one of the four members and submit. `at` moves the scripted demo clock.
@@ -1949,6 +2114,7 @@ function validatorsView(world) {
       org: v.org.charAt(0).toUpperCase() + v.org.slice(1),
       side: v.org.includes('operator') ? 'CharterChain' : v.org.replace('-side member', ' side').replace(/^./, (ch) => ch.toUpperCase()),
       online: v.online,
+      heldBy: v.heldBy || 'page',
       matches: cmp[i].matchesMajority,
       signedLatest: tip.header.height > 0 && signed.has(v.id),
     })),
@@ -2056,8 +2222,1637 @@ function storyView(world) {
   return { tone: 'good', head: 'The two times now match', sub: `Each party corrected its own entry. The calculation gives ${usd(s.agreed.amountUsdCents)}, waiting for both signatures.` };
 }
 
+// ---- relay.mjs ----
+// CharterChain prototype: the relay used in room mode.
+// A small MQTT 3.1.1 client over WebSocket (connect, subscribe, publish at QoS 0, ping), plus an
+// in-memory stand-in with the same interface for the tests.
+//
+// The relay only carries messages between devices. Nothing in the record depends on trusting it:
+// every entry and every validator vote is signed, and each device checks them itself. A relay can
+// delay or drop a message. It cannot forge one.
+
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+
+// Public test brokers that accept anonymous WebSocket clients. No account is involved.
+// The first two answered when this was written (28 November 2026). The others did not, and stay
+// in the list in case they answer on another network.
+const PUBLIC_RELAYS = [
+  'wss://broker.emqx.io:8084/mqtt',
+  'wss://test.mosquitto.org:8081/mqtt',
+  'wss://mqtt.eclipseprojects.io/mqtt',
+  'wss://broker.hivemq.com:8884/mqtt',
+];
+
+function utf8(str) {
+  const b = enc.encode(str);
+  const out = new Uint8Array(2 + b.length);
+  out[0] = b.length >> 8;
+  out[1] = b.length & 255;
+  out.set(b, 2);
+  return out;
+}
+
+function varint(n) {
+  const out = [];
+  do {
+    let d = n % 128;
+    n = Math.floor(n / 128);
+    if (n > 0) d |= 128;
+    out.push(d);
+  } while (n > 0);
+  return out;
+}
+
+function packet(type, ...parts) {
+  const len = parts.reduce((a, p) => a + p.length, 0);
+  const head = [type, ...varint(len)];
+  const out = new Uint8Array(head.length + len);
+  out.set(head, 0);
+  let o = head.length;
+  for (const p of parts) {
+    out.set(p, o);
+    o += p.length;
+  }
+  return out;
+}
+
+/** Does an MQTT topic filter (exact, or ending in /#) match this topic? */
+function topicMatches(filter, topic) {
+  if (filter.endsWith('/#')) return topic === filter.slice(0, -2) || topic.startsWith(filter.slice(0, -1));
+  return filter === topic;
+}
+
+function randomId() {
+  const bytes = new Uint8Array(6);
+  globalThis.crypto.getRandomValues(bytes);
+  return 'cc' + Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Open one connection. Resolves once the broker has accepted it.
+ * The returned object: publish(topic, value, { retain }), subscribe(filter, handler),
+ * onClose(fn), close(), and the fields url and open.
+ */
+function openRelay(url, { clientId = randomId(), keepAliveSeconds = 30, timeoutMs = 7000, burst = 5, paceMs = 140, WebSocketImpl = globalThis.WebSocket } = {}) {
+  return new Promise((resolve, reject) => {
+    let ws;
+    try {
+      ws = new WebSocketImpl(url, ['mqtt']);
+    } catch (err) {
+      reject(err);
+      return;
+    }
+    ws.binaryType = 'arraybuffer';
+    const subs = [];
+    const closers = [];
+    const waiting = new Map(); // packet id -> resolve, for SUBACK
+    let buffer = new Uint8Array(0);
+    let nextId = 1;
+    let settled = false;
+    let ping = 0;
+    // Public brokers drop messages from a connection that sends too many at once (measured on
+    // 28 November 2026: about twelve in a burst). So messages leave through a small queue:
+    // a few at once, then one every `paceMs`.
+    const outbox = [];
+    let tokens = burst;
+    let pacer = 0;
+    const flush = () => {
+      while (tokens > 0 && outbox.length && relay.open) {
+        tokens--;
+        try { ws.send(outbox.shift()); } catch { outbox.length = 0; }
+      }
+    };
+    const relay = {
+      url,
+      open: false,
+      publish(topic, value, { retain = false } = {}) {
+        if (!relay.open) return false;
+        const body = value === null ? new Uint8Array(0) : enc.encode(JSON.stringify(value));
+        outbox.push(packet(0x30 | (retain ? 1 : 0), utf8(topic), body));
+        flush();
+        return true;
+      },
+      subscribe(filter, handler) {
+        subs.push({ filter, handler });
+        return new Promise((done) => {
+          const id = nextId++;
+          waiting.set(id, done);
+          ws.send(packet(0x82, new Uint8Array([id >> 8, id & 255]), utf8(filter), new Uint8Array([0])));
+          setTimeout(() => { if (waiting.delete(id)) done(false); }, timeoutMs);
+        });
+      },
+      onClose(fn) { closers.push(fn); },
+      close() {
+        try { if (relay.open) ws.send(packet(0xe0)); } catch { /* already closed */ }
+        try { ws.close(); } catch { /* already closed */ }
+      },
+    };
+    const fail = (why) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      try { ws.close(); } catch { /* not open */ }
+      reject(new Error(why));
+    };
+    const timer = setTimeout(() => fail('timeout'), timeoutMs);
+
+    const handle = (type, flags, body) => {
+      if (type === 2) { // CONNACK
+        if (body[1] !== 0) { fail('refused ' + body[1]); return; }
+        relay.open = true;
+        settled = true;
+        clearTimeout(timer);
+        ping = setInterval(() => { try { ws.send(packet(0xc0)); } catch { /* closing */ } }, (keepAliveSeconds * 1000) / 2);
+        if (ping.unref) ping.unref();
+        pacer = setInterval(() => { if (tokens < burst) tokens++; flush(); }, paceMs);
+        if (pacer.unref) pacer.unref();
+        resolve(relay);
+      } else if (type === 3) { // PUBLISH
+        const tlen = (body[0] << 8) | body[1];
+        const topic = dec.decode(body.subarray(2, 2 + tlen));
+        let at = 2 + tlen;
+        if ((flags & 0x06) !== 0) at += 2; // a packet id follows when QoS is above 0
+        const raw = body.subarray(at);
+        let value = null;
+        if (raw.length) {
+          try { value = JSON.parse(dec.decode(raw)); } catch { return; }
+        }
+        for (const s of subs.slice()) {
+          if (topicMatches(s.filter, topic)) {
+            try { s.handler(topic, value); } catch (err) { console.error(err); }
+          }
+        }
+      } else if (type === 9) { // SUBACK
+        const id = (body[0] << 8) | body[1];
+        const done = waiting.get(id);
+        if (done) { waiting.delete(id); done(body[2] !== 0x80); }
+      }
+    };
+
+    ws.onopen = () => {
+      // CONNECT: protocol name, level 4, clean session, keep-alive, client id.
+      ws.send(packet(0x10, utf8('MQTT'), new Uint8Array([4, 2, keepAliveSeconds >> 8, keepAliveSeconds & 255]), utf8(clientId)));
+    };
+    ws.onmessage = (event) => {
+      const chunk = new Uint8Array(event.data);
+      const merged = new Uint8Array(buffer.length + chunk.length);
+      merged.set(buffer, 0);
+      merged.set(chunk, buffer.length);
+      buffer = merged;
+      for (;;) {
+        if (buffer.length < 2) return;
+        let len = 0;
+        let mult = 1;
+        let i = 1;
+        let complete = false;
+        for (; i < buffer.length && i <= 4; i++) {
+          len += (buffer[i] & 127) * mult;
+          mult *= 128;
+          if ((buffer[i] & 128) === 0) { complete = true; i++; break; }
+        }
+        if (!complete || buffer.length < i + len) return;
+        handle(buffer[0] >> 4, buffer[0] & 15, buffer.subarray(i, i + len));
+        buffer = buffer.slice(i + len);
+      }
+    };
+    ws.onerror = () => fail('connection error');
+    ws.onclose = () => {
+      clearInterval(ping);
+      clearInterval(pacer);
+      outbox.length = 0;
+      const was = relay.open;
+      relay.open = false;
+      if (!settled) fail('closed');
+      else if (was) for (const fn of closers) { try { fn(); } catch (err) { console.error(err); } }
+    };
+  });
+}
+
+/** Try the addresses in order and keep the first that connects. Used by the device that opens a room. */
+async function openPreferredRelay(urls = PUBLIC_RELAYS, options = {}) {
+  for (const url of urls) {
+    try {
+      return await openRelay(url, { timeoutMs: 3500, ...options });
+    } catch { /* try the next one */ }
+  }
+  throw new Error('No relay could be reached. Check the internet connection.');
+}
+
+/**
+ * Find the relay a room lives on. Connects to every address, listens for the room's retained
+ * beacon on each, and keeps the connection where it is heard. Used by a device that joins.
+ */
+async function findRoomRelay(beaconTopic, urls = PUBLIC_RELAYS, { waitMs = 8000, ...options } = {}) {
+  const opened = [];
+  return new Promise((resolve, reject) => {
+    let done = false;
+    const finish = (relay, beacon) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      for (const r of opened) if (r !== relay) r.close();
+      if (relay) resolve({ relay, beacon });
+      else reject(new Error('No room with that number was found. Check the number on the screen.'));
+    };
+    const timer = setTimeout(() => finish(null), waitMs);
+    let pending = urls.length;
+    for (const url of urls) {
+      openRelay(url, options).then((relay) => {
+        if (done) { relay.close(); return; }
+        opened.push(relay);
+        relay.subscribe(beaconTopic, (topic, value) => { if (value && value.room) finish(relay, value); });
+      }).catch(() => {
+        pending--;
+        if (pending === 0 && opened.length === 0) finish(null);
+      });
+    }
+  });
+}
+
+// ---------- in-memory relay, for the tests ----------
+
+/**
+ * A hub that behaves like a broker inside one process: retained messages, wildcard filters and
+ * delivery on a later tick. `drop(clientName)` silences one client, to test a phone that goes away.
+ */
+function memoryHub() {
+  const clients = new Set();
+  const retained = new Map();
+  const silenced = new Set();
+  const deliver = (client, topic, value) => {
+    setTimeout(() => {
+      if (!client.open || silenced.has(client.name)) return;
+      if (hub.lose && hub.lose(topic, value, client.name)) return;
+      for (const s of client.subs.slice()) if (topicMatches(s.filter, topic)) s.handler(topic, structuredClone(value));
+    }, 0);
+  };
+  const hub = {
+    /** Set to a function (topic, value, clientName) => true to lose that message on its way to that client. */
+    lose: null,
+    drop(name) { silenced.add(name); },
+    restore(name) { silenced.delete(name); },
+    open(name = 'client') {
+      const client = { name, open: true, subs: [], closers: [] };
+      clients.add(client);
+      return {
+        url: 'memory://hub',
+        get open() { return client.open; },
+        publish(topic, value, { retain = false } = {}) {
+          if (!client.open || silenced.has(name)) return false;
+          if (retain) { if (value === null) retained.delete(topic); else retained.set(topic, structuredClone(value)); }
+          if (value === null) return true;
+          for (const c of clients) deliver(c, topic, value);
+          return true;
+        },
+        subscribe(filter, handler) {
+          client.subs.push({ filter, handler });
+          for (const [topic, value] of retained) if (topicMatches(filter, topic)) deliver(client, topic, value);
+          return Promise.resolve(true);
+        },
+        onClose(fn) { client.closers.push(fn); },
+        close() { client.open = false; clients.delete(client); for (const fn of client.closers) fn(); },
+      };
+    },
+  };
+  return hub;
+}
+
+// ---- room.mjs ----
+// CharterChain prototype: room mode. Several devices take part in one voyage.
+//
+// What is different from the single-page demo, and true only in a room:
+//   - each volunteer's phone makes its own keys, signs its own entries, checks every entry it
+//     receives and keeps its own copy of the record;
+//   - the phones of the owner, the charterer and the broker also hold a validator seat each and
+//     sign blocks with a second key. The fourth seat is on the screen that opened the room.
+// What is still simplified:
+//   - one device (the screen that opened the room) proposes every block. There are no competing
+//     proposals, rounds or view changes, so this is a quorum workflow and not a BFT protocol;
+//   - messages pass through one public relay. It cannot forge anything, because everything is
+//     signed, but it can delay or lose messages. The devices are built to notice and catch up;
+//   - nobody's inputs are private, and all data is invented.
+// No DOM in this file. The tests drive it through an in-memory relay.
+
+
+
+
+const ROOM_VERSION = 2;
+const TOPIC_PREFIX = 'ccroom-v2';
+/** The order in which volunteers are given a part. The first four are the companies. */
+const JOIN_ORDER = ['owner', 'charterer', 'agent', 'broker', 'outsider', 'auditor'];
+const COMPANY_ROLES = ['broker', 'owner', 'charterer', 'agent'];
+const COMPANY_OF = {
+  broker: 'Demo Shipbrokers', owner: 'Demo Shipowner Ltd', charterer: 'Demo Charterer SA', agent: 'Demo Port Agency',
+  outsider: 'A company that never joined', auditor: 'An outside checker',
+};
+const PART_LABEL = { ...ROLE_LABEL, outsider: 'Outsider', auditor: 'Checker' };
+/** Which company's phone holds which validator seat. Seat D stays on the screen that opened the room. */
+const SEATS = [
+  { seat: 'A', role: 'owner', name: 'Validator A', org: 'owner-side member' },
+  { seat: 'B', role: 'charterer', name: 'Validator B', org: 'charterer-side member' },
+  { seat: 'C', role: 'broker', name: 'Validator C', org: 'broker-side member' },
+  { seat: 'D', role: null, name: 'Validator D', org: 'CharterChain operator' },
+];
+/** The phones take these steps by themselves when the room starts, so volunteers begin at the dispute. */
+const AUTO_STEPS = 6;
+
+const ENTRIES_PER_STEP = STEPS.map((s) => s.run({}).length);
+
+/** How many scripted steps are complete when the record holds this many entries. */
+function stepIndexFor(entryCount) {
+  let done = 0;
+  let used = 0;
+  for (const n of ENTRIES_PER_STEP) {
+    if (used + n > entryCount) break;
+    used += n;
+    done++;
+  }
+  return done;
+}
+
+/**
+ * Topics. The screen that opened the room publishes under .../h/, the phones under .../d/.
+ * Each side subscribes only to the other, so a phone never receives the other phones' chatter.
+ */
+function hostTopic(pin, name) { return `${TOPIC_PREFIX}/${pin}/h/${name}`; }
+function deviceTopic(pin, name) { return `${TOPIC_PREFIX}/${pin}/d/${name}`; }
+/** The retained message that tells a device where a room lives. */
+function beaconTopic(pin) { return hostTopic(pin, 'host'); }
+
+function newPin() {
+  const n = new Uint32Array(1);
+  globalThis.crypto.getRandomValues(n);
+  return String(1000 + (n[0] % 9000));
+}
+
+function newDev() {
+  const b = new Uint8Array(5);
+  globalThis.crypto.getRandomValues(b);
+  return Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+}
+
+const waitMs = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** The companies' public records by role. A device needs the others' ids to name them, never their keys. */
+function publicParties(registry) {
+  return Object.fromEntries(registry.members.map((m) => [m.role, { id: m.id, name: m.name, role: m.role, publicKeyHex: m.publicKeyHex }]));
+}
+
+// ---------- what each volunteer is asked to fake ----------
+
+/**
+ * One fake per part. `build` returns a transaction that the rules should refuse.
+ * `ask` is what the phone tells the volunteer. `did` is how the big screen reports it.
+ */
+const CHEATS = {
+  owner: {
+    ask: 'Sign for USD 40,000 instead of the calculated amount',
+    did: 'tried to sign for USD 40,000 instead of the calculated amount',
+    build: async (m) => makeTx(m.memberIdentity, { charterId: CHARTER_ID, type: 'SIGN_SETTLEMENT', data: { kind: 'DEMURRAGE', amountUsdCents: 4_000_000 }, nonce: m.world.net.nextNonce(m.memberIdentity.id), declaredAt: m.world.net.clock }),
+  },
+  charterer: {
+    ask: 'Tender the Notice of Readiness yourself. Only the owner may',
+    did: 'tried to tender the Notice of Readiness, which only the owner may do',
+    build: async (m) => makeTx(m.memberIdentity, { charterId: CHARTER_ID, type: 'RECORD_EVENT', data: { event: 'NOR_TENDERED', time: '2026-11-03T08:00:00Z' }, nonce: m.world.net.nextNonce(m.memberIdentity.id), declaredAt: m.world.net.clock }),
+  },
+  broker: {
+    ask: 'Send your first entry a second time',
+    did: 'sent an entry that is already on the record',
+    build: async (m) => structuredClone(m.copy.chain[1].txs[0]),
+  },
+  agent: {
+    ask: 'Change the time in your Statement of Facts after signing it',
+    did: 'changed an entry after signing it',
+    build: async (m) => {
+      const tx = await makeTx(m.memberIdentity, { charterId: CHARTER_ID, type: 'ATTACH_EVIDENCE', data: { event: 'LOADING_COMPLETED', time: '2026-11-06T23:00:00Z', evidenceHash: m.world.docs.statementOfFacts.hash, docName: m.world.docs.statementOfFacts.name }, nonce: m.world.net.nextNonce(m.memberIdentity.id), declaredAt: m.world.net.clock });
+      const forged = structuredClone(tx);
+      forged.body.data.time = '2026-11-06T21:00:00Z';
+      return forged;
+    },
+  },
+  outsider: {
+    ask: 'Submit a time, although your company never joined',
+    did: 'submitted an entry without being a member',
+    build: async (m) => makeTx(m.memberIdentity, { charterId: CHARTER_ID, type: 'RECORD_EVENT', data: { event: 'LOADING_COMPLETED', time: '2026-11-06T18:00:00Z' }, nonce: 0, declaredAt: m.world.net.clock }),
+  },
+};
+
+// ---------- the screen that opens the room ----------
+
+class RoomHost {
+  constructor(relay, { pin = newPin(), voteWaitMs = 1600, beaconMs = 3000, onChange = () => {} } = {}) {
+    this.relay = relay;
+    this.pin = pin;
+    this.voteWaitMs = voteWaitMs;
+    this.beaconMs = beaconMs;
+    this.onChange = onChange;
+    this.phase = 'lobby';
+    this.parts = new Map(); // dev -> { dev, role, memberKey, validatorKey, seen, validating }
+    this.hostIds = {}; // company identities held by this screen, for parts nobody took
+    this.copies = []; // validator copies held by this screen
+    this.remoteSeats = new Map(); // validator id -> dev
+    this.registry = null;
+    this.genesis = null;
+    this.seq = 0;
+    this.round = null;
+    this.queue = Promise.resolve();
+    this.feed = []; // what happened, oldest first: { kind: 'recorded' | 'refused' | 'stalled', role, ... }
+    this.clock = SCRIPT_START;
+    this.world = null;
+    this.timer = 0;
+    this.lastHelp = 0;
+  }
+
+  out(name, value, options) { return this.relay.publish(hostTopic(this.pin, name), value, options); }
+
+  async open() {
+    await this.attach(this.relay);
+    this.timer = setInterval(() => this.announce(), this.beaconMs);
+    if (this.timer.unref) this.timer.unref();
+  }
+
+  /** Listen on a connection. Called again with a new one if the first is lost. */
+  async attach(relay) {
+    this.relay = relay;
+    await relay.subscribe(deviceTopic(this.pin, '#'), (topic, value) => {
+      const name = topic.split('/').pop();
+      if (!value) return;
+      if (name === 'hello') this.onHello(value);
+      else if (name === 'tx') this.enqueue(value.tx, value.dev, value.intent);
+      else if (name === 'vote') this.onVote(value);
+      else if (name === 'ping') this.onPing(value);
+      else if (name === 'need') this.onNeed();
+    });
+    this.announce();
+    this.publishRoster();
+    if (this.phase === 'running') this.publishStartAndChain();
+  }
+
+  /** The beacon: where the room is and how long its record is. Repeated, so a device can tell it fell behind. */
+  announce() {
+    const tip = this.copies.length ? this.copy.tip : null;
+    this.out('host', { room: this.pin, v: ROOM_VERSION, phase: this.phase, t: Date.now(), height: tip ? tip.header.height : 0, tip: tip ? tip.hash : null }, { retain: true });
+  }
+
+  publishRoster() { this.out('roster', this.roster(), { retain: true }); }
+
+  roster() {
+    const byRole = new Map([...this.parts.values()].filter((p) => p.role !== 'auditor').map((p) => [p.role, p]));
+    return {
+      room: this.pin,
+      phase: this.phase,
+      parts: JOIN_ORDER.filter((r) => r !== 'auditor').map((role) => ({ role, dev: byRole.has(role) ? byRole.get(role).dev : null })),
+      checkers: [...this.parts.values()].filter((p) => p.role === 'auditor').map((p) => p.dev),
+    };
+  }
+
+  partOf(dev) { return this.parts.get(dev) || null; }
+  devFor(role) { for (const p of this.parts.values()) if (p.role === role) return p.dev; return null; }
+  heldByPhone(role) { return this.devFor(role) !== null; }
+
+  onHello({ dev, memberKey, validatorKey }) {
+    if (!dev || this.phase === 'closed') return;
+    let part = this.parts.get(dev);
+    if (part) {
+      // A phone repeats its hello until it has seen its part. Answer again: the first answer may have been lost.
+      part.seen = Date.now();
+      this.publishRoster();
+      return;
+    }
+    // Company parts are fixed once the room has started. Later arrivals check the record.
+    const taken = new Set([...this.parts.values()].map((p) => p.role));
+    let role = 'auditor';
+    if (this.phase === 'lobby') role = JOIN_ORDER.find((r) => r !== 'auditor' && !taken.has(r)) || 'auditor';
+    part = { dev, role, memberKey, validatorKey, seen: Date.now(), validating: true };
+    this.parts.set(dev, part);
+    this.publishRoster();
+    this.onChange({ type: 'joined', role });
+  }
+
+  onPing({ dev, validating }) {
+    const part = this.parts.get(dev);
+    if (!part) return;
+    part.seen = Date.now();
+    if (part.validating !== validating) { part.validating = validating; this.onChange({ type: 'presence' }); }
+  }
+
+  /** A device says it is missing something. Send the start and the whole record again, but not too often. */
+  onNeed() {
+    if (this.phase !== 'running' || Date.now() - this.lastHelp < 700) return;
+    this.lastHelp = Date.now();
+    this.publishStartAndChain();
+  }
+
+  /** Has this part's phone been heard from recently? */
+  online(role, withinMs = 12000) {
+    const dev = this.devFor(role);
+    return dev !== null && Date.now() - this.parts.get(dev).seen < withinMs;
+  }
+
+  /** Fix who is who, write block 0 and collect the validators' signatures on it. */
+  async start() {
+    if (this.phase !== 'lobby') return { ok: false, reason: 'The room has already started.' };
+    const members = [];
+    for (const role of COMPANY_ROLES) {
+      const dev = this.devFor(role);
+      if (dev) members.push(await recordFor(this.parts.get(dev).memberKey, { name: COMPANY_OF[role], org: COMPANY_OF[role], role }));
+      else {
+        this.hostIds[role] = await createIdentity({ name: COMPANY_OF[role], org: COMPANY_OF[role], role });
+        members.push(publicRecord(this.hostIds[role]));
+      }
+    }
+    const validators = [];
+    const mine = [];
+    for (const s of SEATS) {
+      const dev = s.role ? this.devFor(s.role) : null;
+      const key = dev ? this.parts.get(dev).validatorKey : null;
+      if (key) {
+        const rec = await recordFor(key, { name: s.name, org: s.org, role: 'validator' });
+        validators.push(rec);
+        this.remoteSeats.set(rec.id, dev);
+      } else {
+        const id = await createIdentity({ name: s.name, org: s.org, role: 'validator' });
+        validators.push(publicRecord(id));
+        mine.push(id);
+      }
+    }
+    this.registry = { members, validators };
+    Object.assign(this, quorumFor(validators.length));
+    const genesis = await genesisBlock(this.registry, SCRIPT_START);
+
+    this.round = { seq: 0, answers: new Map(), done: null };
+    this.out('start', { room: this.pin, genesis, autoSteps: AUTO_STEPS }, { retain: true });
+    for (const id of mine) genesis.votes.push({ validator: id.id, sig: await signObj(id, voteMessage(genesis)) });
+    await this.waitForRemote();
+    for (const [validator, answer] of this.round.answers) {
+      const rec = validators.find((v) => v.id === validator);
+      if (answer.vote === 'yes' && rec && (await verifyObj(rec.publicKeyHex, voteMessage(genesis), answer.sig))) genesis.votes.push({ validator, sig: answer.sig });
+    }
+    this.round = null;
+    if (genesis.votes.length < this.quorum) {
+      this.registry = null;
+      this.remoteSeats.clear();
+      this.hostIds = {};
+      this.out('start', null, { retain: true });
+      return { ok: false, reason: `Only ${genesis.votes.length} of ${validators.length} validators signed the first block and ${this.quorum} are needed. Check the phones and start again.` };
+    }
+    this.genesis = genesis;
+    this.copies = mine.map((id) => new Validator(id, genesis));
+    const { docs, termsHash } = await scenarioDocs();
+    const host = this;
+    this.world = {
+      ids: { ...publicParties(this.registry), ...this.hostIds }, docs, termsHash, stepIndex: 0, lastTx: null, running: false, room: true,
+      net: {
+        get clock() { return host.clock; },
+        setClock(t) { host.clock = t; },
+        nextNonce(id) { return host.copy.state.nonces[id] || 0; },
+        get state() { return host.copy.state; },
+        get chain() { return host.copy.chain; },
+        get registry() { return host.registry; },
+        get quorum() { return host.quorum; },
+        get validators() { return host.validatorList(); },
+        compare() { return host.validatorList().map((v) => ({ validator: v.id, name: v.name, online: v.online, height: host.copy.tip.header.height, tipHash: host.copy.tip.hash, matchesMajority: true, firstDifference: null })); },
+        validator(id) { return host.validatorList().find((v) => v.id === id); },
+        exportLedger() { return { format: 'charterchain-prototype-ledger/1', note: 'Synthetic data from a CharterChain room. Verify with: node verify.mjs <file>', exportedFrom: 'Validator D', blocks: structuredClone(host.copy.chain) }; },
+        submit(tx) { return host.enqueue(tx, 'host', 'step'); },
+      },
+    };
+    this.phase = 'running';
+    this.publishRoster();
+    this.publishStartAndChain();
+    this.announce();
+    this.onChange({ type: 'started' });
+    this.pump();
+    return { ok: true };
+  }
+
+  get copy() { return this.copies[this.copies.length - 1]; } // seat D, always on this screen
+
+  /** The four seats as the screen draws them: who holds each, and whether that device is answering. */
+  validatorList() {
+    if (!this.registry) return [];
+    return this.registry.validators.map((rec, i) => {
+      const dev = this.remoteSeats.get(rec.id) || null;
+      const part = dev ? this.parts.get(dev) : null;
+      const online = dev ? (Date.now() - part.seen < 12000 && part.validating !== false) : true;
+      return { id: rec.id, name: rec.name, org: rec.org, online, heldBy: dev ? 'phone' : 'screen', seatRole: SEATS[i].role };
+    });
+  }
+
+  stepIndex() { return this.copies.length ? stepIndexFor(this.copy.chain.length - 1) : 0; }
+
+  /** Steps that belong to a part nobody took are played here: the first ones at once, the rest on a tap. */
+  async pump() {
+    if (this.phase !== 'running' || this.pumping) return;
+    this.pumping = true;
+    try {
+      for (;;) {
+        const i = this.stepIndex();
+        const step = STEPS[i];
+        if (!step || i >= AUTO_STEPS || !this.hostIds[step.actor]) break;
+        const run = await this.playNext();
+        if (!run || !run.completed) break;
+      }
+    } finally {
+      this.pumping = false;
+    }
+  }
+
+  /** Play the next scripted step, if its part is held by this screen. */
+  async playNext() {
+    const i = this.stepIndex();
+    const step = STEPS[i];
+    if (!step || !this.hostIds[step.actor]) return null;
+    this.world.stepIndex = i;
+    const run = await runNextStep(this.world);
+    this.world.stepIndex = this.stepIndex();
+    return run;
+  }
+
+  enqueue(tx, dev, intent) {
+    const run = this.queue.then(() => this.process(tx, dev, intent));
+    this.queue = run.catch((err) => { console.error(err); });
+    return run;
+  }
+
+  waitForRemote() {
+    const round = this.round;
+    const expected = [...this.remoteSeats.keys()];
+    if (expected.length === 0) return Promise.resolve();
+    return new Promise((resolve) => {
+      const timer = setTimeout(resolve, this.voteWaitMs);
+      round.done = () => {
+        if (expected.every((id) => round.answers.has(id))) { clearTimeout(timer); resolve(); }
+      };
+      round.done();
+    });
+  }
+
+  onVote(vote) {
+    const round = this.round;
+    if (!round || vote.seq !== round.seq || !this.remoteSeats.has(vote.validator) || round.answers.has(vote.validator)) return;
+    round.answers.set(vote.validator, vote);
+    if (round.done) round.done();
+  }
+
+  /** One submitted transaction: every seat checks it, and it is recorded if enough of them sign. */
+  async process(tx, dev, intent) {
+    if (this.phase !== 'running') return { final: false, code: 'NOT_RUNNING', reason: 'The room is not running.', verdicts: [] };
+    // A phone that did not hear the answer sends its entry again. If it is already recorded, say so.
+    if (intent === 'step' && tx && tx.id in this.copy.state.txIndex) {
+      const height = this.copy.state.txIndex[tx.id];
+      const block = this.copy.chain[height];
+      const again = { final: true, height, blockHash: block.hash, time: block.header.time, signatures: block.votes.length, required: this.quorum, validators: this.registry.validators.length, verdicts: [], repeated: true };
+      this.out('result', { seq: 0, txId: tx.id, dev, result: again });
+      return again;
+    }
+    const seq = ++this.seq;
+    const first = await this.copy.evaluate(tx);
+    let block = null;
+    if (first.ok) {
+      const tip = this.copy.tip;
+      const header = { height: tip.header.height + 1, prevHash: tip.hash, merkleRoot: await merkleRoot([tx.id]), time: (tx.body && tx.body.declaredAt) || this.clock, proposer: this.copy.id };
+      block = await sealBlock(header, [tx]);
+    }
+    this.round = { seq, answers: new Map(), done: null };
+    if (this.remoteSeats.size) this.out('propose', { seq, tx, block });
+
+    const verdicts = [];
+    const signedHere = [];
+    for (const v of this.copies) {
+      const res = block ? await v.vote(block) : await v.evaluate(tx);
+      if (block && res.ok) { block.votes.push({ validator: v.id, sig: res.sig }); signedHere.push(v); }
+      verdicts.push({ validator: v.id, name: v.name, held: 'screen', vote: res.ok ? 'yes' : 'no', code: res.code, reason: res.reason });
+    }
+    await this.waitForRemote();
+    for (const [validator] of this.remoteSeats) {
+      const rec = this.registry.validators.find((v) => v.id === validator);
+      const answer = this.round.answers.get(validator);
+      if (!answer) { verdicts.push({ validator, name: rec.name, held: 'phone', vote: 'offline' }); continue; }
+      let ok = answer.vote === 'yes';
+      if (ok && block) {
+        ok = await verifyObj(rec.publicKeyHex, voteMessage(block), answer.sig);
+        if (ok) block.votes.push({ validator, sig: answer.sig });
+      }
+      verdicts.push({ validator, name: rec.name, held: 'phone', vote: ok ? 'yes' : 'no', code: ok ? undefined : (answer.code || 'BAD_VOTE'), reason: ok ? undefined : (answer.reason || 'The signature on the vote was not valid.') });
+    }
+    this.round = null;
+
+    const total = this.registry.validators.length;
+    const refusals = verdicts.filter((v) => v.vote === 'no');
+    const answering = verdicts.filter((v) => v.vote !== 'offline').length;
+    const brief = verdicts.map((v) => ({ name: v.name, held: v.held, vote: v.vote }));
+    let result;
+    if (block && block.votes.length >= this.quorum) {
+      for (const v of signedHere) await v.commit(block);
+      this.clock = block.header.time;
+      result = { final: true, height: block.header.height, blockHash: block.hash, time: block.header.time, proposer: this.copy.name, verdicts, signatures: block.votes.length, required: this.quorum, validators: total };
+      // One message carries the block and the answer to whoever submitted it.
+      this.out('commit', { seq, block, txId: tx.id, dev, result: { ...result, verdicts: brief } });
+      this.out('chain', { room: this.pin, blocks: this.copy.chain }, { retain: true });
+      this.announce();
+    } else {
+      if (refusals.length) result = { final: false, code: refusals[0].code, reason: refusals[0].reason, verdicts, refusedBy: refusals.length, answering, validators: total };
+      else result = { final: false, code: 'NO_QUORUM', reason: `Only ${answering} of ${total} validators answered and ${this.quorum} signatures are needed. Nothing was recorded.`, verdicts, refusedBy: 0, answering, validators: total };
+      this.out('result', { seq, txId: tx && tx.id, dev, result: { ...result, verdicts: brief } });
+    }
+
+    const part = this.parts.get(dev);
+    const member = tx && tx.body ? this.registry.members.find((m) => m.id === tx.body.signer) : null;
+    const role = part ? part.role : member ? member.role : 'outsider';
+    if (result.final) this.feed.push({ kind: 'recorded', role, height: result.height });
+    else if (result.code !== 'NO_QUORUM') this.feed.push({ kind: 'refused', role, text: `${PART_LABEL[role]} ${intent === 'cheat' && CHEATS[role] ? CHEATS[role].did : 'submitted an entry the rules do not allow'}`, reason: result.reason, refusedBy: result.refusedBy, answering: result.answering });
+    else this.feed.push({ kind: 'stalled', role, reason: result.reason });
+    this.world.stepIndex = this.stepIndex();
+    this.onChange({ type: result.final ? 'recorded' : 'refused', role, result });
+    if (result.final) setTimeout(() => this.pump(), 0);
+    return result;
+  }
+
+  /** Everything a device needs to rebuild the room from nothing: block 0 with its registry, and the record. */
+  publishStartAndChain() {
+    this.out('start', { room: this.pin, genesis: this.genesis, autoSteps: AUTO_STEPS }, { retain: true });
+    this.out('chain', { room: this.pin, blocks: this.copy.chain }, { retain: true });
+  }
+
+  publishChain() { this.out('chain', { room: this.pin, blocks: this.copy.chain }, { retain: true }); }
+
+  /** Refusals so far, newest first. */
+  caught() { return this.feed.filter((f) => f.kind === 'refused').reverse(); }
+
+  close() {
+    clearInterval(this.timer);
+    this.phase = 'closed';
+    this.out('bye', { room: this.pin });
+    for (const name of ['host', 'roster', 'start', 'chain']) this.out(name, null, { retain: true });
+    // Give the last messages a moment to leave before the connection goes.
+    const relay = this.relay;
+    setTimeout(() => relay.close(), 1200);
+  }
+}
+
+// ---------- a volunteer's phone ----------
+
+class RoomMember {
+  constructor(relay, { pin, dev = newDev(), keys = null, resultWaitMs = 6000, pingMs = 5000, helloMs = 2500, behindMs = 1200, auto = false, onChange = () => {} } = {}) {
+    this.relay = relay;
+    this.pin = pin;
+    this.dev = dev;
+    this.keys = keys; // { member, validator } key pairs, when restored after a reload
+    this.resultWaitMs = resultWaitMs;
+    this.pingMs = pingMs;
+    this.helloMs = helloMs;
+    this.behindMs = behindMs;
+    this.auto = auto;
+    this.onChange = onChange;
+    this.role = null;
+    this.phase = 'joining';
+    this.copy = null;
+    this.registry = null;
+    this.memberIdentity = null;
+    this.validatorIdentity = null;
+    this.validating = true;
+    this.world = null;
+    this.waiting = new Map(); // tx id -> resolve
+    this.inbox = Promise.resolve();
+    this.lastResult = null; // what happened to my last scripted entry
+    this.cheatResult = null;
+    this.checked = 0; // entries this device has verified itself
+    this.signed = 0; // blocks this device has signed as a validator
+    this.problem = '';
+    this.timers = [];
+    this.cheated = false;
+    this.beacon = null;
+    this.lastNeed = 0;
+  }
+
+  out(name, value) { return this.relay.publish(deviceTopic(this.pin, name), value); }
+  get seat() { return SEATS.find((s) => s.role === this.role) || null; }
+  get height() { return this.copy ? this.copy.tip.header.height : 0; }
+  get stepIndex() { return this.copy ? stepIndexFor(this.copy.chain.length - 1) : 0; }
+  get myTurn() { const s = STEPS[this.stepIndex]; return Boolean(this.copy && s && s.actor === this.role); }
+  get nextStep() { return STEPS[this.stepIndex] || null; }
+
+  async join() {
+    if (!this.keys) this.keys = { member: await createKeyPair(), validator: await createKeyPair() };
+    await this.attach(this.relay);
+    const every = (ms, fn) => { const t = setInterval(fn, ms); if (t.unref) t.unref(); this.timers.push(t); };
+    every(this.helloMs, () => { if (!this.role) this.hello(); });
+    every(this.pingMs, () => { if (this.role) this.out('ping', { dev: this.dev, role: this.role, height: this.height, validating: this.validating }); });
+  }
+
+  /** Listen on a connection. Called again with a new one if the first is lost, for example after the phone slept. */
+  async attach(relay) {
+    this.relay = relay;
+    await relay.subscribe(hostTopic(this.pin, '#'), (topic, value) => {
+      const name = topic.split('/').pop();
+      if (!value) return;
+      // One message at a time, in the order received: a commit must be handled after its proposal.
+      this.inbox = this.inbox.then(() => this.handle(name, value)).catch((err) => { console.error(err); });
+    });
+    this.hello();
+  }
+
+  hello() {
+    this.out('hello', { dev: this.dev, memberKey: this.keys.member.publicKeyHex, validatorKey: this.keys.validator.publicKeyHex });
+  }
+
+  async handle(name, value) {
+    if (name === 'host') return this.onBeacon(value);
+    if (name === 'roster') return this.onRoster(value);
+    if (name === 'start') return this.onStart(value);
+    if (name === 'propose') return this.onPropose(value);
+    if (name === 'commit') return this.onCommit(value);
+    if (name === 'chain') return this.onChain(value.blocks);
+    if (name === 'result') return this.onResult(value);
+    if (name === 'bye') { this.phase = 'closed'; this.onChange({ type: 'closed' }); }
+    return undefined;
+  }
+
+  /** Does the room's own beacon say this device is missing something? */
+  get behind() {
+    const b = this.beacon;
+    if (!b || !this.role) return false;
+    if (b.phase === 'running' && !this.copy) return true;
+    return Boolean(this.copy && (b.height > this.height || this.gap));
+  }
+
+  /**
+   * The room repeats its beacon every few seconds. If it shows a longer record than this device has,
+   * a message was lost on the way: ask for the record again. Otherwise make sure a step that is
+   * this part's to take has not been left waiting.
+   */
+  onBeacon(beacon) {
+    if (!beacon.room) return;
+    this.beacon = beacon;
+    if (this.behind) {
+      // Give messages that are merely on their way a moment to arrive first.
+      setTimeout(() => { if (this.behind) this.need(); }, this.behindMs);
+    } else if (this.copy) this.afterCommit();
+  }
+
+  need() {
+    if (Date.now() - this.lastNeed < 900) return;
+    this.lastNeed = Date.now();
+    this.out('need', { dev: this.dev });
+  }
+
+  async onRoster(roster) {
+    const mine = roster.parts.find((p) => p.dev === this.dev);
+    const role = mine ? mine.role : roster.checkers.includes(this.dev) ? 'auditor' : null;
+    this.roster = roster;
+    if (role && role !== this.role) {
+      this.role = role;
+      if (this.phase === 'joining') this.phase = 'lobby';
+      this.onChange({ type: 'role', role });
+      // Someone who arrives after the start hears the start and the record before being given a part.
+      if (this.heldStart) await this.onStart(this.heldStart);
+      if (this.heldChain) await this.onChain(this.heldChain);
+    }
+    this.onChange({ type: 'roster' });
+  }
+
+  async onStart(message) {
+    const { genesis } = message;
+    if (!this.role) { this.heldStart = message; return; }
+    if (this.copy) {
+      // Block 0 again. It may now carry the validators' signatures.
+      await this.takeGenesisVotes(genesis);
+      return;
+    }
+    if (!(await genesisMatches(genesis))) { this.problem = 'The first block of this room does not match its own registry.'; this.onChange({ type: 'problem' }); return; }
+    const reg = genesis.registry;
+    if (COMPANY_ROLES.includes(this.role)) {
+      const rec = reg.members.find((m) => m.publicKeyHex === this.keys.member.publicKeyHex && m.role === this.role);
+      if (!rec) { this.problem = 'This room started without your key. You can watch, but not submit.'; this.role = 'auditor'; }
+      else this.memberIdentity = identityFrom(this.keys.member, rec);
+    } else if (this.role === 'outsider') {
+      // A key that exists, for a company that was never admitted.
+      this.memberIdentity = identityFrom(this.keys.member, { name: COMPANY_OF.outsider, org: 'Unknown', role: 'owner' });
+    }
+    const seatRec = reg.validators.find((v) => v.publicKeyHex === this.keys.validator.publicKeyHex);
+    if (seatRec) this.validatorIdentity = identityFrom(this.keys.validator, seatRec);
+    this.registry = reg;
+    Object.assign(this, quorumFor(reg.validators.length));
+    this.copy = new Validator(this.validatorIdentity || { id: 'copy-' + this.dev, name: 'Copy', org: 'observer' }, { ...genesis, votes: [] });
+    const { docs, termsHash } = await scenarioDocs();
+    const me = this;
+    this.world = {
+      ids: { ...publicParties(reg), ...(COMPANY_ROLES.includes(this.role) && this.memberIdentity ? { [this.role]: this.memberIdentity } : {}) },
+      docs, termsHash, stepIndex: 0, lastTx: null, running: false, room: true,
+      net: {
+        clock: genesis.header.time,
+        setClock(t) { this.clock = t; },
+        nextNonce(id) { return me.copy.state.nonces[id] || 0; },
+        get state() { return me.copy.state; },
+        get chain() { return me.copy.chain; },
+        get registry() { return me.registry; },
+        get quorum() { return me.quorum; },
+        submit(tx) { return me.submit(tx, 'step'); },
+      },
+    };
+    this.phase = 'running';
+    if (this.validatorIdentity) {
+      this.out('vote', { seq: 0, validator: this.validatorIdentity.id, vote: 'yes', sig: await signObj(this.validatorIdentity, voteMessage(genesis)) });
+    }
+    await this.takeGenesisVotes(genesis);
+    this.onChange({ type: 'started' });
+  }
+
+  /** The room is open for entries once block 0 carries enough validator signatures. */
+  async takeGenesisVotes(genesis) {
+    if (!this.copy || this.open || !genesis || genesis.hash !== this.copy.chain[0].hash) return;
+    if ((await countValidVotes(genesis, this.registry)) < this.quorum) return;
+    this.copy.chain[0].votes = genesis.votes;
+    this.open = true;
+    this.afterCommit();
+  }
+
+  async onPropose({ seq, tx, block }) {
+    if (!this.validatorIdentity || !this.validating || !this.copy) return;
+    const res = block ? await this.copy.vote(block) : await this.copy.evaluate(tx);
+    this.out('vote', { seq, validator: this.validatorIdentity.id, vote: res.ok ? 'yes' : 'no', sig: res.sig, code: res.code, reason: res.reason });
+    if (res.ok && block) this.lastSigned = block.hash;
+  }
+
+  /** A block the room says is recorded. This device checks it before adding it to its own copy. */
+  async onCommit({ block, txId, result }) {
+    if (!this.copy || !block) return;
+    const h = block.header.height;
+    if (h > this.height) {
+      if (h !== this.height + 1) { this.gap = true; this.need(); return; }
+      const votes = await countValidVotes(block, this.registry);
+      const ok = votes >= this.quorum && (await this.copy.accepts(block)).ok;
+      if (!ok) { this.refused = h; this.problem = `Block ${h} did not pass this phone’s own check, so it was not added.`; this.onChange({ type: 'problem' }); return; }
+      await this.copy.commit(block);
+      this.checked++;
+      if (this.lastSigned === block.hash) this.signed++;
+      this.world.net.clock = block.header.time;
+      this.world.stepIndex = this.stepIndex;
+      this.onChange({ type: 'commit', height: h });
+    }
+    if (txId && result) this.onResult({ txId, result });
+    this.afterCommit();
+  }
+
+  /** The whole record, as the room keeps it. Used only to catch up after missing messages. */
+  async onChain(blocks) {
+    if (!this.copy) { this.heldChain = blocks; return; }
+    if (!blocks || !blocks.length || blocks[0].hash !== this.copy.chain[0].hash) return;
+    await this.takeGenesisVotes(blocks[0]);
+    if (blocks.length <= this.copy.chain.length) return;
+    const audit = await auditChain(blocks);
+    if (!audit.ok) return;
+    const before = this.height;
+    await this.copy.adopt(blocks);
+    this.checked += this.height - before;
+    this.gap = false;
+    this.open = true;
+    this.world.net.clock = this.copy.tip.header.time;
+    this.world.stepIndex = this.stepIndex;
+    this.onChange({ type: 'caught-up', height: this.height });
+    // An entry of mine may be in what I just received, although I never heard the answer.
+    for (const [id, done] of [...this.waiting]) {
+      if (id in this.copy.state.txIndex) { this.waiting.delete(id); done(this.recordedResult(id)); }
+    }
+    this.afterCommit();
+  }
+
+  recordedResult(txId) {
+    const height = this.copy.state.txIndex[txId];
+    const block = this.copy.chain[height];
+    return { final: true, height, blockHash: block.hash, time: block.header.time, signatures: block.votes.length, required: this.quorum, validators: this.registry.validators.length, verdicts: [] };
+  }
+
+  onResult({ txId, result }) {
+    const done = this.waiting.get(txId);
+    if (done) { this.waiting.delete(txId); done(result); }
+  }
+
+  /** After each new block: take a first step by itself, or, when run as a test bot, any step. */
+  afterCommit() {
+    if (!this.open || !this.myTurn || this.world.running || this.turnQueued) return;
+    const scripted = this.stepIndex < AUTO_STEPS;
+    if (!scripted && !this.auto) return;
+    this.turnQueued = true;
+    setTimeout(() => { this.turnQueued = false; this.takeTurn(); }, this.auto && !scripted ? 350 : 0);
+  }
+
+  /** Send a transaction to the room and wait for its answer. A lost answer is recovered from the record. */
+  submit(tx, intent) {
+    return new Promise((resolve) => {
+      const finish = (result) => { clearTimeout(timer); clearTimeout(late); this.waiting.delete(tx.id); resolve(result); };
+      // Half-way through the wait, send it once more: the first copy may have been lost.
+      const late = setTimeout(() => { if (intent === 'step') this.out('tx', { dev: this.dev, tx, intent }); this.need(); }, this.resultWaitMs / 2);
+      const timer = setTimeout(() => {
+        if (this.copy && tx.id in this.copy.state.txIndex) finish(this.recordedResult(tx.id));
+        else finish({ final: false, code: 'NO_ANSWER', reason: 'The room did not answer. Check the connection and try again.', verdicts: [] });
+      }, this.resultWaitMs);
+      this.waiting.set(tx.id, finish);
+      this.out('tx', { dev: this.dev, tx, intent });
+    });
+  }
+
+  /** Sign and submit this part's next scripted entry. Does nothing unless it is this part's turn. */
+  async takeTurn() {
+    if (!this.open || !this.myTurn || this.world.running) return null;
+    this.world.stepIndex = this.stepIndex;
+    const step = this.nextStep;
+    const run = await runNextStep(this.world);
+    this.world.stepIndex = this.stepIndex;
+    if (run && !run.skipped) {
+      const last = run.outcomes[run.outcomes.length - 1];
+      this.lastResult = { title: step.title, ok: run.completed, result: last ? last.result : null };
+      this.onChange({ type: 'turn', ok: run.completed });
+      // The next step may be this part's too. Its block arrived while this one was still finishing.
+      this.afterCommit();
+    }
+    return run;
+  }
+
+  get cheat() { return CHEATS[this.role] || null; }
+  /** Fakes make sense once the charter is active. */
+  get canCheat() { return Boolean(this.cheat && this.copy && this.stepIndex >= 3 && this.memberIdentity && !this.world.running && !this.cheating); }
+
+  /** Build this part's fake entry and submit it. The room should refuse it. */
+  async tryCheat() {
+    if (!this.canCheat) return null;
+    this.cheating = true;
+    try {
+      const tx = await this.cheat.build(this);
+      const result = await this.submit(tx, 'cheat');
+      this.cheatResult = result;
+      this.cheated = true;
+      return result;
+    } finally {
+      this.cheating = false;
+      this.onChange({ type: 'cheat' });
+    }
+  }
+
+  /** A validator phone can stop signing, to show what the others do without it. */
+  setValidating(on) {
+    this.validating = Boolean(on);
+    this.out('ping', { dev: this.dev, role: this.role, height: this.height, validating: this.validating });
+    this.onChange({ type: 'validating' });
+  }
+
+  /** Check this phone's whole copy from block 0, using only the copy itself. */
+  async audit() {
+    if (!this.copy) return null;
+    this.auditResult = await auditChain(this.copy.chain);
+    this.onChange({ type: 'audit' });
+    return this.auditResult;
+  }
+
+  /** The checker changes one claimed time in its own copy, to see the check fail. */
+  async spoilCopy() {
+    if (!this.copy || this.height < 4) return false;
+    this.goodChain = structuredClone(this.copy.chain);
+    const block = this.copy.chain.find((b) => b.txs[0] && b.txs[0].body.data && b.txs[0].body.data.time);
+    block.txs[0].body.data.time = '2026-11-01T00:00:00Z';
+    this.spoiled = true;
+    await this.audit();
+    return true;
+  }
+
+  async restoreCopy() {
+    if (!this.goodChain) return;
+    await this.copy.adopt(this.goodChain);
+    this.goodChain = null;
+    this.spoiled = false;
+    await this.audit();
+  }
+
+  close() {
+    for (const t of this.timers) clearInterval(t);
+    this.relay.close();
+  }
+}
+
+/** Wait until a condition holds. For tests and for the screens' own polling. */
+async function until(test, { timeoutMs = 4000, everyMs = 15 } = {}) {
+  const end = Date.now() + timeoutMs;
+  for (;;) {
+    if (test()) return true;
+    if (Date.now() > end) return false;
+    await waitMs(everyMs);
+  }
+}
+
+// ---- roomui.mjs ----
+// CharterChain prototype: the two screens of room mode.
+//   - the screen that opens a room (a laptop on the projector): the join code, who has joined,
+//     and the fakes that were caught;
+//   - a volunteer's phone: which company you are, what to submit, what to try to fake.
+// The logic is in room.mjs. This file only draws it and wires the buttons.
+
+
+
+
+
+const JOIN_URL = 'https://theepicelliott.github.io/charterchain-demo/#join';
+// The QR code for JOIN_URL, one string per row, 1 = dark. Made once with macOS Core Image and
+// read back with its detector. It holds exactly that address.
+const JOIN_QR = [
+  '111111100100111111010111001111111',
+  '100000100001111110000001001000001',
+  '101110100110010111101011101011101',
+  '101110100101111110110001001011101',
+  '101110100101001000100101001011101',
+  '100000101011100110110100101000001',
+  '111111101010101010101010101111111',
+  '000000000010000111010101000000000',
+  '100101101100111010101100010100000',
+  '011011011001110010001000111100011',
+  '000001101000011011010010001110101',
+  '011001000010010110100110101011000',
+  '110011110110101011011100111001010',
+  '110100011000001100010110111011011',
+  '100011101011011110001111011010010',
+  '101110011100000011001111001000010',
+  '101010101001001111001110101010010',
+  '010100001000110011000101100101010',
+  '000111100001000010100000001000101',
+  '001010011000011111100111101100011',
+  '011010101001110100010101110100011',
+  '010010001010111101000100111001111',
+  '111101100101110011010010101010101',
+  '010001010100000100100110011101011',
+  '100010101001111011011101111110000',
+  '000000001000001000011111100011001',
+  '111111100101011010000000101011110',
+  '100000101110001111011110100010000',
+  '101110100111101000101110111111010',
+  '101110101101100111000000001010000',
+  '101110100101100110100000000011101',
+  '100000100110111001101111100000000',
+  '111111101101010100010100111010010',
+];
+
+const room = { state: 'off', host: null, error: '', relayUrl: '', hooks: {} };
+const phone = { state: 'pin', pin: '', member: null, error: '', auto: false, relayUrl: '', offline: false };
+
+const el = (id) => document.getElementById(id);
+function escHtml(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+const relayName = (url) => (url || '').replace(/^wss?:\/\//, '').replace(/[:/].*$/, '');
+const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function qrSvg() {
+  const n = JOIN_QR.length;
+  const q = 4;
+  let d = '';
+  JOIN_QR.forEach((row, y) => { for (let x = 0; x < n; x++) if (row[x] === '1') d += `M${x + q} ${y + q}h1v1h-1z`; });
+  return `<svg class="qr" viewBox="0 0 ${n + 2 * q} ${n + 2 * q}" role="img" aria-label="QR code that opens the join page"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+
+function roomInit(hooks) { room.hooks = hooks; }
+
+// ---------- the screen that opens the room ----------
+
+/** Replace a lost connection. The room itself lives in this page, so nothing is lost meanwhile. */
+function keepHostConnected(relay) {
+  relay.onClose(async () => {
+    if (!room.host || room.host.phase === 'closed') return;
+    room.error = 'Connection lost. Reconnecting…';
+    room.hooks.render();
+    for (let i = 0; i < 40 && room.host && room.host.phase !== 'closed'; i++) {
+      try {
+        const next = await openRelay(room.relayUrl, { timeoutMs: 4000 });
+        await room.host.attach(next);
+        keepHostConnected(next);
+        room.error = '';
+        room.hooks.render();
+        return;
+      } catch { await sleepMs(1500); }
+    }
+    room.error = 'The connection could not be restored. Use “Continue without phones”.';
+    room.hooks.render();
+  });
+}
+
+async function hostOpen() {
+  if (room.state !== 'off') return;
+  room.state = 'opening';
+  room.error = '';
+  room.hooks.render();
+  try {
+    const relay = await openPreferredRelay();
+    const host = new RoomHost(relay, { onChange: (e) => room.hooks.onHostEvent(e) });
+    await host.open();
+    room.host = host;
+    room.relayUrl = relay.url;
+    room.state = 'lobby';
+    keepHostConnected(relay);
+  } catch (err) {
+    room.state = 'off';
+    room.error = err.message;
+  }
+  room.hooks.render();
+}
+
+async function hostStart() {
+  if (room.state !== 'lobby') return;
+  room.state = 'starting';
+  room.error = '';
+  room.hooks.render();
+  const started = await room.host.start();
+  if (started.ok) {
+    room.state = 'running';
+    room.hooks.setWorld(room.host.world);
+  } else {
+    room.state = 'lobby';
+    room.error = started.reason;
+    room.hooks.render();
+  }
+}
+
+/** Leave the room. With a step number, the voyage continues on this screen alone from that step. */
+async function hostLeave(continueAtStep) {
+  const host = room.host;
+  room.host = null;
+  room.state = 'off';
+  room.error = '';
+  if (host) host.close();
+  await room.hooks.backToSolo(continueAtStep);
+}
+
+function partsHtml(host, withState) {
+  const roster = host.roster();
+  const chips = roster.parts.map((p) => {
+    const company = ['owner', 'charterer', 'agent', 'broker'].includes(p.role);
+    let where = p.dev ? 'on a phone' : company ? 'this screen' : 'nobody';
+    let cls = p.dev ? 'on' : company ? 'here' : 'none';
+    if (withState && p.dev && !host.online(p.role)) { where = 'phone not answering'; cls = 'lost'; }
+    return `<span class="part ${p.role} ${cls}"><b>${PART_LABEL[p.role]}</b><i>${where}</i></span>`;
+  }).join('');
+  const n = roster.checkers.length;
+  return `<div class="parts">${chips}<span class="part auditor ${n ? 'on' : 'none'}"><b>Checkers</b><i>${n ? n + (n === 1 ? ' phone' : ' phones') : 'nobody'}</i></span></div>`;
+}
+
+/** The lobby: shown instead of the Live picture while volunteers are joining. */
+function hostLobbyHtml() {
+  if (room.state === 'opening') return `<section class="sheet lobby"><div class="lobby-b"><div class="label">Volunteers</div><h1>Opening a room…</h1><p class="meta">Connecting to the relay.</p></div></section>`;
+  const host = room.host;
+  const joined = host.roster().parts.filter((p) => p.dev).length + host.roster().checkers.length;
+  const starting = room.state === 'starting';
+  return `<section class="sheet lobby">
+    <div class="lobby-a">
+      ${qrSvg()}
+    </div>
+    <div class="lobby-b">
+      <div class="label">Volunteers wanted: four to six phones</div>
+      <h1>Scan the code, then type this number</h1>
+      <div class="pin" aria-label="Room number ${host.pin}">${host.pin.split('').map((d) => `<span>${d}</span>`).join('')}</div>
+      <p class="meta">No camera? Open <b>${escHtml(JOIN_URL.replace('https://', ''))}</b></p>
+      ${partsHtml(host, false)}
+      <p class="fine">The first four phones become the owner, the charterer, the port agent and the broker. A fifth is a company that never joined. Any more are checkers. Parts nobody takes are played on this screen.</p>
+      ${room.error ? `<div class="note bad" role="alert">${escHtml(room.error)}</div>` : ''}
+      <div class="actions">
+        <button class="btn" data-room="start" ${starting ? 'disabled' : ''}>${starting ? 'Starting…' : joined ? `Start with ${joined} ${joined === 1 ? 'phone' : 'phones'}` : 'Start without phones'}</button>
+        <button class="btn secondary" data-room="cancel" ${starting ? 'disabled' : ''}>Cancel</button>
+      </div>
+      <p class="fine">Each phone makes its own key and keeps its own copy of the record. Messages pass through a public relay (${escHtml(relayName(room.relayUrl))}). It cannot forge an entry, because every entry is signed. All data is invented.</p>
+    </div>
+  </section>`;
+}
+
+/** The strip at the top of the Live picture: the way into a room, or the state of the running one. */
+function hostStripHtml() {
+  if (room.state === 'off') {
+    return `<div class="roomstrip off">
+      <button class="btn secondary small" data-room="open">Run it with volunteers</button>
+      <span class="fine">Four to six phones each become one company, with its own key.</span>
+      ${room.error ? `<span class="fine bad">${escHtml(room.error)}</span>` : ''}
+    </div>`;
+  }
+  if (room.state !== 'running') return '';
+  const host = room.host;
+  const caught = host.caught();
+  const list = caught.slice(0, 3).map((c) => `<li><b>${escHtml(c.text)}.</b> Refused by ${c.refusedBy} of ${c.answering} validators. ${escHtml(c.reason)}</li>`).join('');
+  return `<div class="roomstrip on">
+    <div class="roomstrip-head">
+      <span class="label">Room ${host.pin}</span>
+      ${partsHtml(host, true)}
+      <span class="roomstrip-buttons">
+        <button class="btn secondary small" data-room="solo">Continue without phones</button>
+        <button class="btn quiet small" data-room="end">End room</button>
+      </span>
+    </div>
+    ${room.error ? `<div class="note bad" role="alert">${escHtml(room.error)}</div>` : ''}
+    <div class="caught ${caught.length ? 'some' : ''}" role="status">
+      <div class="label">${caught.length ? `Fakes caught: ${caught.length}` : 'Fakes caught: none yet'}</div>
+      ${caught.length ? `<ul>${list}</ul>` : '<p class="fine">Each phone shows its volunteer one thing to try to fake. Every refusal appears here.</p>'}
+    </div>
+  </div>`;
+}
+
+/** For the Live picture: where each company is held, and whether its phone is answering. */
+function roomHeldBy() {
+  if (room.state !== 'running') return null;
+  const host = room.host;
+  const out = { parts: {}, online: {} };
+  for (const role of ['broker', 'owner', 'charterer', 'agent']) {
+    out.parts[role] = host.heldByPhone(role) ? 'phone' : 'screen';
+    out.online[role] = host.heldByPhone(role) ? host.online(role) : true;
+  }
+  return out;
+}
+
+// ---------- a volunteer's phone ----------
+
+const PART_INTRO = {
+  owner: 'You own the ship. You are paid demurrage for every hour over the allowed loading time, so a later finishing time means more money for you.',
+  charterer: 'You hired the ship. You pay the demurrage, so an earlier finishing time means you pay less.',
+  agent: 'You work at the port for neither side. You write down what you saw in a Statement of Facts.',
+  broker: 'You arranged the charter between the owner and the charterer, and you recorded its terms.',
+  outsider: 'Your company never joined. You have a key, but it is not on the membership list.',
+  auditor: 'You hold no key. Your phone receives the whole record and can check it without trusting anyone.',
+};
+
+// What the phone asks its volunteer to do at each step that is not automatic.
+const PHONE_TASKS = {
+  6: { ask: 'Submit your time: loading finished at 02:00 on 7 November', why: 'That is what your ship’s log says. On your time the charterer owes USD 30,000.' },
+  7: { ask: 'Disagree. Submit 20:00 on 6 November', why: 'The terminal told you loading stopped at 20:00. On your time you owe USD 25,000, not USD 30,000.' },
+  8: { ask: 'Attach your Statement of Facts: 23:00 on 6 November', why: 'Your shift report says 23:00. It is evidence. It does not decide who is right.' },
+  9: { ask: 'Correct your time to 23:00', why: 'You accept the port agent’s time. Your first claim of 02:00 stays on the record.' },
+  10: { ask: 'Correct your time to 23:00', why: 'You accept the port agent’s time too. Your first claim of 20:00 stays on the record.' },
+  11: { ask: 'Sign the calculated amount: USD 27,500', why: 'Both times match now, so there is one figure.' },
+  12: { ask: 'Sign the calculated amount: USD 27,500', why: 'With your signature the amount is agreed.' },
+};
+
+function seatStore() {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open('charterchain-room', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('seat');
+    open.onsuccess = () => resolve(open.result);
+    open.onerror = () => reject(open.error);
+  });
+}
+/** A phone that reloads the page keeps its keys and its part, as long as the room is the same. */
+async function loadSeat(pin) {
+  try {
+    const db = await seatStore();
+    const saved = await new Promise((resolve) => {
+      const get = db.transaction('seat').objectStore('seat').get(pin);
+      get.onsuccess = () => resolve(get.result || null);
+      get.onerror = () => resolve(null);
+    });
+    return saved && Date.now() - saved.t < 3 * 3600 * 1000 ? saved : null;
+  } catch { return null; }
+}
+async function saveSeat(pin, dev, keys) {
+  try {
+    const db = await seatStore();
+    db.transaction('seat', 'readwrite').objectStore('seat').put({ dev, keys, t: Date.now() }, pin);
+  } catch { /* private browsing: the phone simply cannot survive a reload */ }
+}
+
+async function reconnectPhone(m) {
+  if (phone.offline) return;
+  phone.offline = true;
+  phoneRender();
+  for (let i = 0; i < 60 && phone.member === m && m.phase !== 'closed'; i++) {
+    try {
+      const next = await openRelay(phone.relayUrl, { timeoutMs: 4000 });
+      await m.attach(next);
+      next.onClose(() => reconnectPhone(m));
+      phone.offline = false;
+      phoneRender();
+      return;
+    } catch { await sleepMs(1500); }
+  }
+}
+
+async function phoneJoin(pin) {
+  phone.pin = pin;
+  phone.state = 'finding';
+  phone.error = '';
+  phoneRender();
+  try {
+    // A bot started for testing gets fresh keys every time, so several tabs can share one browser.
+    const saved = phone.auto || phone.fresh ? null : await loadSeat(pin);
+    const { relay } = await findRoomRelay(beaconTopic(pin));
+    const m = new RoomMember(relay, { pin, auto: phone.auto, onChange: (e) => phoneEvent(e), ...(saved ? { dev: saved.dev, keys: saved.keys } : {}) });
+    phone.member = m;
+    phone.relayUrl = relay.url;
+    await m.join();
+    if (!phone.auto && !phone.fresh) saveSeat(pin, m.dev, m.keys);
+    relay.onClose(() => reconnectPhone(m));
+    phone.state = 'in';
+  } catch (err) {
+    phone.member = null;
+    phone.state = 'pin';
+    phone.error = err.message;
+  }
+  phoneRender();
+}
+
+function phoneEvent(e) {
+  const m = phone.member;
+  // When run as a test bot, also try the fake once the volunteers' part of the voyage begins.
+  if (m && phone.auto && (e.type === 'commit' || e.type === 'turn') && m.canCheat && !m.cheated && m.stepIndex >= AUTO_STEPS) m.tryCheat();
+  phoneRender();
+}
+
+/** Start the phone screen. `#join=4827` joins at once, `#join` asks for the number. */
+async function phoneBoot(params) {
+  document.body.dataset.mode = 'phone';
+  phone.auto = params.has('auto');
+  phone.fresh = params.has('fresh');
+  const pin = (params.get('join') || '').replace(/\D/g, '').slice(0, 4);
+  phoneRender();
+  if (pin.length === 4) await phoneJoin(pin);
+}
+
+/** What happened to this phone's last own entry. Shown in its own place, apart from what to do next. */
+function resultHtml(m) {
+  const r = m.lastResult;
+  if (!r) return '';
+  const body = r.ok
+    ? `<div class="note good" role="status"><b>Recorded in block ${r.result.height}.</b> Signed by ${r.result.signatures} of ${r.result.validators} validators. ${r.result.required} are needed.</div>`
+    : `<div class="note bad" role="alert"><b>Not recorded.</b> ${escHtml(r.result ? r.result.reason : 'No answer.')}</div>`;
+  return `<section class="sheet lastmine"><div class="label">Your last entry</div><p class="what">${escHtml(r.title)}</p>${body}</section>`;
+}
+
+function turnHtml(m) {
+  const i = m.stepIndex;
+  const step = m.nextStep;
+  if (!step) {
+    const c = Object.values(m.copy.state.charters)[0];
+    const amount = c && c.settlement ? usd(c.settlement.amountUsdCents) : '';
+    return `<section class="sheet turn done"><div class="label">Finished</div><h2>The voyage is complete</h2><p class="meta">Owner and charterer both signed ${amount}. Payment is a bank transfer, outside the record.</p></section>`;
+  }
+  if (i < AUTO_STEPS) {
+    return `<section class="sheet turn"><div class="label">Setting up</div><h2>The phones are signing the first entries by themselves</h2><p class="meta">Terms, signatures, the Notice of Readiness and the start of loading. Step ${i + 1} of ${AUTO_STEPS}.</p></section>`;
+  }
+  if (m.myTurn && PHONE_TASKS[i]) {
+    const busy = m.world.running;
+    return `<section class="sheet turn mine">
+      <div class="label">Your turn</div>
+      <h2>${escHtml(PHONE_TASKS[i].ask)}</h2>
+      <p class="meta">${escHtml(PHONE_TASKS[i].why)}</p>
+      <div class="actions"><button class="btn big" data-room="turn" ${busy ? 'disabled' : ''}>${busy ? 'Submitting…' : 'Sign with my key and submit'}</button></div>
+    </section>`;
+  }
+  return `<section class="sheet turn"><div class="label">Wait</div><h2>Next is the ${escHtml(PART_LABEL[step.actor].toLowerCase())}</h2><p class="meta">${escHtml(step.title)}.</p></section>`;
+}
+
+function cheatHtml(m) {
+  if (!m.cheat) return '';
+  const r = m.cheatResult;
+  let out = '';
+  if (r) {
+    out = r.final
+      ? '<div class="note bad" role="alert"><b>It was accepted.</b> That should not happen.</div>'
+      : `<div class="note caughtnote" role="status"><b>Caught.</b> Refused by ${r.refusedBy} of ${r.answering} validators. ${escHtml(r.reason)} The record did not change.</div>`;
+  }
+  const ready = m.canCheat;
+  return `<section class="sheet cheat">
+    <div class="label">Now try to cheat</div>
+    <h2>${escHtml(m.cheat.ask)}</h2>
+    <div class="actions"><button class="btn secondary" data-room="cheat" ${ready ? '' : 'disabled'}>${m.cheating ? 'Sending…' : r ? 'Try again' : 'Try it'}</button></div>
+    ${!ready && !r && m.stepIndex < 3 ? '<p class="fine">Available in a moment, once the charter is active.</p>' : ''}
+    ${out}
+  </section>`;
+}
+
+function seatHtml(m) {
+  const s = m.seat;
+  if (!s || !m.validatorIdentity) return '';
+  return `<section class="sheet seat">
+    <div class="label">Your phone is also a validator</div>
+    <h2>Seat ${s.seat}, ${escHtml(s.org.replace(' member', ''))}</h2>
+    <p class="meta">It checks each new block and signs it with a second key. Blocks signed so far: <b>${m.signed}</b>. Three of the four seats must sign.</p>
+    <div class="actions"><button class="btn secondary small" data-room="sign-toggle">${m.validating ? 'Stop signing' : 'Sign again'}</button></div>
+    ${m.validating ? '' : '<div class="note warn">Your seat is silent. Watch the big screen: entries are still recorded on three signatures. If a second seat stops too, nothing is recorded.</div>'}
+  </section>`;
+}
+
+function checkerHtml(m) {
+  if (m.role !== 'auditor' || !m.copy) return '';
+  const a = m.auditResult;
+  let out = '';
+  if (a) {
+    out = a.ok
+      ? `<ul class="checks"><li><span class="mark">✓</span><span>${a.counts.blocks} blocks, each pointing to the one before</span></li><li><span class="mark">✓</span><span>${a.counts.memberSignatures} of ${a.counts.transactions} company signatures valid</span></li><li><span class="mark">✓</span><span>${a.counts.validatorSignatures} validator signatures valid, at least ${a.quorum} on every block</span></li><li><span class="mark">✓</span><span>Every entry passes the charter rules</span></li></ul>`
+      : `<ul class="checks"><li class="bad"><span class="mark">✗</span><span>${a.problems.length} problem${a.problems.length === 1 ? '' : 's'} in your copy. Block ${a.problems[0].height}: ${escHtml(a.problems[0].detail)}</span></li></ul><p class="fine">Only your own copy changed. Nobody else’s did, and yours no longer passes.</p>`;
+  }
+  return `<section class="sheet checker">
+    <div class="label">Your job</div>
+    <h2>Check the record yourself</h2>
+    <p class="meta">Your phone recomputes every hash and signature in its copy, from the first block.</p>
+    <div class="actions">
+      <button class="btn" data-room="audit">Check my copy</button>
+      ${m.spoiled ? '<button class="btn secondary" data-room="restore">Put it back</button>' : `<button class="btn secondary" data-room="spoil" ${m.height < 4 ? 'disabled' : ''}>Change one time in my copy</button>`}
+    </div>
+    ${out}
+  </section>`;
+}
+
+let phoneDrawn = '';
+/** Put the phone screen on the page, unless it is already exactly that. A re-draw under a finger would swallow the tap. */
+function draw(root, html) {
+  if (html === phoneDrawn) return;
+  phoneDrawn = html;
+  root.innerHTML = html;
+}
+
+function phoneRender() {
+  const root = el('phone');
+  if (!root) return;
+  const m = phone.member;
+  const head = `<header class="top"><div class="brand">CHARTER<span>CHAIN</span></div><span class="spacer"></span>${phone.pin.length === 4 ? `<span class="status">Room ${escHtml(phone.pin)}</span>` : ''}</header>
+    <div class="simline"><span class="sim-tag">Room demo</span><span class="sim-text">Invented data. No money moves.</span></div>`;
+  if (phone.state === 'pin') {
+    draw(root, `${head}<section class="sheet joinbox">
+      <div class="label">Join the room</div>
+      <h1>Type the number on the big screen</h1>
+      <input id="pin-input" class="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="0000" aria-label="Room number" value="${escHtml(phone.pin)}">
+      ${phone.error ? `<div class="note bad" role="alert">${escHtml(phone.error)}</div>` : ''}
+      <div class="actions"><button class="btn big" data-room="join">Join</button></div>
+      <p class="fine">Your phone will be given one part in an invented shipping deal. Nothing is asked of you except taps, and nothing about you is sent.</p>
+    </section>`);
+    return;
+  }
+  if (phone.state === 'finding' || !m || !m.role) {
+    draw(root, `${head}<section class="sheet"><div class="label">Joining</div><h1>Looking for room ${escHtml(phone.pin)}…</h1><p class="meta">Keep this page open.</p></section>`);
+    return;
+  }
+  const part = `<section class="sheet partcard ${m.role}">
+      <div class="label">You are the</div>
+      <h1>${escHtml(PART_LABEL[m.role])}</h1>
+      <p class="co">${escHtml(COMPANY_OF[m.role])}</p>
+      <p class="meta">${escHtml(PART_INTRO[m.role])}</p>
+    </section>`;
+  const offline = phone.offline ? '<div class="note warn" role="alert">Connection lost. Reconnecting…</div>' : '';
+  const trouble = m.problem ? `<div class="note warn">${escHtml(m.problem)}</div>` : '';
+  if (m.phase === 'closed') {
+    draw(root, `${head}${part}<section class="sheet"><h2>The room has ended</h2><p class="meta">Thank you for taking part.</p></section>`);
+    return;
+  }
+  if (!m.copy) {
+    const n = m.roster ? m.roster.parts.filter((p) => p.dev).length + m.roster.checkers.length : 1;
+    draw(root, `${head}${offline}${part}<section class="sheet"><div class="label">Wait</div><h2>Waiting for the presenter to start</h2><p class="meta">${n} ${n === 1 ? 'phone has' : 'phones have'} joined. Keep this page open and your screen on.</p></section>`);
+    return;
+  }
+  const story = storyView(m.world);
+  const node = m.role === 'auditor'
+    ? `Your phone keeps its own copy of the record: <b>${m.height} ${m.height === 1 ? 'entry' : 'entries'}</b>.`
+    : `Your phone is a node. It made its own key, it has checked <b>${m.checked} of ${m.height}</b> entries itself, and it keeps its own copy.`;
+  draw(root, `${head}${offline}${trouble}${part}
+    ${turnHtml(m)}
+    ${m.stepIndex >= AUTO_STEPS ? resultHtml(m) : ''}
+    ${cheatHtml(m)}
+    ${checkerHtml(m)}
+    ${seatHtml(m)}
+    <section class="sheet now">
+      <div class="label">On the record now</div>
+      <div class="story ${story.tone}"><h1>${escHtml(story.head)}</h1><p>${escHtml(story.sub)}</p></div>
+      <p class="fine">${node}</p>
+    </section>
+    <footer>CharterChain, Group 10, Introduction to Blockchain (30518), Bocconi. Course prototype.</footer>`);
+}
+
+// ---------- buttons ----------
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('click', async (event) => {
+    const b = event.target.closest('[data-room]');
+    if (!b) return;
+    const what = b.dataset.room;
+    const m = phone.member;
+    if (what === 'open') await hostOpen();
+    else if (what === 'start') await hostStart();
+    else if (what === 'cancel' || what === 'end') await hostLeave(null);
+    else if (what === 'solo') await hostLeave(room.host ? room.host.stepIndex() : 0);
+    else if (what === 'join') {
+      const pin = (el('pin-input').value || '').replace(/\D/g, '');
+      if (pin.length !== 4) { phone.pin = pin; phone.error = 'The room number has four digits.'; phoneRender(); } else await phoneJoin(pin);
+    } else if (!m) return;
+    else if (what === 'turn') { const run = m.takeTurn(); phoneRender(); await run; phoneRender(); }
+    else if (what === 'cheat') { const run = m.tryCheat(); phoneRender(); await run; phoneRender(); }
+    else if (what === 'sign-toggle') m.setValidating(!m.validating);
+    else if (what === 'audit') await m.audit();
+    else if (what === 'spoil') await m.spoilCopy();
+    else if (what === 'restore') await m.restoreCopy();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && event.target && event.target.id === 'pin-input') { const b = document.querySelector('[data-room="join"]'); if (b) b.click(); }
+  });
+  // A phone that was locked or put in the background reconnects as soon as it is looked at again.
+  document.addEventListener('visibilitychange', () => {
+    const m = phone.member;
+    if (document.visibilityState === 'visible' && m && m.relay && !m.relay.open) reconnectPhone(m);
+  });
+}
+
 // ---- ui.mjs ----
 // CharterChain prototype: the screen. It only draws what view.mjs, scenario.mjs and ledger.mjs report.
+
 
 
 
@@ -2278,12 +4073,26 @@ function timelineHtml(tl) {
   </div>`;
 }
 
+let liveDrawn = '';
+/** Draw the Live panel, unless it already shows exactly this. A re-draw under the pointer would swallow a click. */
+function setLive(html) {
+  if (html === liveDrawn) return;
+  liveDrawn = html;
+  $('panel-live').innerHTML = html;
+}
+
 function renderLive() {
+  // While volunteers are joining, the join code takes the whole screen.
+  if (room.state === 'opening' || room.state === 'lobby' || room.state === 'starting') {
+    setLive(hostLobbyHtml());
+    return;
+  }
   const w = ui.world;
+  const held = roomHeldBy(); // null outside a room
   const status = statusView(w);
   const next = nextActionView(w, ui.viewer);
   const story = ui.problem
-    ? { tone: 'bad', head: 'Not recorded', sub: ui.problem.reason + (ui.problem.code === 'NO_QUORUM' ? ' Switch a validator back on under Integrity tests, then submit again.' : '') }
+    ? { tone: 'bad', head: 'Not recorded', sub: ui.problem.reason + (ui.problem.code === 'NO_QUORUM' && !held ? ' Switch a validator back on under Integrity tests, then submit again.' : '') }
     : storyView(w);
   const people = participantsView(w);
   const vals = validatorsView(w);
@@ -2292,7 +4101,12 @@ function renderLive() {
   const fresh = new Set(ui.fresh);
   const actor = ui.anim ? ui.anim.actor : null;
 
-  const controls = next.done
+  const onPhone = held && !next.done && held.parts[next.actor] === 'phone';
+  const controls = onPhone
+    ? `<div class="go wait ${held.online[next.actor] ? '' : 'lost'}">
+        <div class="waitbox"><span class="k">${held.online[next.actor] ? `Waiting for the ${esc(next.actorLabel.toLowerCase())}’s phone` : `The ${esc(next.actorLabel.toLowerCase())}’s phone is not answering`}</span><span class="v">${esc(next.title)}</span></div>
+      </div>`
+    : next.done
     ? `<div class="go done">
         <button class="btn" data-go="tests">Integrity tests</button>
         <button class="btn secondary" data-go="verify">Verify</button>
@@ -2300,18 +4114,19 @@ function renderLive() {
       </div>`
     : `<div class="go">
         <button class="btn next" data-act="next" ${off()}><span class="k">${ui.busy ? 'Submitting…' : `Next step, ${next.number} of ${next.count}`}</span><span class="v">${esc(next.title)}</span></button>
-        <button class="btn secondary" data-act="play" ${off()}>${w.stepIndex < DISPUTE_STEP ? 'Play to the dispute' : 'Play to the end'}</button>
+        ${held ? '' : `<button class="btn secondary" data-act="play" ${off()}>${w.stepIndex < DISPUTE_STEP ? 'Play to the dispute' : 'Play to the end'}</button>`}
       </div>`;
 
   const peopleHtml = people.map((p) => `<div class="person ${p.role} ${p.turn ? 'turn' : ''} ${actor === p.role ? 'actor' : ''}">
       <div class="p-top"><span class="p-dot"></span><b>${p.label}</b>${p.turn ? '<span class="p-tag">next</span>' : ''}</div>
-      <div class="p-co">${esc(p.company)}</div>
+      <div class="p-co">${esc(p.company)}${held ? ` · <span class="p-where ${held.parts[p.role]} ${held.online[p.role] ? '' : 'lost'}">${held.parts[p.role] === 'phone' ? (held.online[p.role] ? 'on a phone' : 'phone not answering') : 'this screen'}</span>` : ''}</div>
       <div class="p-line ${p.entries ? '' : 'none'}">${esc(p.line)}</div>
     </div>`).join('');
 
   const valsHtml = vals.list.map((v, i) => {
     const state = !v.online ? 'off' : !v.matches ? 'bad' : v.signedLatest ? 'signed' : '';
-    return `<div class="val ${state}" style="--i:${i}"><span class="v-dot">${v.letter}<i class="v-tick">✓</i></span><span class="v-org">${esc(v.side)}</span></div>`;
+    const where = held ? `<span class="v-where">${v.heldBy === 'phone' ? 'phone' : 'this screen'}</span>` : '';
+    return `<div class="val ${state}" style="--i:${i}"><span class="v-dot">${v.letter}<i class="v-tick">✓</i></span><span class="v-org">${esc(v.side)}</span>${where}</div>`;
   }).join('');
   const sigLine = vals.tipHeight === 0
     ? `An entry is recorded when ${vals.required} of the ${vals.total} sign it.`
@@ -2321,8 +4136,9 @@ function renderLive() {
     ? chain.map((b) => `<button class="blk ${b.role} ${fresh.has(b.height) && ui.anim ? 'new' : ''}" data-entry="${b.height}" title="Entry ${b.height}: ${esc(b.line)}">${b.height}</button>`).join('')
     : '<span class="fine">No entries yet.</span>';
 
-  $('panel-live').innerHTML = `
-    <section class="sheet stage ${ui.anim ? 'anim' : ''} ${ui.problem ? 'failed' : ''}">
+  setLive(`
+    <section class="sheet stage ${ui.anim ? 'anim' : ''} ${ui.problem || (ui.anim && !ui.anim.ok) ? 'failed' : ''}">
+      ${hostStripHtml()}
       <div class="stage-a">
         <div class="head">
           <div class="label" title="Charter ${CHARTER_ID}">${esc(TERMS.vessel)}</div>
@@ -2337,18 +4153,18 @@ function renderLive() {
         ${timelineHtml(tl)}
       </div>
       <div class="stage-b">
-        <div class="label sec">Four companies, each with its own key</div>
+        <div class="label sec">${held ? 'Four companies. A phone holds its own key' : 'Four companies, each with its own key'}</div>
         <div class="people">${peopleHtml}</div>
         <div class="flow"><span class="packet">signed entry</span></div>
-        <div class="label sec">Four simulated validators</div>
+        <div class="label sec">${held ? 'Four validator seats' : 'Four simulated validators'}</div>
         <div class="vals">${valsHtml}</div>
         <p class="fine center">${sigLine}</p>
         <div class="flow short"></div>
         <div class="label sec">Shared record, ${chain.length} ${chain.length === 1 ? 'entry' : 'entries'}</div>
         <div class="chain">${chainHtml}</div>
-        <p class="fine">Everything on this screen runs inside this page. Open “Charter” for the figures and “History” for every entry.</p>
+        <p class="fine">${held ? 'In a room, each phone signs with its own key and checks every entry. This screen proposes each block and holds seat D.' : 'Everything on this screen runs inside this page.'} Open “Charter” for the figures and “History” for every entry.</p>
       </div>
-    </section>`;
+    </section>`);
 
   // Remember where each bar ended, so the next change can be drawn as a movement.
   if (tl.ready) for (const r of tl.rows) if (!r.pending) ui.tlPrev[r.role] = Math.max(0, r.endPct - tl.allowedPct);
@@ -2361,7 +4177,7 @@ function renderGuide() {
   const done = w.stepIndex >= STEPS.length;
   $('guide-toggle').setAttribute('aria-pressed', String(ui.guide));
   $('guide-toggle').hidden = ui.tab === 'live';
-  if (!ui.guide || ui.tab === 'live') {
+  if (!ui.guide || ui.tab === 'live' || room.state !== 'off') {
     $('guide').className = 'guide';
     $('guide').innerHTML = '';
     document.body.classList.remove('guided');
@@ -2509,6 +4325,10 @@ function renderVerify() {
 // ---------- integrity tests ----------
 
 function renderTests() {
+  if (room.state !== 'off') {
+    $('panel-tests').innerHTML = `<section class="sheet"><div class="label">Integrity tests</div><h2>In a room, the volunteers run the fakes</h2><p class="meta">Each phone shows its volunteer one entry to try to fake. Every refusal appears on the Live screen under “Fakes caught”. The tests on this tab belong to the single-page demo.</p></section>`;
+    return;
+  }
   const w = ui.world;
   const c = charter(w);
   const ready = c && c.status !== 'PROPOSED';
@@ -2579,6 +4399,10 @@ const ABOUT = `
       <li>Other validators would see fingerprints, signatures and order. They could check who signed and in what sequence. They could not recalculate anything from a fingerprint.</li>
       <li>Member onboarding with identity and sanctions checks, and a governance body for upgrades and key revocation.</li>
     </ul></div>
+    <div class="roomabout"><h3>With volunteers (room mode)</h3><ul>
+      <li><b>Real in a room.</b> Each phone makes its own keys, signs its own entries, checks every entry it receives and keeps its own copy. The phones of the owner, the charterer and the broker each hold a validator seat and sign blocks.</li>
+      <li><b>Still simplified.</b> The screen that opened the room proposes every block and holds the fourth seat. Messages pass through one public relay, which cannot forge a signed entry but could delay or drop one. Nothing is private.</li>
+    </ul></div>
     <div class="dep"><h3>What a recorded entry does not prove</h3><ul>
       <li>That a claimed time is true. The record shows who claimed it and when the claim was recorded.</li>
       <li>That a notice was valid or on time under the charter-party. That is decided under the contract and its governing law.</li>
@@ -2645,6 +4469,13 @@ async function submitOnce(fn) {
 
 async function act(name) {
   const w = ui.world;
+  if (room.state === 'running' && (name === 'next' || name === 'play')) {
+    // Only a part that this screen holds can be played from here. The others belong to phones.
+    if (name === 'next') await submitOnce(async () => { const run = await room.host.playNext(); if (run) afterRun(run); });
+    return;
+  }
+  if (room.state !== 'off' && name === 'reset') { await hostLeave(null); return; }
+  if (room.state !== 'off' && ['tamper', 'repair'].includes(name)) return;
   if (name === 'next') {
     await submitOnce(async () => {
       const step = STEPS[w.stepIndex];
@@ -2710,6 +4541,7 @@ async function test(key) {
 }
 
 async function toggle(id) {
+  if (room.state !== 'off') return;
   const v = ui.world.net.validator(id);
   await guarded(() => ui.world.net.setOnline(id, !v.online));
 }
@@ -2762,6 +4594,12 @@ async function applyDeepLink() {
 }
 
 async function start() {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  if (hash.has('join')) {
+    await phoneBoot(hash);
+    document.documentElement.dataset.ready = '1';
+    return;
+  }
   ui.world = await createWorld();
   Object.assign(ui, { busy: false, viewer: 'broker', fresh: [], problem: null, anim: null, tlPrev: {}, tests: {}, tamper: null, audit: null, open: new Set(), tab: 'live' });
   if (!ui.linked) {
@@ -2798,8 +4636,43 @@ if (!globalThis.crypto || !globalThis.crypto.subtle) {
   start();
 }
 
+// Room mode: what the room screens ask of this page.
+roomInit({
+  render: () => { if (ui.world) render(); },
+  /** The room recorded or refused something: show it on the Live picture. */
+  onHostEvent(e) {
+    if (e.type === 'recorded') {
+      ui.fresh = [e.result.height];
+      ui.problem = null;
+      ui.anim = { actor: e.role, ok: true };
+      const next = STEPS[ui.world.stepIndex];
+      if (next) ui.viewer = next.actor;
+    } else if (e.type === 'refused') {
+      ui.anim = { actor: e.role, ok: false };
+      ui.problem = e.result.code === 'NO_QUORUM' ? { code: 'NO_QUORUM', reason: e.result.reason } : null;
+    }
+    if (ui.anim) { clearTimeout(animTimer); animTimer = setTimeout(() => { ui.anim = null; }, ANIM_MS); }
+    if (ui.world) render();
+  },
+  /** The room has started: every tab now shows the room's record. */
+  setWorld(world) {
+    ui.world = world;
+    Object.assign(ui, { fresh: [], problem: null, anim: null, tlPrev: {}, tests: {}, tamper: null, audit: null, open: new Set(), tab: 'live', viewer: 'broker' });
+    render();
+  },
+  /** Back to the single-page demo, optionally continued from the step the room had reached. */
+  async backToSolo(stepIndex) {
+    ui.world = await createWorld();
+    for (let i = 0; i < (stepIndex || 0); i++) await runNextStep(ui.world);
+    Object.assign(ui, { busy: false, fresh: [], problem: null, anim: null, tlPrev: {}, tests: {}, tamper: null, audit: null, open: new Set(), tab: 'live' });
+    const next = STEPS[ui.world.stepIndex];
+    ui.viewer = next ? next.actor : 'broker';
+    render();
+  },
+});
+
 // For scripted runs and for debugging in the console.
-globalThis.charterchain = { ui, act, test, toggle, go, viewAs };
+globalThis.charterchain = { ui, act, test, toggle, go, viewAs, room };
 
 </script>
 </body>
