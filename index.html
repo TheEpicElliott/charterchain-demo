@@ -1,0 +1,1825 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16242d">
+<meta name="robots" content="noindex">
+<title>CharterChain prototype</title>
+<style>
+:root {
+  --navy: #16242d;
+  --navy-2: #1d3140;
+  --navy-3: #26404f;
+  --line: #34505f;
+  --copper: #b56a33;
+  --copper-2: #d08a52;
+  --text: #f4f6f7;
+  --muted: #b3c1ca;
+  --good: #63c79b;
+  --warn: #f0b955;
+  --bad: #ef7d73;
+  --radius: 14px;
+  --display: "Avenir Next", "Futura", "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--text);
+  font: 16px/1.45 var(--body);
+}
+
+h1, h2, h3, p { margin: 0; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
+
+/* ---------- header ---------- */
+
+.top {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 0 10px;
+}
+.brand { font: 800 19px/1 var(--display); letter-spacing: .06em; }
+.brand span { color: var(--copper-2); }
+.pill {
+  font: 700 12px/1 var(--display); letter-spacing: .04em;
+  padding: 6px 10px; border-radius: 999px; background: var(--copper); white-space: nowrap;
+}
+.top .spacer { flex: 1; min-width: 4px; }
+.link-btn {
+  background: none; border: 1px solid var(--line); border-radius: 999px;
+  padding: 8px 12px; font-size: 14px; font-weight: 600; white-space: nowrap;
+}
+.link-btn:hover { border-color: var(--copper-2); }
+
+.disclaimer { color: var(--muted); font-size: 13.5px; padding-bottom: 12px; }
+
+/* ---------- tabs ---------- */
+
+.tabs {
+  position: sticky; top: 0; z-index: 5;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  padding: 6px; margin: 0 -6px 14px; border-radius: 14px;
+  background: #101b22; border: 1px solid var(--line);
+}
+.tabs button {
+  border: 0; background: none; border-radius: 10px; padding: 10px 4px; min-height: 44px;
+  font: 700 14.5px/1 var(--display); color: var(--muted);
+}
+.tabs button[aria-selected="true"] { background: var(--copper); color: #fff; }
+
+.panel[hidden] { display: none; }
+
+/* ---------- cards ---------- */
+
+.card {
+  background: var(--navy-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; margin-bottom: 14px;
+}
+.card h2 { font: 800 19px/1.2 var(--display); }
+.card h3 { font: 700 17px/1.25 var(--display); }
+.eyebrow { font: 700 12px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--copper-2); margin-bottom: 8px; }
+.sub { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chip { font-size: 13px; padding: 5px 9px; border-radius: 8px; background: var(--navy-3); color: var(--text); white-space: nowrap; }
+.chip b { font-weight: 700; }
+
+.status {
+  display: inline-block; font: 700 12.5px/1 var(--display); letter-spacing: .02em;
+  padding: 6px 9px; border-radius: 8px; background: var(--navy-3); color: var(--muted); white-space: nowrap;
+}
+.status.good { background: rgba(99, 199, 155, .16); color: var(--good); }
+.status.warn { background: rgba(240, 185, 85, .16); color: var(--warn); }
+.status.bad { background: rgba(239, 125, 115, .16); color: var(--bad); }
+
+/* ---------- events ---------- */
+
+.events { margin-top: 14px; border-top: 1px solid var(--line); }
+.event:last-child { border-bottom: 0; padding-bottom: 2px; }
+.event { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.event-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.event-name { font-weight: 650; }
+.figures { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 5px; font-size: 14px; color: var(--muted); }
+.figures span b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.figures .old b { text-decoration: line-through; color: var(--muted); font-weight: 500; }
+
+.calc { margin-top: 14px; padding: 13px 14px; border-radius: 12px; background: #101b22; border-left: 4px solid var(--line); }
+.calc.good { border-left-color: var(--good); }
+.calc.warn { border-left-color: var(--warn); }
+.calc .big { font: 800 22px/1.2 var(--display); font-variant-numeric: tabular-nums; }
+.calc p { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+
+/* ---------- step ---------- */
+
+.actor {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 700 12.5px/1 var(--display); letter-spacing: .04em; text-transform: uppercase;
+  padding: 6px 9px; border-radius: 8px; background: var(--navy-3);
+}
+.actor::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--copper-2); }
+.actor.broker::before { background: #9db7ff; }
+.actor.owner::before { background: var(--copper-2); }
+.actor.charterer::before { background: #7fd3d9; }
+.actor.agent::before { background: #d9c27f; }
+
+.progress { height: 5px; border-radius: 3px; background: var(--navy-3); overflow: hidden; margin: 12px 0 14px; }
+.progress i { display: block; height: 100%; background: var(--copper); transition: width .25s ease; }
+
+.btn {
+  border: 0; border-radius: 12px; min-height: 48px; padding: 12px 16px;
+  font: 700 16px/1.2 var(--display); background: var(--copper); color: #fff;
+}
+.btn:hover { background: #c1743a; }
+.btn.secondary { background: none; border: 1px solid var(--line); color: var(--text); font-weight: 600; }
+.btn.secondary:hover { border-color: var(--copper-2); background: none; }
+.btn.small { min-height: 40px; padding: 8px 12px; font-size: 14.5px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.actions .btn { flex: 1 1 auto; }
+
+.note { margin-top: 12px; font-size: 14.5px; padding: 10px 12px; border-radius: 10px; background: #101b22; color: var(--muted); }
+.note b { color: var(--text); }
+.note.good { border-left: 4px solid var(--good); }
+.note.warn { border-left: 4px solid var(--warn); }
+.note.bad { border-left: 4px solid var(--bad); }
+
+/* ---------- validators ---------- */
+
+.validators { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+.validator { background: #101b22; border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; }
+.validator .name { font: 700 15px/1.2 var(--display); display: flex; align-items: center; gap: 7px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--good); flex: none; }
+.dot.off { background: #6b7c86; }
+.dot.bad { background: var(--bad); }
+.validator .org { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.validator .state { font-size: 13px; margin-top: 6px; }
+.validator .btn { width: 100%; margin-top: 8px; }
+
+/* ---------- ledger ---------- */
+
+.blocks { margin-top: 12px; display: grid; gap: 8px; }
+.block { background: #101b22; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.block > button {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center;
+  width: 100%; text-align: left; background: none; border: 0; padding: 11px 12px; min-height: 48px;
+}
+.block .num { font: 800 15px/1 var(--mono); color: var(--copper-2); }
+.block .what { font-weight: 650; }
+.block .meta { grid-column: 2 / 4; color: var(--muted); font-size: 13.5px; }
+.block .sigs { font: 700 13px/1 var(--mono); color: var(--good); white-space: nowrap; }
+.block dl { margin: 0; padding: 4px 12px 12px; border-top: 1px solid var(--line); display: grid; gap: 7px; }
+.block dt { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+.block dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.mono { font-family: var(--mono); font-size: 12.5px; }
+
+/* ---------- break it ---------- */
+
+.attacks { margin-top: 12px; }
+.attack { padding: 13px 0; border-top: 1px solid var(--line); }
+.attack:last-child { padding-bottom: 2px; }
+.attack .kind { color: var(--muted); font-size: 13px; }
+.attack .title { font-weight: 650; margin: 2px 0 9px; }
+
+/* ---------- audit ---------- */
+
+.checks { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
+.checks li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; font-size: 15px; }
+.checks .mark { font-weight: 800; color: var(--good); }
+.checks li.bad .mark { color: var(--bad); }
+
+.labels { display: grid; gap: 14px; margin-top: 12px; }
+.labels h3 { font-size: 15.5px; }
+.labels ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; display: grid; gap: 4px; }
+.labels .real h3 { color: var(--good); }
+.labels .sim h3 { color: var(--warn); }
+.labels .prop h3 { color: #9db7ff; }
+.labels .dep h3 { color: var(--copper-2); }
+
+dialog {
+  border: 1px solid var(--line); border-radius: 16px; background: var(--navy-2); color: var(--text);
+  padding: 18px; width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px);
+}
+dialog::backdrop { background: rgba(5, 10, 14, .7); }
+
+footer { color: var(--muted); font-size: 13px; text-align: center; padding-top: 6px; }
+
+/* ---------- wide screens: the ledger stays visible next to the active panel ---------- */
+
+@media (min-width: 980px) {
+  .wrap { padding-top: 6px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .tabs { grid-template-columns: repeat(3, 1fr); margin: 0 0 14px; }
+  .tabs button[data-tab="ledger"] { display: none; }
+  #panel-ledger[hidden] { display: block; }
+  .side { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: auto; }
+}
+
+@media (max-width: 380px) {
+  .brand { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress i { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">CHARTER<span>CHAIN</span></div>
+    <span class="spacer"></span>
+    <button class="link-btn" data-dialog="open">What is real?</button>
+  </header>
+  <p class="disclaimer">Course prototype, invented data. One browser plays every company and every validator. No money, no token, no wallet.</p>
+
+  <div class="layout">
+    <div class="main">
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button id="tab-voyage" role="tab" data-tab="voyage" aria-selected="true">Voyage</button>
+        <button id="tab-ledger" role="tab" data-tab="ledger" aria-selected="false">Ledger</button>
+        <button id="tab-break" role="tab" data-tab="break" aria-selected="false">Break it</button>
+        <button id="tab-audit" role="tab" data-tab="audit" aria-selected="false">Audit</button>
+      </nav>
+      <div id="panel-voyage" class="panel" role="tabpanel"><section class="card"><p class="sub">Generating keys…</p></section></div>
+      <div id="panel-break" class="panel" role="tabpanel" hidden></div>
+      <div id="panel-audit" class="panel" role="tabpanel" hidden></div>
+    </div>
+    <div class="side">
+      <div id="panel-ledger" class="panel" role="tabpanel" hidden></div>
+    </div>
+  </div>
+
+  <footer>CharterChain, Group 10, Introduction to Blockchain (30518), Bocconi. Build 2026-11-27.</footer>
+</div>
+
+<dialog id="labels" aria-labelledby="labels-title">
+  <div class="row between">
+    <h2 id="labels-title" style="font: 800 19px/1.2 var(--display)">What is real here?</h2>
+    <button class="link-btn" data-dialog="close">Close</button>
+  </div>
+  <div id="labels-body"></div>
+</dialog>
+
+<script type="module">
+// ---- contract.mjs ----
+// CharterChain prototype: the charter "smart contract".
+// These are the rules every validator runs, independently, before it signs a block.
+// Pure logic: no network, no storage, no user interface. Works in browsers and in Node.
+
+const EVENTS = ['NOR_TENDERED', 'LOADING_COMMENCED', 'LOADING_COMPLETED'];
+
+const EVENT_LABEL = {
+  NOR_TENDERED: 'Notice of Readiness tendered',
+  LOADING_COMMENCED: 'Loading commenced',
+  LOADING_COMPLETED: 'Loading completed',
+};
+
+const TX_LABEL = {
+  PROPOSE_CHARTER: 'Charter terms recorded',
+  SIGN_TERMS: 'Terms signed',
+  RECORD_EVENT: 'Event recorded',
+  ACCEPT_EVENT: 'Time accepted',
+  COUNTER_EVENT: 'Time disputed',
+  ATTACH_EVIDENCE: 'Evidence attached',
+  SIGN_SETTLEMENT: 'Settlement signed',
+};
+
+const PERMISSIONS = {
+  SIGN_TERMS: { roles: ['owner', 'charterer'], what: 'Only the owner and the charterer sign the terms.' },
+  RECORD_EVENT: { roles: ['owner'], what: 'Only the owner can make the first record of a ship event.' },
+  ACCEPT_EVENT: { roles: ['owner', 'charterer'], what: 'Only the owner and the charterer can accept a time.' },
+  COUNTER_EVENT: { roles: ['owner', 'charterer'], what: 'Only the owner and the charterer can dispute a time.' },
+  ATTACH_EVIDENCE: { roles: ['agent'], what: 'Only the port agent named in the charter can attach a Statement of Facts.' },
+  SIGN_SETTLEMENT: { roles: ['owner', 'charterer'], what: 'Only the owner and the charterer sign the settlement.' },
+};
+
+const HEX64 = /^[0-9a-f]{64}$/;
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
+
+const ok = () => ({ ok: true });
+const no = (code, reason) => ({ ok: false, code, reason });
+
+function emptyState(registry) {
+  const members = {};
+  for (const m of registry.members) members[m.id] = { ...m };
+  return { members, nonces: {}, txIndex: {}, charters: {} };
+}
+
+function isTime(t) {
+  return typeof t === 'string' && ISO.test(t) && !Number.isNaN(Date.parse(t));
+}
+
+function isPositiveInt(n) {
+  return Number.isInteger(n) && n > 0;
+}
+
+function validTerms(terms) {
+  return Boolean(
+    terms &&
+      typeof terms.vessel === 'string' &&
+      typeof terms.cargo === 'string' &&
+      typeof terms.loadPort === 'string' &&
+      isPositiveInt(terms.laytimeAllowedHours) &&
+      Number.isInteger(terms.noticeHours) &&
+      terms.noticeHours >= 0 &&
+      isPositiveInt(terms.demurrageUsdPerDay) &&
+      isPositiveInt(terms.despatchUsdPerDay)
+  );
+}
+
+/** Which side of the charter is this member on? Returns 'broker' | 'owner' | 'charterer' | 'agent' | null. */
+function partyRole(charter, memberId) {
+  for (const role of ['broker', 'owner', 'charterer', 'agent']) {
+    if (charter.parties[role] === memberId) return role;
+  }
+  return null;
+}
+
+function eventStatus(ev) {
+  const o = ev.positions.owner;
+  const c = ev.positions.charterer;
+  if (!o && !c) return 'NOT_RECORDED';
+  if (!o || !c) return 'AWAITING';
+  return o.time === c.time ? 'AGREED' : 'DISPUTED';
+}
+
+/**
+ * The laytime calculation. Integer arithmetic only (minutes and US cents).
+ * Simplified synthetic clause: laytime starts `noticeHours` after the Notice of
+ * Readiness is tendered, unless loading starts sooner. It runs without
+ * interruption (SHINC) until loading is completed.
+ */
+function computeLaytime(terms, times) {
+  const nor = Date.parse(times.NOR_TENDERED);
+  const commenced = Date.parse(times.LOADING_COMMENCED);
+  const completed = Date.parse(times.LOADING_COMPLETED);
+  const start = Math.min(nor + terms.noticeHours * 3600_000, commenced);
+  const usedMinutes = Math.round((completed - start) / 60_000);
+  const allowedMinutes = terms.laytimeAllowedHours * 60;
+  const overMinutes = usedMinutes - allowedMinutes;
+  let kind = 'NONE';
+  let amountUsdCents = 0;
+  if (overMinutes > 0) {
+    kind = 'DEMURRAGE';
+    amountUsdCents = Math.round((overMinutes * terms.demurrageUsdPerDay * 100) / 1440);
+  } else if (overMinutes < 0) {
+    kind = 'DESPATCH';
+    amountUsdCents = Math.round((-overMinutes * terms.despatchUsdPerDay * 100) / 1440);
+  }
+  return {
+    laytimeStart: new Date(start).toISOString().replace('.000Z', 'Z'),
+    usedMinutes,
+    allowedMinutes,
+    overMinutes,
+    kind,
+    amountUsdCents,
+  };
+}
+
+function timesFor(charter, side) {
+  const other = side === 'owner' ? 'charterer' : 'owner';
+  const times = {};
+  for (const name of EVENTS) {
+    const pos = charter.events[name].positions;
+    const p = pos[side] || pos[other];
+    if (!p) return null;
+    times[name] = p.time;
+  }
+  return times;
+}
+
+/** What the contract can say about a charter right now. Used by validators and by the screen. */
+function summarise(charter) {
+  const statuses = {};
+  for (const name of EVENTS) statuses[name] = eventStatus(charter.events[name]);
+  const allAgreed = EVENTS.every((n) => statuses[n] === 'AGREED');
+  const anyDisputed = EVENTS.some((n) => statuses[n] === 'DISPUTED');
+  const ownerTimes = timesFor(charter, 'owner');
+  const chartererTimes = timesFor(charter, 'charterer');
+  const owner = ownerTimes ? computeLaytime(charter.terms, ownerTimes) : null;
+  const charterer = chartererTimes ? computeLaytime(charter.terms, chartererTimes) : null;
+  const signed = (r) => (r.kind === 'DESPATCH' ? -r.amountUsdCents : r.amountUsdCents);
+  let undisputedCents = null;
+  let disputedCents = null;
+  if (owner && charterer) {
+    const a = signed(owner);
+    const b = signed(charterer);
+    disputedCents = Math.abs(a - b);
+    undisputedCents = a >= 0 && b >= 0 ? Math.min(a, b) : 0;
+  }
+  return {
+    statuses,
+    allAgreed,
+    anyDisputed,
+    owner,
+    charterer,
+    agreed: allAgreed ? owner : null,
+    undisputedCents,
+    disputedCents,
+  };
+}
+
+/**
+ * Contract rules. `body` is the signed part of a transaction, `member` the registered
+ * signer. `hashObj` is the SHA-256 helper from ledger.mjs (async).
+ * Returns { ok: true } or { ok: false, code, reason }.
+ */
+async function checkRules(state, body, member, hashObj) {
+  const { type, data, charterId } = body;
+  if (typeof charterId !== 'string' || !charterId) return no('BAD_FORMAT', 'Missing charter id.');
+  if (!data || typeof data !== 'object') return no('BAD_FORMAT', 'Missing transaction data.');
+  const charter = state.charters[charterId];
+
+  if (type === 'PROPOSE_CHARTER') {
+    if (member.role !== 'broker') {
+      return no('UNAUTHORISED_ROLE', `Only a broker can record charter terms. ${member.name} is registered as ${member.role}.`);
+    }
+    if (charter) return no('CHARTER_EXISTS', `Charter ${charterId} is already on the ledger.`);
+    if (!validTerms(data.terms)) return no('BAD_TERMS', 'The laytime terms are incomplete or not valid numbers.');
+    if (!HEX64.test(data.docHash || '')) return no('BAD_FORMAT', 'The charter-party fingerprint must be a SHA-256 hash.');
+    const termsHash = await hashObj(data.terms);
+    if (data.termsHash !== termsHash) return no('TERMS_MISMATCH', 'The terms fingerprint does not match the terms submitted.');
+    const p = data.parties || {};
+    for (const role of ['owner', 'charterer', 'agent']) {
+      const m = state.members[p[role]];
+      if (!m) return no('UNKNOWN_PARTY', `The ${role} named in the charter is not a registered member.`);
+      if (m.role !== role) return no('UNKNOWN_PARTY', `${m.name} is registered as ${m.role}, not as ${role}.`);
+    }
+    return ok();
+  }
+
+  if (!charter) return no('NO_CHARTER', `Charter ${charterId} is not on the ledger.`);
+  const role = partyRole(charter, member.id);
+  if (!role) return no('NOT_A_PARTY', `${member.name} is a member but not a party to charter ${charterId}.`);
+
+  // Who may do what. Checked first, so an unauthorised action is refused whatever the charter's state.
+  const allowed = PERMISSIONS[type];
+  if (!allowed) return no('UNKNOWN_TYPE', `Unknown transaction type ${type}.`);
+  if (!allowed.roles.includes(role)) {
+    let what = allowed.what;
+    if (type === 'RECORD_EVENT' && data.event === 'NOR_TENDERED') what = 'Only the owner can tender a Notice of Readiness.';
+    return no('UNAUTHORISED_ROLE', `${what} ${member.name} is the ${role} on this charter.`);
+  }
+  if (charter.status === 'SETTLED') return no('CHARTER_SETTLED', 'This charter is settled. Its record is closed.');
+
+  if (type === 'SIGN_TERMS') {
+    if (charter.status !== 'PROPOSED') return no('ALREADY_ACTIVE', 'The terms are already signed by both sides.');
+    if (data.termsHash !== charter.termsHash) return no('TERMS_MISMATCH', 'You are signing different terms from the ones the broker recorded.');
+    if (charter.termsSignedBy.includes(member.id)) return no('ALREADY_SIGNED', `${member.name} has already signed these terms.`);
+    return ok();
+  }
+
+  if (charter.status !== 'ACTIVE') return no('NOT_ACTIVE', 'Both sides must sign the terms before events can be recorded.');
+
+  if (type === 'RECORD_EVENT' || type === 'ACCEPT_EVENT' || type === 'COUNTER_EVENT' || type === 'ATTACH_EVIDENCE') {
+    if (!EVENTS.includes(data.event)) return no('BAD_EVENT', 'Unknown event type.');
+    if (!isTime(data.time)) return no('BAD_TIME', 'The time must be a UTC timestamp.');
+  }
+
+  if (type === 'RECORD_EVENT') {
+    const ev = charter.events[data.event];
+    if (ev.positions.owner) return no('ALREADY_RECORDED', 'The owner has already recorded this event. A correction must be a new, separate entry.');
+    if (data.event === 'LOADING_COMPLETED') {
+      const started = charter.events.LOADING_COMMENCED.positions.owner;
+      if (!started) return no('OUT_OF_ORDER', 'Loading cannot be completed before it is recorded as commenced.');
+      if (Date.parse(data.time) <= Date.parse(started.time)) return no('OUT_OF_ORDER', 'Completion must be later than commencement.');
+    }
+    return ok();
+  }
+
+  if (type === 'ACCEPT_EVENT' || type === 'COUNTER_EVENT') {
+    const ev = charter.events[data.event];
+    const other = role === 'owner' ? 'charterer' : 'owner';
+    const mine = ev.positions[role];
+    const theirs = ev.positions[other];
+    const figures = new Set([...Object.values(ev.positions).filter(Boolean).map((p) => p.time), ...ev.evidence.map((e) => e.time)]);
+    if (figures.size === 0) return no('NOTHING_RECORDED', 'Nothing has been recorded for this event yet.');
+    if (type === 'ACCEPT_EVENT') {
+      if (!figures.has(data.time)) return no('NO_SUCH_FIGURE', 'You can only accept a time that is already on the ledger.');
+      if (mine && mine.time === data.time) return no('ALREADY_STATED', 'This is already your recorded time.');
+      return ok();
+    }
+    if (theirs && theirs.time === data.time) return no('SAME_FIGURE', 'This is the same time the other side recorded. Accept it instead.');
+    if (mine && mine.time === data.time) return no('ALREADY_STATED', 'This is already your recorded time.');
+    return ok();
+  }
+
+  if (type === 'ATTACH_EVIDENCE') {
+    if (!HEX64.test(data.evidenceHash || '')) return no('BAD_FORMAT', 'The evidence fingerprint must be a SHA-256 hash.');
+    return ok();
+  }
+
+  if (type === 'SIGN_SETTLEMENT') {
+    const s = summarise(charter);
+    if (!s.allAgreed) {
+      return no('NOT_AGREED', 'The contract does not settle while a time is disputed or unconfirmed.');
+    }
+    if (data.kind !== s.agreed.kind || data.amountUsdCents !== s.agreed.amountUsdCents) {
+      const usd = (s.agreed.amountUsdCents / 100).toLocaleString('en-US');
+      return no('AMOUNT_MISMATCH', `The amount does not match the contract's own calculation from the agreed times (USD ${usd}).`);
+    }
+    if (charter.settlement && charter.settlement.signedBy[role]) return no('ALREADY_SIGNED', `${member.name} has already signed the settlement.`);
+    return ok();
+  }
+
+  return no('UNKNOWN_TYPE', `Unknown transaction type ${type}.`);
+}
+
+function blankEvents() {
+  const events = {};
+  for (const name of EVENTS) events[name] = { positions: { owner: null, charterer: null }, evidence: [], history: [] };
+  return events;
+}
+
+/** Apply a transaction that has already passed every check. Mutates `state`. */
+function applyTx(state, tx, height, recordedAt) {
+  const { type, data, charterId, signer } = tx.body;
+  state.txIndex[tx.id] = height;
+  state.nonces[signer] = (state.nonces[signer] || 0) + 1;
+
+  if (type === 'PROPOSE_CHARTER') {
+    state.charters[charterId] = {
+      id: charterId,
+      status: 'PROPOSED',
+      terms: data.terms,
+      termsHash: data.termsHash,
+      docHash: data.docHash,
+      parties: { broker: signer, owner: data.parties.owner, charterer: data.parties.charterer, agent: data.parties.agent },
+      termsSignedBy: [],
+      events: blankEvents(),
+      settlement: null,
+    };
+    return;
+  }
+
+  const charter = state.charters[charterId];
+  const role = partyRole(charter, signer);
+
+  if (type === 'SIGN_TERMS') {
+    charter.termsSignedBy.push(signer);
+    if (charter.termsSignedBy.length === 2) charter.status = 'ACTIVE';
+    return;
+  }
+
+  if (type === 'RECORD_EVENT' || type === 'ACCEPT_EVENT' || type === 'COUNTER_EVENT') {
+    const ev = charter.events[data.event];
+    ev.positions[role] = { time: data.time, txId: tx.id, height };
+    ev.history.push({ kind: type, by: role, time: data.time, note: data.note || '', txId: tx.id, height, recordedAt });
+    // New facts void any settlement signature given on the old ones.
+    charter.settlement = null;
+    return;
+  }
+
+  if (type === 'ATTACH_EVIDENCE') {
+    const ev = charter.events[data.event];
+    ev.evidence.push({ by: role, time: data.time, evidenceHash: data.evidenceHash, docName: data.docName || '', txId: tx.id, height });
+    ev.history.push({ kind: type, by: role, time: data.time, note: data.docName || '', txId: tx.id, height, recordedAt });
+    return;
+  }
+
+  if (type === 'SIGN_SETTLEMENT') {
+    if (!charter.settlement) {
+      charter.settlement = { kind: data.kind, amountUsdCents: data.amountUsdCents, signedBy: { owner: null, charterer: null } };
+    }
+    charter.settlement.signedBy[role] = tx.id;
+    if (charter.settlement.signedBy.owner && charter.settlement.signedBy.charterer) charter.status = 'SETTLED';
+  }
+}
+
+// ---- ledger.mjs ----
+// CharterChain prototype: signatures, blocks, validators and audit.
+// Uses the platform's WebCrypto (SHA-256, ECDSA P-256). No dependencies.
+// The "network" is simulated: validators are objects in one process, not separate machines.
+
+
+
+const subtle = globalThis.crypto.subtle;
+const encoder = new TextEncoder();
+const ZERO_HASH = '0'.repeat(64);
+const ECDSA = { name: 'ECDSA', namedCurve: 'P-256' };
+const ECDSA_SIGN = { name: 'ECDSA', hash: 'SHA-256' };
+
+function toHex(buffer) {
+  return Array.from(new Uint8Array(buffer), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function fromHex(hex) {
+  const out = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.substr(i * 2, 2), 16);
+  return out;
+}
+
+/** Deterministic JSON: object keys sorted, so the same content always gives the same hash. */
+function canon(value) {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return '[' + value.map(canon).join(',') + ']';
+  const keys = Object.keys(value).filter((k) => value[k] !== undefined).sort();
+  return '{' + keys.map((k) => JSON.stringify(k) + ':' + canon(value[k])).join(',') + '}';
+}
+
+async function sha256Hex(input) {
+  const bytes = typeof input === 'string' ? encoder.encode(input) : input;
+  return toHex(await subtle.digest('SHA-256', bytes));
+}
+
+function hashObj(obj) {
+  return sha256Hex(canon(obj));
+}
+
+/** Merkle root of a list of transaction ids. An odd last element is paired with itself. */
+async function merkleRoot(ids) {
+  if (ids.length === 0) return sha256Hex('');
+  let level = ids.slice();
+  while (level.length > 1) {
+    if (level.length % 2 === 1) level.push(level[level.length - 1]);
+    const next = [];
+    for (let i = 0; i < level.length; i += 2) next.push(await sha256Hex(level[i] + level[i + 1]));
+    level = next;
+  }
+  return level[0];
+}
+
+// ---------- identities and signatures ----------
+
+/** A member or validator identity. The private key is a non-extractable WebCrypto key. */
+async function createIdentity({ name, org, role }) {
+  const pair = await subtle.generateKey(ECDSA, false, ['sign', 'verify']);
+  const publicKeyHex = toHex(await subtle.exportKey('raw', pair.publicKey));
+  const id = (await sha256Hex(fromHex(publicKeyHex))).slice(0, 16);
+  return { id, name, org, role, publicKeyHex, privateKey: pair.privateKey };
+}
+
+function publicRecord(identity) {
+  const { id, name, org, role, publicKeyHex } = identity;
+  return { id, name, org, role, publicKeyHex };
+}
+
+async function signObj(identity, obj) {
+  return toHex(await subtle.sign(ECDSA_SIGN, identity.privateKey, encoder.encode(canon(obj))));
+}
+
+const keyCache = new Map();
+
+async function verifyObj(publicKeyHex, obj, sigHex) {
+  try {
+    if (typeof sigHex !== 'string' || !/^[0-9a-f]{128}$/.test(sigHex)) return false;
+    let key = keyCache.get(publicKeyHex);
+    if (!key) {
+      key = await subtle.importKey('raw', fromHex(publicKeyHex), ECDSA, false, ['verify']);
+      keyCache.set(publicKeyHex, key);
+    }
+    return await subtle.verify(ECDSA_SIGN, key, fromHex(sigHex), encoder.encode(canon(obj)));
+  } catch {
+    return false;
+  }
+}
+
+// ---------- transactions ----------
+
+/** Build and sign a transaction. `declaredAt` is the signer's own clock, not the ledger's. */
+async function makeTx(identity, { charterId, type, data, nonce, declaredAt }) {
+  const body = { charterId, type, data, signer: identity.id, nonce, declaredAt };
+  return { id: await hashObj(body), body, sig: await signObj(identity, body) };
+}
+
+/**
+ * Everything a validator checks before it accepts a transaction:
+ * format, membership, signature, duplicate, sequence number, then the contract rules.
+ */
+async function checkTx(state, tx) {
+  const fail = (code, reason) => ({ ok: false, code, reason });
+  if (!tx || typeof tx !== 'object' || !tx.body || typeof tx.body !== 'object') return fail('BAD_FORMAT', 'Not a transaction.');
+  const member = state.members[tx.body.signer];
+  if (!member) return fail('UNKNOWN_SIGNER', 'The signing key is not in the membership registry.');
+  if (!(await verifyObj(member.publicKeyHex, tx.body, tx.sig))) {
+    return fail('BAD_SIGNATURE', `The signature does not match the content. It was not signed by ${member.name}, or it was changed after signing.`);
+  }
+  const id = await hashObj(tx.body);
+  if (tx.id !== id) return fail('BAD_FORMAT', 'The transaction id does not match its content.');
+  if (id in state.txIndex) return fail('DUPLICATE', `This signed transaction is already recorded in block ${state.txIndex[id]}.`);
+  const expected = state.nonces[member.id] || 0;
+  if (tx.body.nonce !== expected) return fail('BAD_SEQUENCE', `Out of sequence: expected entry number ${expected} from ${member.name}, got ${tx.body.nonce}.`);
+  return checkRules(state, tx.body, member, hashObj);
+}
+
+// ---------- blocks ----------
+
+function quorumFor(validatorCount) {
+  const f = Math.floor((validatorCount - 1) / 3);
+  return { f, quorum: 2 * f + 1 };
+}
+
+async function sealBlock(header, txs, extra = {}) {
+  return { header, hash: await hashObj(header), txs, votes: [], ...extra };
+}
+
+function voteMessage(block) {
+  return { vote: 'ACCEPT', height: block.header.height, blockHash: block.hash };
+}
+
+async function makeGenesis(registry, validatorIdentities, time) {
+  const header = { height: 0, prevHash: ZERO_HASH, merkleRoot: await merkleRoot([]), time, proposer: 'genesis', registryHash: await hashObj(registry) };
+  const block = await sealBlock(header, [], { registry });
+  for (const v of validatorIdentities) block.votes.push({ validator: v.id, sig: await signObj(v, voteMessage(block)) });
+  return block;
+}
+
+async function replayInto(state, block) {
+  for (const tx of block.txs) applyTx(state, tx, block.header.height, block.header.time);
+}
+
+// ---------- a validator ----------
+
+class Validator {
+  constructor(identity, genesis) {
+    this.identity = identity;
+    this.id = identity.id;
+    this.name = identity.name;
+    this.org = identity.org;
+    this.online = true;
+    this.chain = [structuredClone(genesis)];
+    this.state = emptyState(genesis.registry);
+  }
+
+  get tip() {
+    return this.chain[this.chain.length - 1];
+  }
+
+  /** Would this validator accept the transaction on top of its own copy? */
+  evaluate(tx) {
+    return checkTx(this.state, tx);
+  }
+
+  /** Check a proposed block against this validator's own copy. Sign only if everything holds. */
+  async vote(block) {
+    const h = block.header;
+    if (h.height !== this.tip.header.height + 1 || h.prevHash !== this.tip.hash) {
+      return { ok: false, code: 'DIVERGED', reason: 'The proposed block does not extend my copy of the ledger.' };
+    }
+    if (block.hash !== (await hashObj(h))) return { ok: false, code: 'BAD_BLOCK', reason: 'Block hash does not match its header.' };
+    if (h.merkleRoot !== (await merkleRoot(block.txs.map((t) => t.id)))) return { ok: false, code: 'BAD_BLOCK', reason: 'Merkle root does not match the transactions.' };
+    const scratch = structuredClone(this.state);
+    for (const tx of block.txs) {
+      const res = await checkTx(scratch, tx);
+      if (!res.ok) return res;
+      applyTx(scratch, tx, h.height, h.time);
+    }
+    return { ok: true, sig: await signObj(this.identity, voteMessage(block)) };
+  }
+
+  async commit(block) {
+    this.chain.push(structuredClone(block));
+    await replayInto(this.state, block);
+  }
+
+  /** Replace this copy with a verified one (used when a node comes back or was corrupted). */
+  async adopt(blocks) {
+    this.chain = structuredClone(blocks);
+    this.state = emptyState(this.chain[0].registry);
+    for (const block of this.chain.slice(1)) await replayInto(this.state, block);
+  }
+}
+
+// ---------- the simulated network ----------
+
+class Network {
+  static async create({ members, validators, time }) {
+    const registry = { members: members.map(publicRecord), validators: validators.map(publicRecord) };
+    const genesis = await makeGenesis(registry, validators, time);
+    const net = new Network();
+    net.registry = registry;
+    net.validators = validators.map((v) => new Validator(v, genesis));
+    net.clock = time;
+    Object.assign(net, quorumFor(validators.length));
+    return net;
+  }
+
+  setClock(time) {
+    this.clock = time;
+  }
+
+  validator(id) {
+    return this.validators.find((v) => v.id === id);
+  }
+
+  /** The copy most validators hold. Majority is decided by tip hash. */
+  majority() {
+    const counts = new Map();
+    for (const v of this.validators) counts.set(v.tip.hash, (counts.get(v.tip.hash) || 0) + 1);
+    let best = null;
+    for (const v of this.validators) {
+      if (!best || counts.get(v.tip.hash) > counts.get(best.tip.hash)) best = v;
+    }
+    return { validator: best, count: counts.get(best.tip.hash) };
+  }
+
+  get chain() {
+    return this.majority().validator.chain;
+  }
+
+  get state() {
+    return this.majority().validator.state;
+  }
+
+  nextNonce(memberId) {
+    return this.state.nonces[memberId] || 0;
+  }
+
+  /**
+   * Submit one signed transaction. Each online validator checks it on its own copy.
+   * It is final only when at least `quorum` validators sign the same block.
+   */
+  async submit(tx) {
+    const online = this.validators.filter((v) => v.online);
+    const verdicts = [];
+    for (const v of this.validators) {
+      if (!v.online) verdicts.push({ validator: v.id, name: v.name, vote: 'offline' });
+      else {
+        const res = await v.evaluate(tx);
+        verdicts.push({ validator: v.id, name: v.name, vote: res.ok ? 'yes' : 'no', code: res.code, reason: res.reason });
+      }
+    }
+    const rejections = verdicts.filter((x) => x.vote === 'no');
+    if (online.length < this.quorum) {
+      return { final: false, code: 'NO_QUORUM', reason: `Only ${online.length} of ${this.validators.length} validators are reachable and ${this.quorum} signatures are needed. Nothing was recorded.`, verdicts };
+    }
+
+    // Proposers take turns. If a proposal fails to gather a quorum, the next validator tries.
+    const start = this.majority().validator.tip.header.height + 1;
+    for (let turn = 0; turn < this.validators.length; turn++) {
+      const proposer = this.validators[(start + turn) % this.validators.length];
+      if (!proposer.online) continue;
+      if (!(await proposer.evaluate(tx)).ok) continue;
+      const header = {
+        height: proposer.tip.header.height + 1,
+        prevHash: proposer.tip.hash,
+        merkleRoot: await merkleRoot([tx.id]),
+        time: this.clock,
+        proposer: proposer.id,
+      };
+      const block = await sealBlock(header, [tx]);
+      const round = [];
+      for (const v of this.validators) {
+        if (!v.online) {
+          round.push({ validator: v.id, name: v.name, vote: 'offline' });
+          continue;
+        }
+        const res = await v.vote(block);
+        if (res.ok) block.votes.push({ validator: v.id, sig: res.sig });
+        round.push({ validator: v.id, name: v.name, vote: res.ok ? 'yes' : 'no', code: res.code, reason: res.reason });
+      }
+      if (block.votes.length >= this.quorum) {
+        for (const v of this.validators) {
+          if (v.online && round.find((r) => r.validator === v.id).vote === 'yes') await v.commit(block);
+        }
+        return { final: true, height: header.height, blockHash: block.hash, time: header.time, proposer: proposer.name, verdicts: round, signatures: block.votes.length };
+      }
+    }
+
+    const first = rejections[0];
+    if (rejections.length > 0) {
+      return { final: false, code: first.code, reason: first.reason, verdicts };
+    }
+    return { final: false, code: 'NO_QUORUM', reason: `Fewer than ${this.quorum} validators could sign the same block. Nothing was recorded.`, verdicts };
+  }
+
+  /** Take a validator off the network or bring it back. On return it copies the majority ledger after auditing it. */
+  async setOnline(id, online) {
+    const v = this.validator(id);
+    v.online = online;
+    if (online) await this.resync(id);
+  }
+
+  async resync(id) {
+    const v = this.validator(id);
+    const source = this.validators.filter((x) => x !== v && x.online);
+    const counts = new Map();
+    for (const s of source) counts.set(s.tip.hash, (counts.get(s.tip.hash) || 0) + 1);
+    source.sort((a, b) => counts.get(b.tip.hash) - counts.get(a.tip.hash) || b.chain.length - a.chain.length);
+    if (source.length === 0) return false;
+    const audit = await auditChain(source[0].chain);
+    if (!audit.ok) return false;
+    await v.adopt(source[0].chain);
+    return true;
+  }
+
+  /**
+   * Simulate a validator rewriting history in its own copy: change one recorded time,
+   * then recompute every hash after it so the copy looks internally consistent.
+   */
+  async tamper(id, height, mutate) {
+    const v = this.validator(id);
+    const block = v.chain[height];
+    if (!block || height === 0) return false;
+    mutate(block);
+    for (let h = height; h < v.chain.length; h++) {
+      const b = v.chain[h];
+      if (h > height) b.header.prevHash = v.chain[h - 1].hash;
+      for (const tx of b.txs) tx.id = await hashObj(tx.body);
+      b.header.merkleRoot = await merkleRoot(b.txs.map((t) => t.id));
+      b.hash = await hashObj(b.header);
+      // It can re-sign with its own key. It cannot forge the other validators' or the members' signatures.
+      b.votes = [{ validator: v.id, sig: await signObj(v.identity, voteMessage(b)) }];
+    }
+    // Its own view of the charter now follows its rewritten copy.
+    v.state = emptyState(v.chain[0].registry);
+    for (const b of v.chain.slice(1)) {
+      for (const tx of b.txs) {
+        try { applyTx(v.state, tx, b.header.height, b.header.time); } catch { /* rewritten entry no longer applies */ }
+      }
+    }
+    return true;
+  }
+
+  /** Compare the four copies block by block. */
+  compare() {
+    const top = this.majority();
+    return this.validators.map((v) => {
+      let firstDifference = null;
+      const len = Math.max(v.chain.length, top.validator.chain.length);
+      for (let h = 0; h < len; h++) {
+        if (!v.chain[h] || !top.validator.chain[h] || v.chain[h].hash !== top.validator.chain[h].hash) {
+          firstDifference = h;
+          break;
+        }
+      }
+      return { validator: v.id, name: v.name, online: v.online, height: v.tip.header.height, tipHash: v.tip.hash, matchesMajority: firstDifference === null, firstDifference };
+    });
+  }
+
+  exportLedger(id) {
+    const v = id ? this.validator(id) : this.majority().validator;
+    return {
+      format: 'charterchain-prototype-ledger/1',
+      note: 'Synthetic data from the CharterChain course prototype. Verify with: node verify.mjs <file>',
+      exportedFrom: v.name,
+      blocks: structuredClone(v.chain),
+    };
+  }
+}
+
+// ---------- independent audit ----------
+
+/**
+ * Verify a ledger from its blocks alone: hashes, links, Merkle roots, member signatures,
+ * validator signatures and the contract rules, replayed from the first block.
+ * Needs no access to the network and no private key.
+ */
+async function auditChain(blocks) {
+  const problems = [];
+  const bad = (height, check, detail) => problems.push({ height, check, detail });
+  const counts = { blocks: 0, transactions: 0, memberSignatures: 0, validatorSignatures: 0 };
+
+  const genesis = blocks && blocks[0];
+  if (!genesis || !genesis.registry || !genesis.header) {
+    return { ok: false, problems: [{ height: 0, check: 'genesis', detail: 'No genesis block with a membership registry.' }], counts, state: null, tipHash: null };
+  }
+  const registry = genesis.registry;
+  const validatorKeys = new Map(registry.validators.map((v) => [v.id, v]));
+  const { quorum } = quorumFor(registry.validators.length);
+  const state = emptyState(registry);
+
+  if (genesis.header.registryHash !== (await hashObj(registry))) bad(0, 'registry', 'The membership registry does not match the fingerprint in the first block.');
+
+  for (let h = 0; h < blocks.length; h++) {
+    const block = blocks[h];
+    counts.blocks++;
+    const header = block.header;
+    if (header.height !== h) bad(h, 'height', `Block is numbered ${header.height}.`);
+    if (block.hash !== (await hashObj(header))) bad(h, 'block hash', 'The block hash does not match the block header.');
+    const expectedPrev = h === 0 ? ZERO_HASH : blocks[h - 1].hash;
+    if (header.prevHash !== expectedPrev) bad(h, 'chain link', 'This block does not point to the hash of the block before it.');
+    const ids = [];
+    for (const tx of block.txs) ids.push(await hashObj(tx.body));
+    if (header.merkleRoot !== (await merkleRoot(ids))) bad(h, 'merkle root', 'The Merkle root does not match the transactions in the block.');
+
+    const seen = new Set();
+    let validVotes = 0;
+    for (const vote of block.votes || []) {
+      const key = validatorKeys.get(vote.validator);
+      if (!key || seen.has(vote.validator)) continue;
+      seen.add(vote.validator);
+      if (await verifyObj(key.publicKeyHex, voteMessage(block), vote.sig)) validVotes++;
+    }
+    counts.validatorSignatures += validVotes;
+    if (validVotes < quorum) bad(h, 'validator signatures', `${validVotes} valid validator signature${validVotes === 1 ? '' : 's'} on this block hash. ${quorum} are required.`);
+
+    for (const tx of block.txs) {
+      counts.transactions++;
+      const res = await checkTx(state, tx);
+      if (res.ok) {
+        counts.memberSignatures++;
+        applyTx(state, tx, h, header.time);
+      } else {
+        bad(h, res.code === 'BAD_SIGNATURE' ? 'member signature' : 'contract rules', res.reason);
+        // Keep replaying so that one bad entry is reported once, not as a cascade. The ledger already failed.
+        try { applyTx(state, tx, h, header.time); } catch { /* entry could not be applied */ }
+      }
+    }
+  }
+
+  return { ok: problems.length === 0, problems, counts, quorum, state, tipHash: blocks[blocks.length - 1].hash };
+}
+
+// ---- scenario.mjs ----
+// CharterChain prototype: one synthetic voyage, step by step, plus the ways to try to break it.
+// Every company, vessel, time and amount below is invented for the demonstration.
+
+
+
+
+const CHARTER_ID = 'CC-2026-0001';
+
+const TERMS = {
+  vessel: 'MV Demo Trader',
+  cargo: '50,000 mt wheat in bulk',
+  loadPort: 'Port A',
+  laytimeAllowedHours: 72,
+  noticeHours: 6,
+  demurrageUsdPerDay: 20000,
+  despatchUsdPerDay: 10000,
+  laytimeBasis: 'SHINC',
+};
+
+// Off-chain documents. Only their SHA-256 fingerprints go on the ledger.
+const CHARTER_PARTY_TEXT = [
+  'SYNTHETIC VOYAGE CHARTER-PARTY (demonstration only)',
+  'Owner: Demo Shipowner Ltd. Charterer: Demo Charterer SA. Broker: Demo Shipbrokers.',
+  'Vessel: MV Demo Trader. Cargo: 50,000 mt wheat in bulk. Load port: Port A.',
+  'Laytime: 72 running hours SHINC. Laytime starts 6 hours after Notice of Readiness is tendered, unless loading starts sooner.',
+  'Demurrage: USD 20,000 per day pro rata. Despatch: USD 10,000 per day on laytime saved.',
+].join('\n');
+
+const STATEMENT_OF_FACTS_TEXT = [
+  'SYNTHETIC STATEMENT OF FACTS (demonstration only)',
+  'Issued by: Demo Port Agency, Port A. Vessel: MV Demo Trader.',
+  'Notice of Readiness tendered: 2026-11-02 08:00 UTC.',
+  'Loading commenced: 2026-11-02 16:00 UTC.',
+  'Loading completed: 2026-11-06 23:00 UTC (terminal shift report).',
+].join('\n');
+
+const T = {
+  genesis: '2026-10-27T09:00:00Z',
+  nor: '2026-11-02T08:00:00Z',
+  commenced: '2026-11-02T16:00:00Z',
+  completedOwner: '2026-11-07T02:00:00Z',
+  completedCharterer: '2026-11-06T20:00:00Z',
+  completedAgent: '2026-11-06T23:00:00Z',
+};
+
+const ROLE_LABEL = { broker: 'Broker', owner: 'Owner', charterer: 'Charterer', agent: 'Port agent', outsider: 'Outsider' };
+
+async function createWorld() {
+  const ids = {
+    broker: await createIdentity({ name: 'Demo Shipbrokers', org: 'Demo Shipbrokers', role: 'broker' }),
+    owner: await createIdentity({ name: 'Demo Shipowner Ltd', org: 'Demo Shipowner Ltd', role: 'owner' }),
+    charterer: await createIdentity({ name: 'Demo Charterer SA', org: 'Demo Charterer SA', role: 'charterer' }),
+    agent: await createIdentity({ name: 'Demo Port Agency', org: 'Demo Port Agency', role: 'agent' }),
+  };
+  // A key pair that exists but was never admitted as a member.
+  const outsider = await createIdentity({ name: 'Unregistered party', org: 'Unknown', role: 'owner' });
+  const validators = [
+    await createIdentity({ name: 'Validator A', org: 'owner-side member', role: 'validator' }),
+    await createIdentity({ name: 'Validator B', org: 'charterer-side member', role: 'validator' }),
+    await createIdentity({ name: 'Validator C', org: 'broker-side member', role: 'validator' }),
+    await createIdentity({ name: 'Validator D', org: 'CharterChain operator', role: 'validator' }),
+  ];
+  const net = await Network.create({ members: Object.values(ids), validators, time: T.genesis });
+  const docs = {
+    charterParty: { name: 'Charter-party (synthetic)', text: CHARTER_PARTY_TEXT, hash: await sha256Hex(CHARTER_PARTY_TEXT) },
+    statementOfFacts: { name: 'Statement of Facts (synthetic)', text: STATEMENT_OF_FACTS_TEXT, hash: await sha256Hex(STATEMENT_OF_FACTS_TEXT) },
+  };
+  return { ids, outsider, net, docs, termsHash: await hashObj(TERMS), stepIndex: 0, lastTx: null };
+}
+
+/** Sign as one of the four members and submit. `at` moves the simulated ledger clock. */
+async function send(world, actor, type, data, at) {
+  if (at) world.net.setClock(at);
+  const identity = world.ids[actor];
+  const tx = await makeTx(identity, { charterId: CHARTER_ID, type, data, nonce: world.net.nextNonce(identity.id), declaredAt: world.net.clock });
+  const result = await world.net.submit(tx);
+  if (result.final) world.lastTx = tx;
+  return { actor, tx, result };
+}
+
+function charter(world) {
+  return world.net.state.charters[CHARTER_ID] || null;
+}
+
+function settlementData(world) {
+  const s = summarise(charter(world));
+  return { kind: s.agreed.kind, amountUsdCents: s.agreed.amountUsdCents };
+}
+
+const STEPS = [
+  {
+    actor: 'broker',
+    title: 'Broker records the agreed terms',
+    detail: 'Laytime terms and the fingerprint of the charter-party go on the ledger. The document itself stays off-chain.',
+    run: (w) => [() => send(w, 'broker', 'PROPOSE_CHARTER', {
+      terms: TERMS, termsHash: w.termsHash, docHash: w.docs.charterParty.hash,
+      parties: { owner: w.ids.owner.id, charterer: w.ids.charterer.id, agent: w.ids.agent.id },
+    }, '2026-10-28T10:00:00Z')],
+  },
+  {
+    actor: 'owner',
+    title: 'Owner signs the terms',
+    detail: 'The owner signs the same terms fingerprint the broker recorded.',
+    run: (w) => [() => send(w, 'owner', 'SIGN_TERMS', { termsHash: w.termsHash }, '2026-10-28T11:00:00Z')],
+  },
+  {
+    actor: 'charterer',
+    title: 'Charterer signs the terms',
+    detail: 'With both signatures the charter is active. Neither side can later claim different terms.',
+    run: (w) => [() => send(w, 'charterer', 'SIGN_TERMS', { termsHash: w.termsHash }, '2026-10-28T15:30:00Z')],
+  },
+  {
+    actor: 'owner',
+    title: 'Owner tenders Notice of Readiness',
+    detail: 'The master reports the vessel arrived and ready at 08:00 on 2 November. The ledger adds its own recorded-at time.',
+    run: (w) => [() => send(w, 'owner', 'RECORD_EVENT', { event: 'NOR_TENDERED', time: T.nor }, '2026-11-02T08:05:00Z')],
+  },
+  {
+    actor: 'owner',
+    title: 'Owner records loading commenced',
+    detail: 'Loading starts at 16:00 the same day.',
+    run: (w) => [() => send(w, 'owner', 'RECORD_EVENT', { event: 'LOADING_COMMENCED', time: T.commenced }, '2026-11-02T16:20:00Z')],
+  },
+  {
+    actor: 'charterer',
+    title: 'Charterer confirms both times',
+    detail: 'Two signed entries: the charterer accepts the Notice of Readiness time and the start of loading.',
+    run: (w) => [
+      () => send(w, 'charterer', 'ACCEPT_EVENT', { event: 'NOR_TENDERED', time: T.nor }, '2026-11-02T17:00:00Z'),
+      () => send(w, 'charterer', 'ACCEPT_EVENT', { event: 'LOADING_COMMENCED', time: T.commenced }, '2026-11-02T17:01:00Z'),
+    ],
+  },
+  {
+    actor: 'owner',
+    title: 'Owner records loading completed',
+    detail: 'The ship’s log says 02:00 on 7 November. On the owner’s figures the vessel is 36 hours over laytime.',
+    run: (w) => [() => send(w, 'owner', 'RECORD_EVENT', { event: 'LOADING_COMPLETED', time: T.completedOwner }, '2026-11-07T02:30:00Z')],
+  },
+  {
+    actor: 'charterer',
+    title: 'Charterer disputes the completion time',
+    detail: 'The charterer records 20:00 on 6 November. Both entries stay. The contract separates the amount in dispute.',
+    run: (w) => [() => send(w, 'charterer', 'COUNTER_EVENT', { event: 'LOADING_COMPLETED', time: T.completedCharterer, note: 'Per terminal, loading stopped at 20:00.' }, '2026-11-07T09:00:00Z')],
+  },
+  {
+    actor: 'agent',
+    title: 'Port agent attaches the Statement of Facts',
+    detail: 'Third-party evidence: the agent signs 23:00 on 6 November and the fingerprint of its document.',
+    run: (w) => [() => send(w, 'agent', 'ATTACH_EVIDENCE', { event: 'LOADING_COMPLETED', time: T.completedAgent, evidenceHash: w.docs.statementOfFacts.hash, docName: w.docs.statementOfFacts.name }, '2026-11-07T12:00:00Z')],
+  },
+  {
+    actor: 'owner',
+    title: 'Owner accepts the agent’s time',
+    detail: 'A new entry. The owner’s original 02:00 record stays visible.',
+    run: (w) => [() => send(w, 'owner', 'ACCEPT_EVENT', { event: 'LOADING_COMPLETED', time: T.completedAgent }, '2026-11-08T09:00:00Z')],
+  },
+  {
+    actor: 'charterer',
+    title: 'Charterer accepts the agent’s time',
+    detail: 'Both sides now hold the same time. The dispute is resolved and the contract can calculate one figure.',
+    run: (w) => [() => send(w, 'charterer', 'ACCEPT_EVENT', { event: 'LOADING_COMPLETED', time: T.completedAgent }, '2026-11-08T10:15:00Z')],
+  },
+  {
+    actor: 'owner',
+    title: 'Owner signs the settlement amount',
+    detail: 'Every validator recalculates demurrage from the agreed times before it accepts the signature.',
+    run: (w) => [() => send(w, 'owner', 'SIGN_SETTLEMENT', settlementData(w), '2026-11-08T11:00:00Z')],
+  },
+  {
+    actor: 'charterer',
+    title: 'Charterer signs the settlement amount',
+    detail: 'The amount is agreed and the record is closed. Payment itself is a bank transfer outside the ledger.',
+    run: (w) => [() => send(w, 'charterer', 'SIGN_SETTLEMENT', settlementData(w), '2026-11-08T14:00:00Z')],
+  },
+];
+
+/** Run the next step of the voyage. Returns the submissions made (one or two). */
+async function runNextStep(world) {
+  const step = STEPS[world.stepIndex];
+  if (!step) return null;
+  const outcomes = [];
+  for (const action of step.run(world)) {
+    const outcome = await action();
+    outcomes.push(outcome);
+    if (!outcome.result.final) return { step, index: world.stepIndex, outcomes, completed: false };
+  }
+  world.stepIndex++;
+  return { step, index: world.stepIndex - 1, outcomes, completed: true };
+}
+
+async function runAllSteps(world) {
+  const all = [];
+  while (world.stepIndex < STEPS.length) {
+    const r = await runNextStep(world);
+    all.push(r);
+    if (!r.completed) break;
+  }
+  return all;
+}
+
+// ---------- ways to try to break it ----------
+
+const later = (world) => world.net.clock;
+
+const ATTACKS = [
+  {
+    key: 'unauthorised',
+    title: 'Charterer tries to tender the Notice of Readiness',
+    kind: 'Unauthorised action',
+    expect: 'UNAUTHORISED_ROLE',
+    run: async (w) => {
+      const tx = await makeTx(w.ids.charterer, { charterId: CHARTER_ID, type: 'RECORD_EVENT', data: { event: 'NOR_TENDERED', time: '2026-11-03T08:00:00Z' }, nonce: w.net.nextNonce(w.ids.charterer.id), declaredAt: later(w) });
+      return w.net.submit(tx);
+    },
+  },
+  {
+    key: 'outsider',
+    title: 'A company that is not a member signs an entry',
+    kind: 'Unknown signer',
+    expect: 'UNKNOWN_SIGNER',
+    run: async (w) => {
+      const tx = await makeTx(w.outsider, { charterId: CHARTER_ID, type: 'RECORD_EVENT', data: { event: 'NOR_TENDERED', time: T.nor }, nonce: 0, declaredAt: later(w) });
+      return w.net.submit(tx);
+    },
+  },
+  {
+    key: 'replay',
+    title: 'Someone resubmits an entry that is already recorded',
+    kind: 'Duplicate',
+    expect: 'DUPLICATE',
+    run: async (w) => w.net.submit(structuredClone(w.lastTx)),
+  },
+  {
+    key: 'altered',
+    title: 'A signed entry is changed on its way to the ledger',
+    kind: 'Changed after signing',
+    expect: 'BAD_SIGNATURE',
+    run: async (w) => {
+      const tx = await makeTx(w.ids.owner, { charterId: CHARTER_ID, type: 'COUNTER_EVENT', data: { event: 'LOADING_COMPLETED', time: '2026-11-07T02:00:00Z' }, nonce: w.net.nextNonce(w.ids.owner.id), declaredAt: later(w) });
+      const forged = structuredClone(tx);
+      forged.body.data.time = '2026-11-08T02:00:00Z';
+      return w.net.submit(forged);
+    },
+  },
+  {
+    key: 'overclaim',
+    title: 'Owner signs for USD 40,000 instead of the calculated amount',
+    kind: 'Amount not from the contract',
+    expect: ['AMOUNT_MISMATCH', 'NOT_AGREED', 'CHARTER_SETTLED'],
+    run: async (w) => {
+      const tx = await makeTx(w.ids.owner, { charterId: CHARTER_ID, type: 'SIGN_SETTLEMENT', data: { kind: 'DEMURRAGE', amountUsdCents: 4_000_000 }, nonce: w.net.nextNonce(w.ids.owner.id), declaredAt: later(w) });
+      return w.net.submit(tx);
+    },
+  },
+];
+
+/** Validator B (charterer-side) rewrites the demurrage rate in its own copy. */
+async function tamperWithRate(world) {
+  const v = world.net.validators[1];
+  const done = await world.net.tamper(v.id, 1, (block) => {
+    block.txs[0].body.data.terms.demurrageUsdPerDay = 2000;
+  });
+  return { validator: v, done };
+}
+
+// ---- ui.mjs ----
+// CharterChain prototype: the screen. Everything it shows comes from ledger.mjs, contract.mjs and scenario.mjs.
+
+
+
+
+
+const ui = { world: null, tab: 'voyage', busy: false, stepNote: null, attackNotes: {}, tamperNote: null, audit: null, open: new Set() };
+
+const $ = (id) => document.getElementById(id);
+// Play stops here once, so the presenter can talk while the dispute is on screen.
+const DISPUTE_STEP = 8;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function when(iso) {
+  const d = new Date(iso);
+  const two = (n) => String(n).padStart(2, '0');
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`;
+}
+function usd(cents) {
+  return 'USD ' + (cents / 100).toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+function hoursText(minutes) {
+  const h = minutes / 60;
+  return (Number.isInteger(h) ? h : h.toFixed(1)) + ' h';
+}
+function short(hash, n = 10) {
+  return hash.slice(0, n) + '…';
+}
+function amountText(r) {
+  if (r.kind === 'NONE') return 'No demurrage, no despatch';
+  return `${usd(r.amountUsdCents)} ${r.kind === 'DEMURRAGE' ? 'demurrage' : 'despatch'}`;
+}
+function memberOf(id) {
+  return ui.world.net.registry.members.find((m) => m.id === id) || { name: 'Unknown', role: '?' };
+}
+function validatorLetter(id) {
+  const v = ui.world.net.validators.find((x) => x.id === id);
+  return v ? v.name.replace('Validator ', '') : '?';
+}
+
+// ---------- voyage ----------
+
+function charterStatus(c, s) {
+  if (!c) return ['Not on the ledger yet', ''];
+  if (c.status === 'PROPOSED') return [`Terms recorded, ${c.termsSignedBy.length} of 2 signatures`, ''];
+  if (c.status === 'SETTLED') return ['Settled', 'good'];
+  if (s.anyDisputed) return ['Active, one time in dispute', 'warn'];
+  return ['Active', 'good'];
+}
+
+function calcView(c, s) {
+  if (!c) return ['', 'No shared record yet', 'Owner, charterer and broker each keep their own timestamps and their own spreadsheet.'];
+  if (c.status === 'SETTLED') {
+    return ['good', `${amountText(c.settlement)}, settled`, 'Signed by owner and charterer. The record is closed. Payment is a bank transfer outside the ledger.'];
+  }
+  if (s.allAgreed) {
+    const a = s.agreed;
+    const signed = c.settlement && (c.settlement.signedBy.owner || c.settlement.signedBy.charterer);
+    const tail = signed ? 'Signed by one side, waiting for the other.' : 'Waiting for both signatures.';
+    return ['good', amountText(a), `All three times agreed. Laytime used ${hoursText(a.usedMinutes)} against ${hoursText(a.allowedMinutes)} allowed. ${tail}`];
+  }
+  if (s.anyDisputed && s.owner && s.charterer) {
+    return ['warn', `${usd(s.undisputedCents)} not in dispute`, `${usd(s.disputedCents)} is in dispute and held. Owner’s times give ${usd(s.owner.amountUsdCents)}, charterer’s give ${usd(s.charterer.amountUsdCents)}. The contract will not settle until the times match.`];
+  }
+  if (s.owner) return ['', `${amountText(s.owner)} on the owner’s times`, 'Not yet confirmed by the charterer.'];
+  if (c.status === 'PROPOSED') return ['', 'Terms on the ledger', 'Events can be recorded once owner and charterer have both signed.'];
+  return ['', 'Waiting for the three times', 'The contract needs Notice of Readiness, loading commenced and loading completed.'];
+}
+
+function eventRow(c, name) {
+  const ev = c ? c.events[name] : null;
+  const st = ev ? eventStatus(ev) : 'NOT_RECORDED';
+  const chip = { NOT_RECORDED: ['Not recorded', ''], AWAITING: ['Waiting for the other side', ''], AGREED: ['Agreed', 'good'], DISPUTED: ['Disputed', 'warn'] }[st];
+  let figures = '';
+  if (ev) {
+    const first = (role) => ev.history.find((h) => h.by === role && h.kind !== 'ATTACH_EVIDENCE');
+    const parts = [];
+    for (const role of ['owner', 'charterer']) {
+      const now = ev.positions[role];
+      if (!now) continue;
+      const original = first(role);
+      if (original && original.time !== now.time) parts.push(`<span class="old">${ROLE_LABEL[role]} first said <b>${when(original.time)}</b></span>`);
+      parts.push(`<span>${ROLE_LABEL[role]} <b>${when(now.time)}</b></span>`);
+    }
+    for (const e of ev.evidence) parts.push(`<span>Port agent <b>${when(e.time)}</b></span>`);
+    figures = `<div class="figures">${parts.join('')}</div>`;
+  }
+  return `<div class="event"><div class="event-head"><span class="event-name">${EVENT_LABEL[name]}</span><span class="status ${chip[1]}">${chip[0]}</span></div>${figures}</div>`;
+}
+
+function renderVoyage() {
+  const w = ui.world;
+  const c = charter(w);
+  const s = c ? summarise(c) : null;
+  const [statusText, statusTone] = charterStatus(c, s);
+  const [tone, big, body] = calcView(c, s);
+  const step = STEPS[w.stepIndex];
+  const done = w.stepIndex >= STEPS.length;
+  const pct = Math.round((w.stepIndex / STEPS.length) * 100);
+
+  const note = ui.stepNote ? `<div class="note ${ui.stepNote.tone}" role="status">${ui.stepNote.html}</div>` : '';
+  const stepCard = done
+    ? `<div class="eyebrow">Voyage complete</div>
+       <h3>One charter, ${w.net.chain.length - 1} signed entries, one agreed amount</h3>
+       <p class="sub">Before: three sets of private records. After: one history that all four validators hold and anyone with the file can check.</p>
+       <div class="progress"><i style="width:100%"></i></div>
+       ${note}
+       <div class="actions">
+         <button class="btn" data-go="break">Try to break it</button>
+         <button class="btn secondary" data-go="audit">Verify the ledger</button>
+         <button class="btn secondary" data-act="reset">Start again</button>
+       </div>`
+    : `<div class="row between"><span class="actor ${step.actor}">${ROLE_LABEL[step.actor]}</span><span class="sub" style="margin:0">Step ${w.stepIndex + 1} of ${STEPS.length}</span></div>
+       <h3 style="margin-top:10px">${esc(step.title)}</h3>
+       <p class="sub">${esc(step.detail)}</p>
+       <div class="progress"><i style="width:${pct}%"></i></div>
+       ${note}
+       <div class="actions">
+         <button class="btn" data-act="next" ${ui.busy ? 'disabled' : ''}>Sign as ${ROLE_LABEL[step.actor]} and submit</button>
+         <button class="btn secondary" data-act="play" ${ui.busy ? 'disabled' : ''}>${w.stepIndex < DISPUTE_STEP ? 'Play to the dispute' : 'Play to the end'}</button>
+       </div>`;
+
+  $('panel-voyage').innerHTML = `
+    <section class="card">${stepCard}</section>
+    <section class="card">
+      <div class="row between">
+        <div><div class="eyebrow">Charter ${CHARTER_ID}</div><h2>${esc(TERMS.vessel)}</h2></div>
+        <span class="status ${statusTone}">${statusText}</span>
+      </div>
+      <div class="calc ${tone}"><div class="eyebrow">Contract calculation</div><div class="big">${big}</div><p>${body}</p></div>
+      <div class="events">${EVENTS.map((n) => eventRow(c, n)).join('')}</div>
+      <p class="sub" style="margin-top:12px">${esc(TERMS.cargo)}, loading at ${esc(TERMS.loadPort)}. Demo Shipowner Ltd to Demo Charterer SA, fixed by Demo Shipbrokers.</p>
+      <div class="chips">
+        <span class="chip">Laytime <b>${TERMS.laytimeAllowedHours} h ${TERMS.laytimeBasis}</b></span>
+        <span class="chip">Starts <b>${TERMS.noticeHours} h after NOR</b></span>
+        <span class="chip">Demurrage <b>USD ${TERMS.demurrageUsdPerDay.toLocaleString('en-US')}/day</b></span>
+        <span class="chip">Despatch <b>USD ${TERMS.despatchUsdPerDay.toLocaleString('en-US')}/day</b></span>
+      </div>
+    </section>`;
+}
+
+// ---------- ledger ----------
+
+function describe(tx) {
+  const d = tx.body.data;
+  switch (tx.body.type) {
+    case 'PROPOSE_CHARTER': return 'Charter terms recorded';
+    case 'SIGN_TERMS': return 'Terms signed';
+    case 'RECORD_EVENT': return EVENT_LABEL[d.event];
+    case 'ACCEPT_EVENT': return `Accepted: ${EVENT_LABEL[d.event].toLowerCase()}`;
+    case 'COUNTER_EVENT': return `Disputed: ${EVENT_LABEL[d.event].toLowerCase()}`;
+    case 'ATTACH_EVIDENCE': return `Statement of Facts: ${EVENT_LABEL[d.event].toLowerCase()}`;
+    case 'SIGN_SETTLEMENT': return `Settlement signed, ${usd(d.amountUsdCents)}`;
+    default: return tx.body.type;
+  }
+}
+
+function blockView(block) {
+  const h = block.header;
+  const open = ui.open.has(h.height);
+  const total = ui.world.net.validators.length;
+  const votes = (block.votes || []).map((v) => validatorLetter(v.validator)).sort().join(' ');
+  if (h.height === 0) {
+    const reg = block.registry;
+    const body = open
+      ? `<dl>
+          <dt>Members admitted</dt><dd>${reg.members.map((m) => `${esc(m.name)} (${m.role}, key ${short(m.id, 8)})`).join('<br>')}</dd>
+          <dt>Validators</dt><dd>${reg.validators.map((v) => `${esc(v.name)}, ${esc(v.org)}`).join('<br>')}</dd>
+          <dt>Block hash</dt><dd class="mono">${block.hash}</dd>
+        </dl>`
+      : '';
+    return `<div class="block"><button data-block="0" aria-expanded="${open}"><span class="num">#0</span><span class="what">Membership registry</span><span class="sigs">${block.votes.length}/${total}</span><span class="meta">${reg.members.length} member companies, ${reg.validators.length} validators</span></button>${body}</div>`;
+  }
+  const tx = block.txs[0];
+  const m = memberOf(tx.body.signer);
+  const d = tx.body.data;
+  const body = open
+    ? `<dl>
+        <dt>Signed by</dt><dd>${esc(m.name)} (${m.role}), key ${short(m.id, 8)}</dd>
+        ${d.time ? `<dt>Time claimed by the signer</dt><dd>${when(d.time)} UTC</dd>` : ''}
+        <dt>Time recorded by the validators</dt><dd>${when(h.time)} UTC</dd>
+        ${d.note ? `<dt>Note</dt><dd>${esc(d.note)}</dd>` : ''}
+        ${d.docHash ? `<dt>Charter-party fingerprint (document kept off-chain)</dt><dd class="mono">${d.docHash}</dd>` : ''}
+        ${d.evidenceHash ? `<dt>Statement of Facts fingerprint (document kept off-chain)</dt><dd class="mono">${d.evidenceHash}</dd>` : ''}
+        <dt>Member signature (ECDSA P-256)</dt><dd class="mono">${short(tx.sig, 48)}</dd>
+        <dt>Transaction id (SHA-256)</dt><dd class="mono">${tx.id}</dd>
+        <dt>Merkle root (one entry in this block, so it equals the transaction id)</dt><dd class="mono">${h.merkleRoot}</dd>
+        <dt>Previous block hash</dt><dd class="mono">${h.prevHash}</dd>
+        <dt>Block hash</dt><dd class="mono">${block.hash}</dd>
+        <dt>Validator signatures on this block hash</dt><dd>${votes} (${block.votes.length} of ${total}, ${ui.world.net.quorum} needed)</dd>
+      </dl>`
+    : '';
+  return `<div class="block"><button data-block="${h.height}" aria-expanded="${open}"><span class="num">#${h.height}</span><span class="what">${esc(describe(tx))}</span><span class="sigs">${block.votes.length}/${total}</span><span class="meta">${ROLE_LABEL[m.role] || m.role} · recorded ${when(h.time)} · ${short(block.hash)}</span></button>${body}</div>`;
+}
+
+function renderLedger() {
+  const net = ui.world.net;
+  const view = net.compare();
+  const tiles = net.validators.map((v, i) => {
+    const info = view[i];
+    let dot = '';
+    let state = `Online, block ${info.height}`;
+    if (!v.online) { dot = 'off'; state = `Offline since block ${info.height}`; }
+    else if (!info.matchesMajority) { dot = 'bad'; state = `Copy differs from block ${info.firstDifference}`; }
+    return `<div class="validator">
+      <div class="name"><span class="dot ${dot}"></span>${esc(v.name)}</div>
+      <div class="org">${esc(v.org)}</div>
+      <div class="state">${state}</div>
+      <button class="btn secondary small" data-toggle="${v.id}" ${ui.busy ? 'disabled' : ''}>${v.online ? 'Switch off' : 'Switch on'}</button>
+    </div>`;
+  }).join('');
+  const blocks = net.chain.slice().reverse().map(blockView).join('');
+  $('panel-ledger').innerHTML = `
+    <section class="card">
+      <div class="eyebrow">Simulated network</div>
+      <h2>Four validators, three signatures to be final</h2>
+      <p class="sub">Each validator checks every entry against its own copy before it signs. They run inside this page, not on separate machines.</p>
+      <div class="validators">${tiles}</div>
+    </section>
+    <section class="card">
+      <div class="eyebrow">Shared ledger</div>
+      <h2>${net.chain.length} block${net.chain.length === 1 ? '' : 's'}, newest first</h2>
+      <p class="sub">Tap a block to see its hashes and signatures.</p>
+      <div class="blocks">${blocks}</div>
+    </section>`;
+}
+
+// ---------- break it ----------
+
+function verdictNote(result, heightBefore) {
+  if (result.final) return { tone: 'warn', html: `<b>Accepted</b> in block ${result.height}. This was not expected.` };
+  const refused = result.verdicts.filter((v) => v.vote === 'no').length;
+  const online = result.verdicts.filter((v) => v.vote !== 'offline').length;
+  const who = refused ? `Refused by ${refused} of ${online} validators.` : 'Not final.';
+  return { tone: 'bad', html: `<b>${who}</b> ${esc(result.reason)} The ledger is unchanged at block ${heightBefore}.` };
+}
+
+function renderBreak() {
+  const w = ui.world;
+  const c = charter(w);
+  const ready = c && c.status !== 'PROPOSED';
+  const hint = ready ? '' : '<div class="note">Run the voyage until both sides have signed the terms (step 3). Then come back.</div>';
+  const attacks = ATTACKS.map((a) => {
+    const n = ui.attackNotes[a.key];
+    return `<div class="attack">
+      <div class="kind">${esc(a.kind)}</div>
+      <div class="title">${esc(a.title)}</div>
+      <button class="btn secondary small" data-attack="${a.key}" ${!ready || ui.busy ? 'disabled' : ''}>Sign and submit</button>
+      ${n ? `<div class="note ${n.tone}" role="status">${n.html}</div>` : ''}
+    </div>`;
+  }).join('');
+  const t = ui.tamperNote;
+  const b = w.net.validators[1];
+  const differs = !w.net.compare()[1].matchesMajority;
+  $('panel-break').innerHTML = `
+    <section class="card">
+      <div class="eyebrow">Rejected actions</div>
+      <h2>Try to get a bad entry onto the ledger</h2>
+      <p class="sub">Each button builds a real signed transaction and sends it to the four validators.</p>
+      ${hint}
+      <div class="attacks">${attacks}</div>
+    </section>
+    <section class="card">
+      <div class="eyebrow">Rewriting history</div>
+      <h2>A validator edits its own copy</h2>
+      <p class="sub">${esc(b.name)} is run by a charterer-side member. It changes the demurrage rate in block 1 from USD 20,000 to USD 2,000 a day and recomputes every hash after it.</p>
+      <div class="actions">
+        <button class="btn secondary small" data-act="tamper" ${!ready || ui.busy || differs ? 'disabled' : ''}>Rewrite ${esc(b.name)}’s copy</button>
+        <button class="btn secondary small" data-act="repair" ${!differs || ui.busy ? 'disabled' : ''}>Repair it from the others</button>
+      </div>
+      ${t ? `<div class="note ${t.tone}" role="status">${t.html}</div>` : ''}
+    </section>
+    <section class="card">
+      <div class="eyebrow">Failures</div>
+      <h2>Switch validators off</h2>
+      <p class="sub">With one validator off, entries are still final on three signatures. With two off, nothing is recorded until one returns. The switches are on the Ledger tab.</p>
+      <div class="actions"><button class="btn secondary small" data-go="ledger">Open the validators</button></div>
+    </section>`;
+}
+
+// ---------- audit ----------
+
+async function runAudit() {
+  const w = ui.world;
+  const audit = await auditChain(w.net.exportLedger().blocks);
+  const view = w.net.compare();
+  const same = view.filter((v) => v.matchesMajority).length;
+  const c = charter(w);
+  const docs = [];
+  if (c) docs.push((await sha256Hex(w.docs.charterParty.text)) === c.docHash);
+  if (c) for (const e of c.events.LOADING_COMPLETED.evidence) docs.push((await sha256Hex(w.docs.statementOfFacts.text)) === e.evidenceHash);
+  const odd = view.filter((v) => !v.matchesMajority).map((v) => `${v.name} differs from block ${v.firstDifference}`);
+  ui.audit = { audit, same, total: view.length, odd, docs, at: w.net.chain.length };
+}
+
+const LABELS = `
+  <div class="labels">
+    <div class="real"><h3>Runs for real in this page</h3><ul>
+      <li>SHA-256 hashes and ECDSA P-256 signatures from the browser’s own cryptography (WebCrypto).</li>
+      <li>Every entry is signed with a private key that cannot be exported from the page, and every validator verifies that signature.</li>
+      <li>Blocks linked by hash, each with a Merkle root, and an audit that recomputes all of it from the first block.</li>
+      <li>The charter rules and the laytime calculation, run separately by each of the four validators.</li>
+    </ul></div>
+    <div class="sim"><h3>Simulated</h3><ul>
+      <li>The network. The four validators are objects in this page’s memory, not machines owned by separate companies.</li>
+      <li>The vote. A simple three-of-four signature rule stands in for a full Byzantine fault tolerant protocol.</li>
+      <li>The clock, the companies, the vessel, the times and the amounts. All invented. One browser holds all four company keys.</li>
+      <li>Your phone is a client, not a validator. Nothing is shared between phones and nothing is kept when you close the page.</li>
+    </ul></div>
+    <div class="prop"><h3>Proposed for production, not built</h3><ul>
+      <li>A permissioned ledger with validators run by separate organisations from the owner, charterer and broker sides.</li>
+      <li>Charter content shared only between the parties to that charter, with fingerprints on the common ledger.</li>
+      <li>Member onboarding with identity and sanctions checks, and a governance board for upgrades and key revocation.</li>
+    </ul></div>
+    <div class="dep"><h3>Depends on things outside the ledger</h3><ul>
+      <li>Honest inputs. The ledger shows who signed a time, not whether the time is true.</li>
+      <li>A charter-party clause that accepts this record as evidence, and arbitration for whatever stays disputed.</li>
+      <li>Payment, which remains a bank transfer.</li>
+    </ul></div>
+  </div>`;
+
+function renderAudit() {
+  const a = ui.audit;
+  let results = '';
+  if (a) {
+    const k = a.audit.counts;
+    const stale = a.at !== ui.world.net.chain.length ? '<div class="note">The ledger has changed since this check. Run it again.</div>' : '';
+    const line = (ok, text) => `<li class="${ok ? '' : 'bad'}"><span class="mark">${ok ? '✓' : '✗'}</span><span>${text}</span></li>`;
+    const problems = a.audit.problems.slice(0, 4).map((p) => line(false, `Block ${p.height}, ${esc(p.check)}: ${esc(p.detail)}`)).join('');
+    results = `<ul class="checks" role="status">
+      ${line(a.audit.ok, a.audit.ok ? `${k.blocks} blocks, each pointing to the hash of the one before` : `Problems found in ${a.audit.problems.length} check${a.audit.problems.length === 1 ? '' : 's'}`)}
+      ${a.audit.ok ? line(true, `${k.transactions} entries match their Merkle roots and transaction ids`) : problems}
+      ${a.audit.ok ? line(true, `${k.memberSignatures} of ${k.transactions} member signatures valid`) : ''}
+      ${a.audit.ok ? line(true, `${k.validatorSignatures} validator signatures valid, at least ${a.audit.quorum} on every block`) : ''}
+      ${a.audit.ok ? line(true, 'Every entry passes the charter rules when replayed from the first block') : ''}
+      ${line(a.same === a.total, `${a.same} of ${a.total} validator copies end on the same block hash${a.odd.length ? '. ' + esc(a.odd.join('. ')) + '.' : ''}`)}
+      ${a.docs.length ? line(a.docs.every(Boolean), `${a.docs.filter(Boolean).length} of ${a.docs.length} off-chain documents match their fingerprint on the ledger`) : ''}
+    </ul>${stale}`;
+  }
+  $('panel-audit').innerHTML = `
+    <section class="card">
+      <div class="eyebrow">Independent verification</div>
+      <h2>Check the ledger without trusting this screen</h2>
+      <p class="sub">The audit uses only the blocks and the public keys in block 0. It needs no private key and no access to the validators.</p>
+      <div class="actions">
+        <button class="btn" data-act="audit" ${ui.busy ? 'disabled' : ''}>Verify the whole ledger</button>
+        <button class="btn secondary" data-act="download">Download the ledger file</button>
+      </div>
+      ${results}
+      <p class="sub" style="margin-top:12px">The same check runs outside the browser: <span class="mono">node verify.mjs charterchain-ledger.json</span></p>
+    </section>
+    <section class="card">
+      <div class="eyebrow">Read this before you believe it</div>
+      <h2>What this prototype is and is not</h2>
+      ${LABELS}
+    </section>`;
+}
+
+// ---------- actions ----------
+
+function render() {
+  renderVoyage();
+  renderLedger();
+  renderBreak();
+  renderAudit();
+  for (const name of ['voyage', 'ledger', 'break', 'audit']) {
+    $('panel-' + name).hidden = name !== ui.tab;
+    $('tab-' + name).setAttribute('aria-selected', String(name === ui.tab));
+  }
+}
+
+function go(tab) {
+  ui.tab = tab;
+  render();
+  window.scrollTo({ top: 0 });
+}
+
+function stepNoteFor(run) {
+  const last = run.outcomes[run.outcomes.length - 1].result;
+  if (!run.completed) return { tone: 'warn', html: `<b>Not final.</b> ${esc(last.reason)} Switch a validator back on in the Ledger tab and submit again.` };
+  const blocks = run.outcomes.map((o) => o.result.height);
+  const label = blocks.length > 1 ? `blocks ${blocks.join(' and ')}` : `block ${blocks[0]}`;
+  return { tone: 'good', html: `<b>Final in ${label}.</b> ${esc(run.step.title)}: ${last.signatures} of ${ui.world.net.validators.length} validators signed, recorded ${when(last.time)} UTC.` };
+}
+
+async function guarded(fn) {
+  if (ui.busy) return;
+  ui.busy = true;
+  try { await fn(); } finally { ui.busy = false; render(); }
+}
+
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function act(name) {
+  const w = ui.world;
+  if (name === 'next') {
+    await guarded(async () => { ui.stepNote = stepNoteFor(await runNextStep(w)); });
+  } else if (name === 'play') {
+    await guarded(async () => {
+      const stopAt = w.stepIndex < DISPUTE_STEP ? DISPUTE_STEP : STEPS.length;
+      while (w.stepIndex < stopAt) {
+        const run = await runNextStep(w);
+        ui.stepNote = stepNoteFor(run);
+        render();
+        if (!run.completed) break;
+        if (w.stepIndex < stopAt) await pause(650);
+      }
+    });
+  } else if (name === 'reset') {
+    await start();
+  } else if (name === 'tamper') {
+    await guarded(async () => {
+      const { validator } = await tamperWithRate(w);
+      const own = await auditChain(validator.chain);
+      const kinds = [...new Set(own.problems.map((p) => p.check))];
+      const others = w.net.compare().filter((v) => v.matchesMajority).length;
+      ui.tamperNote = { tone: 'bad', html: `<b>Detected.</b> ${esc(validator.name)}’s copy now differs from the other ${others} from block 1. Its own audit fails on: ${esc(kinds.join(', '))}. It could re-sign with its own key but not with the broker’s or the other validators’. New entries are still final on three signatures without it.` };
+    });
+  } else if (name === 'repair') {
+    await guarded(async () => {
+      const b = w.net.validators[1];
+      const ok = await w.net.resync(b.id);
+      ui.tamperNote = { tone: ok ? 'good' : 'warn', html: ok ? `<b>Repaired.</b> ${esc(b.name)} audited the copy held by the others and adopted it. All four copies match again.` : 'No healthy copy was available to repair from.' };
+    });
+  } else if (name === 'audit') {
+    await guarded(runAudit);
+  } else if (name === 'download') {
+    const blob = new Blob([JSON.stringify(w.net.exportLedger(), null, 1)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'charterchain-ledger.json';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+}
+
+async function attack(key) {
+  const w = ui.world;
+  const a = ATTACKS.find((x) => x.key === key);
+  await guarded(async () => {
+    const before = w.net.chain.length - 1;
+    ui.attackNotes[key] = verdictNote(await a.run(w), before);
+  });
+}
+
+async function toggle(id) {
+  const v = ui.world.net.validator(id);
+  await guarded(() => ui.world.net.setOnline(id, !v.online));
+}
+
+/**
+ * Deep links, used to capture the fallback screenshots from real runs.
+ * Example: index.html#step=8&tab=voyage  or  #step=13&attack=unauthorised,replay&tab=break
+ * Keys: step (0 to 13), attack (comma list), tamper, off (validator letters), next, audit, open (block number), tab, what,
+ * w (page width in px, because headless Chrome cannot open a window narrower than 500 px).
+ */
+async function applyDeepLink() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const w = ui.world;
+  const steps = Math.min(Number(p.get('step')) || 0, STEPS.length);
+  for (let i = 0; i < steps; i++) ui.stepNote = stepNoteFor(await runNextStep(w));
+  for (const key of (p.get('attack') || '').split(',').filter(Boolean)) {
+    const a = ATTACKS.find((x) => x.key === key);
+    if (a) ui.attackNotes[key] = verdictNote(await a.run(w), w.net.chain.length - 1);
+  }
+  if (p.has('tamper')) await act('tamper');
+  for (const letter of (p.get('off') || '').split('').filter(Boolean)) {
+    const v = w.net.validators.find((x) => x.name === 'Validator ' + letter.toUpperCase());
+    if (v) await w.net.setOnline(v.id, false);
+  }
+  if (p.has('next')) ui.stepNote = stepNoteFor(await runNextStep(w));
+  if (p.has('audit')) await runAudit();
+  if (p.has('open')) ui.open.add(Number(p.get('open')));
+  if (['voyage', 'ledger', 'break', 'audit'].includes(p.get('tab'))) ui.tab = p.get('tab');
+  if (Number(p.get('w')) > 0) document.body.style.width = Number(p.get('w')) + 'px';
+}
+
+async function start() {
+  ui.world = await createWorld();
+  Object.assign(ui, { stepNote: null, attackNotes: {}, tamperNote: null, audit: null, open: new Set(), tab: 'voyage' });
+  if (!ui.linked) {
+    ui.linked = true;
+    await applyDeepLink();
+  }
+  render();
+  if (new URLSearchParams(location.hash.slice(1)).has('what')) { $('labels-body').innerHTML = LABELS; $('labels').showModal(); }
+  document.documentElement.dataset.ready = '1';
+}
+
+document.addEventListener('click', (event) => {
+  const el = event.target.closest('button');
+  if (!el) return;
+  if (el.dataset.tab) go(el.dataset.tab);
+  else if (el.dataset.go) go(el.dataset.go);
+  else if (el.dataset.act) act(el.dataset.act);
+  else if (el.dataset.attack) attack(el.dataset.attack);
+  else if (el.dataset.toggle) toggle(el.dataset.toggle);
+  else if (el.dataset.block !== undefined) {
+    const h = Number(el.dataset.block);
+    if (ui.open.has(h)) ui.open.delete(h); else ui.open.add(h);
+    renderLedger();
+  } else if (el.dataset.dialog === 'open') { $('labels-body').innerHTML = LABELS; $('labels').showModal(); }
+  else if (el.dataset.dialog === 'close') $('labels').close();
+});
+
+if (!globalThis.crypto || !globalThis.crypto.subtle) {
+  $('panel-voyage').innerHTML = '<section class="card"><h2>This page needs a secure connection</h2><p class="sub">The prototype uses the browser’s built-in cryptography, which is only available over https or on localhost.</p></section>';
+} else {
+  start();
+}
+
+// For the README’s scripted run and for debugging in the console.
+globalThis.charterchain = { ui, act, attack, toggle, go };
+
+</script>
+</body>
+</html>
