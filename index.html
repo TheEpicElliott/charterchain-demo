@@ -65,8 +65,8 @@ body.guided .wrap { padding-bottom: 200px; }
   margin: 0 -16px 16px; padding: 0 16px; background: var(--bg); border-bottom: 1px solid var(--line);
 }
 .tabs button {
-  flex: 1 1 auto; border: 0; background: none; padding: 12px 6px 11px; min-height: 44px;
-  font-size: 14.5px; font-weight: 600; color: var(--muted); white-space: nowrap;
+  flex: 1 1 auto; border: 0; background: none; padding: 12px 4px 11px; min-height: 44px;
+  font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap;
   border-bottom: 3px solid transparent; margin-bottom: -1px;
 }
 .tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--orange-2); }
@@ -252,8 +252,9 @@ footer { color: var(--muted); font-size: 12.5px; text-align: center; padding-top
   .layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 20px; align-items: start; }
   .tabs { margin: 0 0 16px; padding: 0; }
   .tabs button { flex: 0 1 auto; padding-left: 16px; padding-right: 16px; }
-  .tabs button[data-tab="history"] { display: none; }
   #panel-history[hidden] { display: block; }
+  body[data-tab="history"] .layout { grid-template-columns: minmax(0, 1fr); }
+  body[data-tab="history"] .side { position: static; max-height: none; padding-top: 0; }
   .side { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: auto; padding-top: 61px; }
   .terms dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .simline { grid-template-columns: auto 1fr auto; }
@@ -266,13 +267,163 @@ footer { color: var(--muted); font-size: 12.5px; text-align: center; padding-top
   .guide-text { margin-top: 10px; }
 }
 
-@media (max-width: 360px) {
-  .tabs button { font-size: 13.5px; padding-left: 3px; padding-right: 3px; }
+@media (max-width: 400px) {
+  .tabs { overflow-x: auto; scrollbar-width: none; }
+  .tabs button { font-size: 13px; padding-left: 3px; padding-right: 3px; }
   .who button { font-size: 12.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .progress i { transition: none; }
+}
+
+/* ---------- live: the voyage as a picture ---------- */
+
+:root { --broker: #9db7ff; --owner: #dd9458; --charterer: #7fd3d9; --agent: #d9c27f; }
+
+.stage .label.sec { margin-top: 18px; }
+.story { margin-top: 2px; padding: 12px 14px; border-radius: 10px; background: var(--inset); border-left: 4px solid var(--line); }
+.story h1 { font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -.005em; }
+.story p { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+.story.warn { border-left-color: var(--amber); }
+.story.warn h1 { color: var(--amber); }
+.story.good { border-left-color: var(--green); }
+.story.good h1 { color: var(--green); }
+.story.bad { border-left-color: var(--red); }
+.story.bad h1 { color: var(--red); }
+
+.go { display: flex; gap: 8px; margin-top: 12px; }
+.go .btn { flex: 1 1 0; }
+.go .btn.next { flex: 1.5 1 0; text-align: left; padding: 9px 14px; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+.go .btn.next .k { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: .85; }
+.go .btn.next .v { font-size: 14.5px; font-weight: 650; line-height: 1.2; }
+.go .btn.secondary { font-size: 14.5px; padding: 8px 10px; }
+.go.done .btn { font-size: 14.5px; padding: 8px 6px; white-space: nowrap; }
+
+/* timeline */
+.tl { display: grid; gap: 8px; }
+.tl-row { display: grid; grid-template-columns: 78px minmax(0, 1fr) 80px; gap: 8px; align-items: center; }
+.tl-name b { display: block; font-size: 13.5px; font-weight: 650; }
+.tl-name span { display: block; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tl-amt { text-align: right; }
+.tl-amt b { display: block; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tl-amt span { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.tl-track { position: relative; height: 26px; border-radius: 6px; background: var(--inset); overflow: hidden; }
+.tl-track i { position: absolute; top: 0; bottom: 0; display: block; }
+.tl-allowed { left: 0; background: #33505f; }
+.tl-over { background: var(--orange); border-radius: 0 6px 6px 0; }
+.tl-row.disputed .tl-over { background: var(--amber); }
+.tl-row.agreed .tl-over, .tl-row.settled .tl-over { background: var(--green); }
+.tl-gap { background: repeating-linear-gradient(135deg, rgba(240, 185, 85, .55) 0 4px, rgba(240, 185, 85, .12) 4px 8px); border: 1px dashed var(--amber); border-radius: 0 6px 6px 0; }
+.tl-ghost { width: 0; border-left: 2px dashed var(--muted); opacity: .8; }
+.tl-mark { width: 0; border-left: 2px solid var(--text); }
+.tl-mark::after { content: ""; position: absolute; left: -5px; top: 9px; width: 8px; height: 8px; background: var(--text); transform: rotate(45deg); }
+.tl-row.pending .tl-name span, .tl-row.pending .tl-amt span { font-style: italic; }
+.tl-axis { display: grid; grid-template-columns: 78px minmax(0, 1fr) 80px; gap: 8px; }
+.tl-axis div { display: flex; font-size: 11.5px; color: var(--muted); }
+.tl-axis i { font-style: normal; white-space: nowrap; overflow: visible; }
+.tl-axis i:first-child { text-align: right; padding-right: 5px; }
+.tl-axis i + i { padding-left: 5px; border-left: 1px solid var(--line); }
+.tl-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip.warn { color: var(--amber); border-color: rgba(240, 185, 85, .55); }
+.chip.good { color: var(--green); border-color: rgba(106, 203, 159, .5); }
+.chip i { display: inline-block; width: 0; height: 12px; }
+.chip.mark i { border-left: 2px solid var(--text); }
+.chip.ghost i { border-left: 2px dashed var(--muted); }
+
+/* the four companies */
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.person { position: relative; border: 1px solid var(--line); border-radius: 14px; padding: 16px 12px 11px; background: var(--inset); min-width: 0; }
+.person::before { content: ""; position: absolute; top: 6px; left: 50%; width: 34px; height: 4px; margin-left: -17px; border-radius: 2px; background: var(--line); }
+.p-top { display: flex; align-items: center; gap: 7px; font-size: 14px; }
+.p-top b { font-weight: 650; }
+.person.turn .p-top { padding-right: 44px; }
+.p-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.person.broker .p-dot { background: var(--broker); }
+.person.owner .p-dot { background: var(--owner); }
+.person.charterer .p-dot { background: var(--charterer); }
+.person.agent .p-dot { background: var(--agent); }
+.p-tag { position: absolute; top: 9px; right: 9px; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #fff; background: var(--orange); border-radius: 4px; padding: 2px 5px; }
+.p-co { font-size: 11.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-line { margin-top: 8px; font-size: 12.5px; line-height: 1.3; font-weight: 600; background: var(--surface); border-radius: 8px 8px 8px 2px; padding: 6px 8px; font-variant-numeric: tabular-nums; min-height: 44px; display: flex; align-items: center; }
+.p-line.none { color: var(--muted); font-weight: 400; font-style: italic; }
+.person.turn { border-color: var(--orange-2); box-shadow: 0 0 0 1px var(--orange-2); }
+
+/* the entry travelling */
+.flow { position: relative; height: 34px; margin: 2px 0 -6px; }
+.flow::before { content: ""; position: absolute; left: 50%; top: 4px; bottom: 6px; border-left: 2px dashed var(--line); }
+.flow::after { content: ""; position: absolute; left: 50%; bottom: 2px; margin-left: -4px; border: 5px solid transparent; border-top-color: var(--line); border-bottom: 0; }
+.flow.short { height: 24px; margin: 0 0 -6px; }
+.packet { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--bg); background: var(--orange-2); border-radius: 999px; padding: 3px 9px; white-space: nowrap; opacity: 0; }
+
+/* validators */
+.vals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.val { text-align: center; min-width: 0; }
+.v-dot { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--line); font-weight: 700; font-size: 15px; background: var(--inset); }
+.v-tick { position: absolute; right: -6px; top: -6px; width: 19px; height: 19px; border-radius: 50%; background: var(--green); color: var(--bg); font-size: 12px; font-style: normal; font-weight: 800; display: none; align-items: center; justify-content: center; }
+.val.signed .v-dot { border-color: var(--green); }
+.val.signed .v-tick { display: flex; }
+.val.off .v-dot { opacity: .4; border-style: dashed; }
+.val.bad .v-dot { border-color: var(--red); color: var(--red); }
+.v-org { display: block; font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.2; }
+.center { text-align: center; }
+
+/* the record */
+.chain { display: flex; flex-wrap: wrap; gap: 5px; }
+.blk { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--line); border-bottom-width: 3px; background: var(--inset); font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0; color: var(--text); }
+.blk.broker { border-bottom-color: var(--broker); }
+.blk.owner { border-bottom-color: var(--owner); }
+.blk.charterer { border-bottom-color: var(--charterer); }
+.blk.agent { border-bottom-color: var(--agent); }
+.blk:hover { border-color: var(--orange-2); }
+
+/* one submission, shown in order: the company signs, the entry travels, validators sign, the record grows */
+.stage.anim .person.actor { animation: who 0.7s ease-out 1; }
+.stage.anim .story { animation: rise 0.45s ease-out 1; }
+.stage.anim .packet { animation: travel 0.75s 0.2s ease-in both; }
+.stage.anim .val.signed .v-tick { animation: pop 0.3s both; animation-delay: calc(0.85s + var(--i) * 0.14s); }
+.stage.anim .val.signed .v-dot { animation: ring 0.3s both; animation-delay: calc(0.85s + var(--i) * 0.14s); }
+.stage.anim .blk.new { animation: land 0.45s 1.45s both; }
+.stage.anim .tl-over.moving { animation: tlmove 0.7s ease-in-out both; }
+.stage.anim .tl-over.growing { animation: tlmove 0.9s ease-out both; }
+.stage.anim .tl-gap { animation: rise 0.5s 0.5s both; }
+.stage.anim.failed .packet { animation: bounce 0.9s 0.2s ease-in both; background: var(--red); color: #fff; }
+@keyframes who { 0% { box-shadow: 0 0 0 0 rgba(221, 148, 88, .9); } 100% { box-shadow: 0 0 0 14px rgba(221, 148, 88, 0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes travel { 0% { opacity: 0; transform: translate(-50%, -14px); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, 20px); } }
+@keyframes bounce { 0% { opacity: 0; transform: translate(-50%, -14px); } 30% { opacity: 1; transform: translate(-50%, 12px); } 60% { opacity: 1; transform: translate(-50%, -4px); } 100% { opacity: 0; transform: translate(-50%, -14px); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
+@keyframes ring { from { border-color: var(--line); } to { border-color: var(--green); } }
+@keyframes land { 0% { opacity: 0; transform: translateY(-14px) scale(1.25); } 60% { opacity: 1; transform: translateY(2px) scale(1.05); } 100% { opacity: 1; transform: none; } }
+@keyframes tlmove { from { width: var(--from); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage.anim * { animation: none !important; }
+}
+
+@media (min-width: 620px) and (max-width: 979px) {
+  .people { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 620px) {
+  .tl-row, .tl-axis { grid-template-columns: 96px minmax(0, 1fr) 96px; }
+  .tl-track { height: 30px; }
+  .tl-mark::after { top: 11px; }
+}
+
+@media (min-width: 980px) {
+  body[data-tab="live"] .layout { grid-template-columns: minmax(0, 1fr); }
+  body[data-tab="live"] .side { display: none; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 0 32px; padding: 20px 22px; }
+  .stage-b .label.sec:first-child { margin-top: 0; }
+  .story h1 { font-size: 24px; }
+  .story p { font-size: 15.5px; }
+  .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .p-line { min-height: 0; font-size: 13.5px; }
+  .tl-track { height: 34px; }
+  .tl-mark::after { top: 13px; }
+  .v-dot { width: 48px; height: 48px; font-size: 16px; }
 }
 
 /* ---------- capture only: one section on its own (see the "only" deep-link key) ---------- */
@@ -282,6 +433,8 @@ body[data-only] .wrap { padding: 12px 12px 0; }
 body[data-only="lead"] #panel-charter .sheet:not(.lead) { display: none; }
 body[data-only="submissions"] #panel-charter .sheet:not(.subs) { display: none; }
 body[data-only] .sheet { margin-bottom: 12px; }
+body[data-only="story"] .stage-b, body[data-only="network"] .stage-a { display: none; }
+body[data-only="story"] .stage, body[data-only="network"] .stage { display: block; }
 </style>
 </head>
 <body>
@@ -300,12 +453,14 @@ body[data-only] .sheet { margin-bottom: 12px; }
   <div class="layout">
     <div class="main">
       <nav class="tabs" role="tablist" aria-label="Sections">
-        <button id="tab-charter" role="tab" data-tab="charter" aria-selected="true">Charter</button>
+        <button id="tab-live" role="tab" data-tab="live" aria-selected="true">Live</button>
+        <button id="tab-charter" role="tab" data-tab="charter" aria-selected="false">Charter</button>
         <button id="tab-history" role="tab" data-tab="history" aria-selected="false">History</button>
         <button id="tab-verify" role="tab" data-tab="verify" aria-selected="false">Verify</button>
         <button id="tab-tests" role="tab" data-tab="tests" aria-selected="false">Integrity tests</button>
       </nav>
-      <div id="panel-charter" class="panel" role="tabpanel"><section class="sheet"><p class="meta">Generating keys…</p></section></div>
+      <div id="panel-live" class="panel" role="tabpanel"><section class="sheet"><p class="meta">Generating keys…</p></section></div>
+      <div id="panel-charter" class="panel" role="tabpanel" hidden></div>
       <div id="panel-verify" class="panel" role="tabpanel" hidden></div>
       <div id="panel-tests" class="panel" role="tabpanel" hidden></div>
     </div>
@@ -1424,6 +1579,15 @@ function when(iso) {
   return `${two(d.getUTCDate())} ${MONTH_NAMES[d.getUTCMonth()]} ${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`;
 }
 
+const MONTH_WORDS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** "20:00 on 6 November", for sentences. */
+function whenWords(iso) {
+  const d = new Date(iso);
+  const two = (n) => String(n).padStart(2, '0');
+  return `${two(d.getUTCHours())}:${two(d.getUTCMinutes())} on ${d.getUTCDate()} ${MONTH_WORDS[d.getUTCMonth()]}`;
+}
+
 function usd(cents) {
   return 'USD ' + (cents / 100).toLocaleString('en-US', { maximumFractionDigits: 2 });
 }
@@ -1718,6 +1882,177 @@ function testOutcome(result, heightBefore, heightAfter, expect) {
   };
 }
 
+
+// ---------- the Live view: the same facts, as a picture ----------
+
+const SHORT_EVENT = { NOR_TENDERED: 'Ready', LOADING_COMMENCED: 'Loading started', LOADING_COMPLETED: 'Loading finished' };
+
+/** A few words for a participant's latest entry, shown on that participant's phone. */
+function shortLine(world, tx) {
+  const c = charter(world);
+  const d = tx.body.data;
+  switch (tx.body.type) {
+    case 'PROPOSE_CHARTER': return 'Recorded the terms';
+    case 'SIGN_TERMS': return 'Signed the terms';
+    case 'RECORD_EVENT': return `${SHORT_EVENT[d.event]}: ${when(d.time)}`;
+    case 'ACCEPT_EVENT':
+    case 'COUNTER_EVENT': {
+      const entry = c ? c.events[d.event].history.find((h) => h.txId === tx.id) : null;
+      if (entry && entry.corrects) return `Corrected to ${when(d.time)}`;
+      if (tx.body.type === 'ACCEPT_EVENT') return `Confirmed ${when(d.time)}`;
+      return `Says ${when(d.time)} instead`;
+    }
+    case 'ATTACH_EVIDENCE': return `Statement of Facts: ${when(d.time)}`;
+    case 'SIGN_SETTLEMENT': return `Signed ${usd(d.amountUsdCents)}`;
+    default: return tx.body.type;
+  }
+}
+
+const COMPANY = { broker: 'Demo Shipbrokers', owner: 'Demo Shipowner Ltd', charterer: 'Demo Charterer SA', agent: 'Demo Port Agency' };
+
+/** The four companies: what each one last did, and whose turn it is. */
+function participantsView(world) {
+  const next = STEPS[world.stepIndex] || null;
+  const blocks = world.net.chain.slice(1);
+  return ['broker', 'owner', 'charterer', 'agent'].map((role) => {
+    const mine = blocks.filter((b) => roleOfSigner(world, b.txs[0].body.signer) === role);
+    const last = mine[mine.length - 1];
+    return {
+      role,
+      label: ROLE_LABEL[role],
+      company: COMPANY[role],
+      entries: mine.length,
+      line: last ? shortLine(world, last.txs[0]) : 'Nothing submitted yet',
+      lastHeight: last ? last.header.height : null,
+      turn: Boolean(next && next.actor === role),
+      todo: next && next.actor === role ? next.title : '',
+    };
+  });
+}
+
+/** The four simulated validators and whether each signed the latest entry. */
+function validatorsView(world) {
+  const net = world.net;
+  const tip = net.chain[net.chain.length - 1];
+  const signed = new Set((tip.votes || []).map((v) => v.validator));
+  const cmp = net.compare();
+  return {
+    required: net.quorum,
+    total: net.validators.length,
+    tipHeight: tip.header.height,
+    signatures: tip.header.height === 0 ? 0 : tip.votes.length,
+    list: net.validators.map((v, i) => ({
+      letter: v.name.replace('Validator ', ''),
+      org: v.org.charAt(0).toUpperCase() + v.org.slice(1),
+      side: v.org.includes('operator') ? 'CharterChain' : v.org.replace('-side member', ' side').replace(/^./, (ch) => ch.toUpperCase()),
+      online: v.online,
+      matches: cmp[i].matchesMajority,
+      signedLatest: tip.header.height > 0 && signed.has(v.id),
+    })),
+  };
+}
+
+/** The record as a strip of entries, oldest first. */
+function chainView(world) {
+  return world.net.chain.slice(1).map((b) => ({ height: b.header.height, role: roleOfSigner(world, b.txs[0].body.signer), line: shortLine(world, b.txs[0]) }));
+}
+
+/**
+ * The laytime picture. The allowed laytime takes the first fifth of the bar, whatever its length,
+ * and the time after it is drawn to scale, because that is where the two claims differ.
+ * Every number comes from computeLaytime. Positions are percentages of the bar.
+ */
+function timelineView(world) {
+  const c = charter(world);
+  if (!c) return { ready: false, note: 'The picture starts when the broker has recorded the terms.' };
+  const terms = c.terms;
+  const base = { ready: false, allowedHours: terms.laytimeAllowedHours, ratePerDay: terms.demurrageUsdPerDay };
+  const nor = c.events.NOR_TENDERED.positions.owner;
+  const commenced = c.events.LOADING_COMMENCED.positions.owner;
+  if (!nor || !commenced) return { ...base, note: 'Waiting for the Notice of Readiness and the start of loading. Laytime runs from there.' };
+
+  const start = Math.min(Date.parse(nor.time) + terms.noticeHours * 3600_000, Date.parse(commenced.time));
+  const allowedEnd = start + terms.laytimeAllowedHours * 3600_000;
+  const ev = c.events.LOADING_COMPLETED;
+  const ends = [];
+  const row = (role) => {
+    const posn = ev.positions[role];
+    if (!posn) return { role, label: ROLE_LABEL[role], pending: true };
+    const calc = computeLaytime(terms, { NOR_TENDERED: nor.time, LOADING_COMMENCED: commenced.time, LOADING_COMPLETED: posn.time });
+    const mine = ev.history.filter((h) => h.by === role && h.kind !== 'ATTACH_EVIDENCE');
+    const earlier = mine.slice(0, -1).map((h) => h.time);
+    ends.push(Date.parse(posn.time), ...earlier.map((t) => Date.parse(t)));
+    return { role, label: ROLE_LABEL[role], pending: false, time: posn.time, earlier, overMinutes: calc.overMinutes, kind: calc.kind, amountCents: calc.amountUsdCents };
+  };
+  const rows = [row('owner'), row('charterer')];
+  const evidence = ev.evidence.map((e) => ({ time: e.time, by: ROLE_LABEL[e.by] || e.by }));
+  for (const e of evidence) ends.push(Date.parse(e.time));
+  const axisEnd = Math.max(allowedEnd + 12 * 3600_000, ...ends) + 4 * 3600_000;
+  const pct = (t) => {
+    const ms = typeof t === 'number' ? t : Date.parse(t);
+    const x = ms <= allowedEnd ? (20 * (ms - start)) / (allowedEnd - start) : 20 + (80 * (ms - allowedEnd)) / (axisEnd - allowedEnd);
+    return Math.max(0, Math.min(100, Math.round(x * 10) / 10));
+  };
+  for (const r of rows) {
+    if (r.pending) continue;
+    r.endPct = pct(r.time);
+    r.earlierPct = r.earlier.map(pct);
+  }
+  const [o, ch] = rows;
+  let gap = null;
+  if (!o.pending && !ch.pending && o.time !== ch.time) {
+    const s = summarise(c);
+    const lo = Math.min(Date.parse(o.time), Date.parse(ch.time));
+    const hi = Math.max(Date.parse(o.time), Date.parse(ch.time));
+    gap = { fromPct: pct(lo), toPct: pct(hi), minutes: Math.round((hi - lo) / 60_000), cents: s.disputedCents };
+  }
+  const st = eventStatus(ev);
+  return {
+    ...base,
+    ready: true,
+    start: new Date(start).toISOString().replace('.000Z', 'Z'),
+    allowedEnd: new Date(allowedEnd).toISOString().replace('.000Z', 'Z'),
+    allowedPct: 20,
+    rows,
+    evidence: evidence.map((e) => ({ ...e, pct: pct(e.time) })),
+    gap,
+    state: c.status === 'SETTLED' ? 'settled' : st === 'AGREED' ? 'agreed' : st === 'DISPUTED' ? 'disputed' : st === 'AWAITING' ? 'one-sided' : 'waiting',
+  };
+}
+
+/** One plain sentence about what has just happened, and one about what it means. */
+function storyView(world) {
+  const c = charter(world);
+  const n = world.stepIndex;
+  const s = c ? summarise(c) : null;
+  const terms = c ? c.terms : null;
+  const done = (role) => Boolean(c && c.settlement && c.settlement.signedBy[role]);
+  if (!c) return { tone: '', head: 'Three companies, three sets of records', sub: 'Each keeps its own times for the same voyage. Start the voyage to put them on one record.' };
+  if (c.status === 'PROPOSED') {
+    if (c.termsSignedBy.length === 0) return { tone: '', head: 'The broker has recorded the agreed terms', sub: `${terms.laytimeAllowedHours} hours of laytime, then USD ${terms.demurrageUsdPerDay.toLocaleString('en-US')} a day. Owner and charterer sign next.` };
+    return { tone: '', head: 'The owner has signed the terms', sub: 'One signature of two.' };
+  }
+  if (c.status === 'SETTLED') return { tone: 'good', head: `Both parties have signed ${usd(c.settlement.amountUsdCents)}`, sub: 'The amount is agreed and the record is closed. Payment is a bank transfer.' };
+  const ev = c.events.LOADING_COMPLETED;
+  const stc = eventStatus(ev);
+  if (stc === 'NOT_RECORDED') {
+    if (!c.events.NOR_TENDERED.positions.owner) return { tone: '', head: 'Both sides have signed the same terms', sub: 'The charter is active. Times can now be submitted.' };
+    if (!c.events.LOADING_COMMENCED.positions.owner) return { tone: '', head: `The owner says the ship was ready at ${whenWords(c.events.NOR_TENDERED.positions.owner.time)}`, sub: 'This is a claim. The record shows who made it and when.' };
+    if (!c.events.LOADING_COMMENCED.positions.charterer) return { tone: '', head: `The owner says loading started at ${whenWords(c.events.LOADING_COMMENCED.positions.owner.time)}`, sub: 'The charterer has not answered yet.' };
+    return { tone: 'good', head: 'The charterer confirms both times', sub: 'Two events agreed. One to go: the end of loading.' };
+  }
+  if (stc === 'AWAITING') return { tone: '', head: `The owner says loading finished at ${whenWords(ev.positions.owner.time)}`, sub: `That is ${hoursText(s.owner.overMinutes)} over the laytime: ${usd(s.owner.amountUsdCents)} on the owner’s times.` };
+  if (stc === 'DISPUTED') {
+    const fixed = ['owner', 'charterer'].filter((r) => ev.history.filter((h) => h.by === r && h.kind !== 'ATTACH_EVIDENCE').length > 1);
+    if (fixed.length === 1) return { tone: 'warn', head: `The ${fixed[0]} corrects its time to ${whenWords(ev.positions[fixed[0]].time)}`, sub: `Its first claim stays on the record. The gap is now ${usd(s.disputedCents)}.` };
+    if (ev.evidence.length) return { tone: 'warn', head: `The port agent’s Statement of Facts says ${whenWords(ev.evidence[ev.evidence.length - 1].time)}`, sub: `Nothing else changes. Evidence does not decide the dispute. ${usd(s.disputedCents)} is still disputed.` };
+    return { tone: 'warn', head: `The charterer says it finished at ${whenWords(ev.positions.charterer.time)}`, sub: `Both claims stay on the record. They are ${hoursText(s.differenceMinutes)} apart: ${usd(s.disputedCents)} disputed.` };
+  }
+  // The three times match.
+  if (done('owner')) return { tone: 'good', head: `The owner signs ${usd(s.agreed.amountUsdCents)}`, sub: 'One signature of two. The amount is agreed when the charterer signs too.' };
+  return { tone: 'good', head: 'The two times now match', sub: `Each party corrected its own entry. The calculation gives ${usd(s.agreed.amountUsdCents)}, waiting for both signatures.` };
+}
+
 // ---- ui.mjs ----
 // CharterChain prototype: the screen. It only draws what view.mjs, scenario.mjs and ledger.mjs report.
 
@@ -1725,18 +2060,20 @@ function testOutcome(result, heightBefore, heightAfter, expect) {
 
 
 
-const TABS = ['charter', 'history', 'verify', 'tests'];
+const TABS = ['live', 'charter', 'history', 'verify', 'tests'];
 // Older links used the previous tab names.
 const TAB_ALIAS = { voyage: 'charter', ledger: 'history', audit: 'verify', break: 'tests' };
 const ROLES = ['broker', 'owner', 'charterer', 'agent'];
 
 const ui = {
   world: null,
-  tab: 'charter',
+  tab: 'live',
   busy: false, // a submission, a test or a check is running
   viewer: 'broker', // the participant whose screen is shown
   guide: false, // guided-demo control open
   fresh: [], // block heights recorded by the latest submission from this screen
+  anim: null, // the Live view is showing that submission travel: { actor, ok }
+  tlPrev: {}, // where each timeline bar ended before the latest submission
   problem: null, // the latest submission from this screen was not recorded: why
   tests: {},
   tamper: null,
@@ -1893,13 +2230,135 @@ function renderCharter() {
     ${comparisonHtml()}`;
 }
 
+// ---------- live: the same voyage as a picture ----------
+
+function timelineHtml(tl) {
+  if (!tl.ready) {
+    return `<div class="tl">
+      <div class="tl-row pending"><div class="tl-name"><b>Laytime</b><span>${tl.allowedHours ? tl.allowedHours + ' h allowed' : 'not set yet'}</span></div><div class="tl-track"><i class="tl-allowed" style="width:20%"></i></div><div class="tl-amt"></div></div>
+      <p class="fine">${esc(tl.note)}</p>
+    </div>`;
+  }
+  const rowHtml = (r) => {
+    const marks = tl.evidence.map((e) => `<i class="tl-mark" style="left:${e.pct}%" title="${esc(e.by)}: ${when(e.time)}"></i>`).join('');
+    if (r.pending) {
+      return `<div class="tl-row pending"><div class="tl-name"><b>${r.label}</b><span>no time yet</span></div><div class="tl-track"><i class="tl-allowed" style="width:${tl.allowedPct}%"></i>${marks}</div><div class="tl-amt"><span>no figure</span></div></div>`;
+    }
+    const width = Math.max(0, r.endPct - tl.allowedPct);
+    const prev = ui.tlPrev[r.role];
+    const moving = ui.anim && prev !== undefined && prev !== width;
+    const growing = ui.anim && prev === undefined;
+    const gapHere = tl.gap && Math.abs(r.endPct - tl.gap.fromPct) < 0.05;
+    const gap = gapHere ? `<i class="tl-gap" style="left:${tl.gap.fromPct}%;width:${tl.gap.toPct - tl.gap.fromPct}%"></i>` : '';
+    const ghosts = r.earlierPct.map((p, k) => `<i class="tl-ghost" style="left:${p}%" title="Earlier claim, kept: ${when(r.earlier[k])}"></i>`).join('');
+    const over = r.kind === 'DEMURRAGE' ? `${hoursText(r.overMinutes)} over` : r.kind === 'DESPATCH' ? `${hoursText(-r.overMinutes)} saved` : 'on time';
+    return `<div class="tl-row ${r.role} ${tl.state}">
+      <div class="tl-name"><b>${r.label}</b><span>${when(r.time)}</span></div>
+      <div class="tl-track">
+        <i class="tl-allowed" style="width:${tl.allowedPct}%"></i>
+        <i class="tl-over ${moving ? 'moving' : ''} ${growing ? 'growing' : ''}" style="left:${tl.allowedPct}%;width:${width}%;--from:${moving ? prev : 0}%"></i>
+        ${gap}${ghosts}${marks}
+      </div>
+      <div class="tl-amt"><b>${usd(r.amountCents)}</b><span>${over}</span></div>
+    </div>`;
+  };
+  let legend = '';
+  if (tl.gap) legend = `<span class="chip warn">${hoursText(tl.gap.minutes)} apart = ${usd(tl.gap.cents)} disputed</span>`;
+  else if (tl.state === 'agreed' || tl.state === 'settled') legend = `<span class="chip good">Same time from both: ${usd(tl.rows[0].amountCents)}</span>`;
+  else if (tl.state === 'one-sided') legend = '<span class="chip">Only the owner has given a time</span>';
+  if (tl.evidence.length) legend += `<span class="chip mark"><i></i>Port agent: ${when(tl.evidence[tl.evidence.length - 1].time)}</span>`;
+  if (tl.rows.some((r) => !r.pending && r.earlier.length)) legend += '<span class="chip ghost"><i></i>earlier claim, kept</span>';
+  return `<div class="tl">
+    ${tl.rows.map(rowHtml).join('')}
+    <div class="tl-axis"><span></span><div><i style="width:${tl.allowedPct}%">${tl.allowedHours} h</i><i>allowed, then USD ${tl.ratePerDay.toLocaleString('en-US')} a day</i></div><span></span></div>
+    <div class="tl-legend">${legend}</div>
+  </div>`;
+}
+
+function renderLive() {
+  const w = ui.world;
+  const status = statusView(w);
+  const next = nextActionView(w, ui.viewer);
+  const story = ui.problem
+    ? { tone: 'bad', head: 'Not recorded', sub: ui.problem.reason + (ui.problem.code === 'NO_QUORUM' ? ' Switch a validator back on under Integrity tests, then submit again.' : '') }
+    : storyView(w);
+  const people = participantsView(w);
+  const vals = validatorsView(w);
+  const chain = chainView(w);
+  const tl = timelineView(w);
+  const fresh = new Set(ui.fresh);
+  const actor = ui.anim ? ui.anim.actor : null;
+
+  const controls = next.done
+    ? `<div class="go done">
+        <button class="btn" data-go="tests">Integrity tests</button>
+        <button class="btn secondary" data-go="verify">Verify</button>
+        <button class="btn secondary" data-act="reset" ${off()}>Start again</button>
+      </div>`
+    : `<div class="go">
+        <button class="btn next" data-act="next" ${off()}><span class="k">${ui.busy ? 'Submitting…' : `Next step, ${next.number} of ${next.count}`}</span><span class="v">${esc(next.title)}</span></button>
+        <button class="btn secondary" data-act="play" ${off()}>${w.stepIndex < DISPUTE_STEP ? 'Play to the dispute' : 'Play to the end'}</button>
+      </div>`;
+
+  const peopleHtml = people.map((p) => `<div class="person ${p.role} ${p.turn ? 'turn' : ''} ${actor === p.role ? 'actor' : ''}">
+      <div class="p-top"><span class="p-dot"></span><b>${p.label}</b>${p.turn ? '<span class="p-tag">next</span>' : ''}</div>
+      <div class="p-co">${esc(p.company)}</div>
+      <div class="p-line ${p.entries ? '' : 'none'}">${esc(p.line)}</div>
+    </div>`).join('');
+
+  const valsHtml = vals.list.map((v, i) => {
+    const state = !v.online ? 'off' : !v.matches ? 'bad' : v.signedLatest ? 'signed' : '';
+    return `<div class="val ${state}" style="--i:${i}"><span class="v-dot">${v.letter}<i class="v-tick">✓</i></span><span class="v-org">${esc(v.side)}</span></div>`;
+  }).join('');
+  const sigLine = vals.tipHeight === 0
+    ? `An entry is recorded when ${vals.required} of the ${vals.total} sign it.`
+    : `Latest entry: ${vals.signatures} of ${vals.total} signed. ${vals.required} are needed.`;
+
+  const chainHtml = chain.length
+    ? chain.map((b) => `<button class="blk ${b.role} ${fresh.has(b.height) && ui.anim ? 'new' : ''}" data-entry="${b.height}" title="Entry ${b.height}: ${esc(b.line)}">${b.height}</button>`).join('')
+    : '<span class="fine">No entries yet.</span>';
+
+  $('panel-live').innerHTML = `
+    <section class="sheet stage ${ui.anim ? 'anim' : ''} ${ui.problem ? 'failed' : ''}">
+      <div class="stage-a">
+        <div class="head">
+          <div class="label">${esc(TERMS.vessel)} · ${CHARTER_ID}</div>
+          <span class="status ${status.tone}">${esc(status.text)}</span>
+        </div>
+        <div class="story ${story.tone}" role="status">
+          <h1>${esc(story.head)}</h1>
+          <p>${esc(story.sub)}</p>
+        </div>
+        ${controls}
+        <div class="label sec">Laytime and the two claims</div>
+        ${timelineHtml(tl)}
+      </div>
+      <div class="stage-b">
+        <div class="label sec">Four companies, each with its own key</div>
+        <div class="people">${peopleHtml}</div>
+        <div class="flow"><span class="packet">signed entry</span></div>
+        <div class="label sec">Four simulated validators</div>
+        <div class="vals">${valsHtml}</div>
+        <p class="fine center">${sigLine}</p>
+        <div class="flow short"></div>
+        <div class="label sec">Shared record, ${chain.length} ${chain.length === 1 ? 'entry' : 'entries'}</div>
+        <div class="chain">${chainHtml}</div>
+        <p class="fine">Everything on this screen runs inside this page. Open “Charter” for the figures and “History” for every entry.</p>
+      </div>
+    </section>`;
+
+  // Remember where each bar ended, so the next change can be drawn as a movement.
+  if (tl.ready) for (const r of tl.rows) if (!r.pending) ui.tlPrev[r.role] = Math.max(0, r.endPct - tl.allowedPct);
+}
+
 // ---------- guided demo (optional) ----------
 
 function renderGuide() {
   const w = ui.world;
   const done = w.stepIndex >= STEPS.length;
   $('guide-toggle').setAttribute('aria-pressed', String(ui.guide));
-  if (!ui.guide) {
+  $('guide-toggle').hidden = ui.tab === 'live';
+  if (!ui.guide || ui.tab === 'live') {
     $('guide').className = 'guide';
     $('guide').innerHTML = '';
     document.body.classList.remove('guided');
@@ -2127,6 +2586,8 @@ const ABOUT = `
 // ---------- actions ----------
 
 function render() {
+  document.body.dataset.tab = ui.tab;
+  renderLive();
   renderCharter();
   renderHistory();
   renderVerify();
@@ -2150,6 +2611,10 @@ function afterRun(run) {
   if (!result || result.kind === 'skipped') return;
   ui.fresh = result.entries.map((e) => e.height);
   ui.problem = result.kind === 'not-recorded' ? { code: result.code, reason: result.reason } : null;
+  // Let the Live view show this submission travelling to the validators and onto the record.
+  ui.anim = { actor: run.step.actor, ok: result.kind === 'recorded' };
+  clearTimeout(animTimer);
+  animTimer = setTimeout(() => { ui.anim = null; }, ANIM_MS);
   const next = STEPS[ui.world.stepIndex];
   if (next && result.kind === 'recorded') ui.viewer = next.actor;
 }
@@ -2162,6 +2627,9 @@ async function guarded(fn) {
 }
 
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+// How long the Live view takes to show one submission.
+const ANIM_MS = 1900;
+let animTimer = 0;
 
 // Signing is fast, so a double tap could land on two different steps. After a submission
 // finishes, further taps on a submit button are ignored for a moment.
@@ -2189,7 +2657,7 @@ async function act(name) {
         afterRun(run);
         render();
         if (!run.completed) break;
-        if (w.stepIndex < stopAt) await pause(650);
+        if (w.stepIndex < stopAt) await pause(ui.tab === 'live' ? 1300 : 650);
       }
     });
   } else if (name === 'guide') {
@@ -2258,7 +2726,7 @@ function openAbout() {
  * Deep links, used to capture the fallback screenshots from real runs and to open the page ready to present.
  * Example: index.html#step=8&guide   or   #step=13&test=unauthorised,replay&tab=tests
  * Keys: step (0 to 13), test (comma list), tamper, off (validator letters), next, audit, open (block number),
- * tab (charter, history, verify, tests), viewer (broker, owner, charterer, agent), guide, about, only (lead, submissions),
+ * tab (live, charter, history, verify, tests), viewer (broker, owner, charterer, agent), guide, about, only (story, network, lead, submissions),
  * w (page width in px, because headless Chrome cannot open a window narrower than 500 px).
  */
 async function applyDeepLink() {
@@ -2292,7 +2760,7 @@ async function applyDeepLink() {
 
 async function start() {
   ui.world = await createWorld();
-  Object.assign(ui, { busy: false, viewer: 'broker', fresh: [], problem: null, tests: {}, tamper: null, audit: null, open: new Set(), tab: 'charter' });
+  Object.assign(ui, { busy: false, viewer: 'broker', fresh: [], problem: null, anim: null, tlPrev: {}, tests: {}, tamper: null, audit: null, open: new Set(), tab: 'live' });
   if (!ui.linked) {
     ui.linked = true;
     await applyDeepLink();
@@ -2312,6 +2780,7 @@ document.addEventListener('click', (event) => {
   else if (el.dataset.test) test(el.dataset.test);
   else if (el.dataset.toggle) toggle(el.dataset.toggle);
   else if (el.dataset.viewer) viewAs(el.dataset.viewer);
+  else if (el.dataset.entry) { ui.open.add(Number(el.dataset.entry)); go('history'); }
   else if (el.dataset.block !== undefined) {
     const h = Number(el.dataset.block);
     if (ui.open.has(h)) ui.open.delete(h); else ui.open.add(h);
@@ -2321,7 +2790,7 @@ document.addEventListener('click', (event) => {
 });
 
 if (!globalThis.crypto || !globalThis.crypto.subtle) {
-  $('panel-charter').innerHTML = '<section class="sheet"><h2>This page needs a secure connection</h2><p class="meta">The prototype uses the browser’s built-in cryptography, which is only available over https or on localhost.</p></section>';
+  $('panel-live').innerHTML = '<section class="sheet"><h2>This page needs a secure connection</h2><p class="meta">The prototype uses the browser’s built-in cryptography, which is only available over https or on localhost.</p></section>';
 } else {
   start();
 }
